@@ -1,0 +1,3 @@
+Prop - The argument that we pass on from a parent component to child component
+State- It is an object that store data within in component for a short period of time
+Hooks- These are methods that we help us to bring additional features into a function based component which is present by default.
