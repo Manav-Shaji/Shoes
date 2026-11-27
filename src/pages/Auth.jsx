@@ -1,9 +1,56 @@
+import { useState } from "react";
 import { Button, Col, Container, Row, Form } from "react-bootstrap";
-import { Link, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
-function Auth() {
-  const { pathname } = useLocation();
-  const isRegistering = pathname === "/register";
+function Auth({ initialTab = "login", setUser }) {
+  const navigate = useNavigate();
+  const [isRegister, setIsRegister] = useState(initialTab === "register");
+  const [formData, setFormData] = useState({
+    fullName: "",
+    phone: "",
+    address: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+    role: "user",
+  });
+  const [error, setError] = useState("");
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  }
+  function handleSubmit(e) {
+    e.preventDefault();
+    setError("");
+    if (!isRegister) {
+      setError("Login is not available yet.");
+      return;
+    }
+    if (
+      !formData.fullName.trim() ||
+      !formData.email.trim() ||
+      !formData.password
+    ) {
+      setError("Please fill in all required fields.");
+      return;
+    }
+    if (formData.password !== formData.confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+    setUser({
+      fullName: formData.fullName,
+      phone: formData.phone,
+      address: formData.address,
+      email: formData.email,
+      role: formData.role,
+    });
+    alert("Registration Successful!");
+    navigate("/profile");
+  }
   return (
     <main className="account-page auth-page">
       <Container>
@@ -11,50 +58,124 @@ function Auth() {
           <Col xs={12} sm={10} md={7} lg={5} xl={4}>
             <section className="account-panel">
               <p className="section-eyebrow">
-                {isRegistering ? "Create an account" : "Welcome back"}
+                {isRegister ? "Create an account" : "Welcome back"}
               </p>
               <h1 className="account-heading">
-                {isRegistering ? "Register" : "Login"}
+                {isRegister ? "Register" : "Login"}
               </h1>
               <nav className="auth-tabs">
-                <Link
-                  to="/login"
-                  className={!isRegistering ? "auth-tab active" : "auth-tab"}>
+                <button
+                  type="button"
+                  className={isRegister ? "auth-tab" : "auth-tab active"}
+                  onClick={() => {
+                    setIsRegister(false);
+                    setError("");
+                  }}>
                   Login
-                </Link>
-                <Link
-                  to="/register"
-                  className={isRegistering ? "auth-tab active" : "auth-tab"}>
+                </button>
+                <button
+                  type="button"
+                  className={isRegister ? "auth-tab active" : "auth-tab"}
+                  onClick={() => {
+                    setIsRegister(true);
+                    setError("");
+                  }}>
                   Register
-                </Link>
+                </button>
               </nav>
-              <Form>
-                {isRegistering && (
+              <Form onSubmit={handleSubmit}>
+                {error && <p className="text-danger">{error}</p>}
+                {isRegister && (
                   <Form.Group className="account-field">
                     <Form.Label>Full Name</Form.Label>
                     <Form.Control
                       type="text"
+                      name="fullName"
                       placeholder="Enter your full name"
+                      value={formData.fullName}
+                      onChange={handleChange}
+                      required
+                    />
+                  </Form.Group>
+                )}
+                {isRegister && (
+                  <Form.Group className="account-field">
+                    <Form.Label>Phone Number</Form.Label>
+                    <Form.Control
+                      type="tel"
+                      name="phone"
+                      placeholder="Enter phone number"
+                      value={formData.phone}
+                      onChange={handleChange}
+                    />
+                  </Form.Group>
+                )}
+                {isRegister && (
+                  <Form.Group className="account-field">
+                    <Form.Label>Address</Form.Label>
+                    <Form.Control
+                      as="textarea"
+                      rows={2}
+                      name="address"
+                      placeholder="Enter your address"
+                      value={formData.address}
+                      onChange={handleChange}
                     />
                   </Form.Group>
                 )}
                 <Form.Group className="account-field">
                   <Form.Label>Email</Form.Label>
-                  <Form.Control type="email" placeholder="Enter your email" />
+                  <Form.Control
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                  />
                 </Form.Group>
                 <Form.Group className="account-field">
                   <Form.Label>Password</Form.Label>
                   <Form.Control
                     type="password"
+                    name="password"
                     placeholder="Enter your password"
+                    value={formData.password}
+                    onChange={handleChange}
+                    required
                   />
                 </Form.Group>
-                {isRegistering && (
+                {isRegister && (
                   <Form.Group className="account-field">
                     <Form.Label>Confirm Password</Form.Label>
                     <Form.Control
                       type="password"
+                      name="confirmPassword"
                       placeholder="Confirm your password"
+                      value={formData.confirmPassword}
+                      onChange={handleChange}
+                      required
+                    />
+                  </Form.Group>
+                )}
+                {isRegister && (
+                  <Form.Group className="account-field">
+                    <Form.Label>Account Type</Form.Label>
+                    <Form.Check
+                      type="radio"
+                      label="User"
+                      name="role"
+                      value="user"
+                      checked={formData.role === "user"}
+                      onChange={handleChange}
+                    />
+                    <Form.Check
+                      type="radio"
+                      label="Admin"
+                      name="role"
+                      value="admin"
+                      checked={formData.role === "admin"}
+                      onChange={handleChange}
                     />
                   </Form.Group>
                 )}
@@ -62,16 +183,22 @@ function Auth() {
                   type="submit"
                   variant="primary"
                   className="account-submit">
-                  {isRegistering ? "Register" : "Login"}
+                  {isRegister ? "Register" : "Login"}
                 </Button>
               </Form>
               <p className="account-switch">
-                {isRegistering
+                {isRegister
                   ? "Already have an account?"
                   : "Don't have an account?"}{" "}
-                <Link to={isRegistering ? "/login" : "/register"}>
-                  {isRegistering ? "Login" : "Register"}
-                </Link>
+                <button
+                  type="button"
+                  className="auth-switch-button"
+                  onClick={() => {
+                    setIsRegister(!isRegister);
+                    setError("");
+                  }}>
+                  {isRegister ? "Login" : "Register"}
+                </button>
               </p>
             </section>
           </Col>

@@ -11,6 +11,7 @@ import Shoes from "./pages/Shoes.jsx";
 import Auth from "./pages/Auth.jsx";
 import Cart from "./pages/Cart.jsx";
 import Profile from "./pages/Profile.jsx";
+// import Register from "./pages/Register.jsx";
 import ListProducts from "./Admin/ListProducts.jsx";
 
 function App() {
@@ -38,15 +39,13 @@ function App() {
     (total, item) => total + item.quantity,
     0,
   );
+  const [user, setUser] = useState(null);
 
   return (
     <BrowserRouter>
       <Navbar cartItems={cartItemCount} />
       <Routes>
-        <Route
-          path="/"
-          element={<Home handleAddToCart={handleAddToCart} />}
-        />
+        <Route path="/" element={<Home handleAddToCart={handleAddToCart} />} />
         <Route
           path="/shoes"
           element={<Shoes handleAddToCart={handleAddToCart} />}
@@ -61,10 +60,20 @@ function App() {
         />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/profile" element={<Profile />} />
+        <Route path="/profile" element={<Profile user={user} />} />
         <Route path="/cart" element={<Cart cartItems={cartItems} />} />
-        <Route path="/login" element={<Auth />} />
-        <Route path="/register" element={<Auth />} />
+        <Route
+          path="/login"
+          element={<Auth key="login" setUser={setUser} initialTab="login" />}
+        />
+        <Route
+          path="/register"
+          element={
+            <Auth key="register" setUser={setUser} initialTab="register" />
+          }
+        />
+        {/* <Route path="/register" element={<Register setUser={setUser} />} /> */}
+
         <Route path="/Admin/ListProducts" element={<ListProducts />} />
       </Routes>
       <Footer />

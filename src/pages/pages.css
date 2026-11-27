@@ -347,27 +347,42 @@
 .auth-tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
   margin-bottom: 1.5rem;
   border-bottom: 1px solid var(--color-border);
 }
 
 .auth-tab {
-  padding: 0.75rem 1rem;
-  border-bottom: 2px solid transparent;
-  color: var(--color-muted);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
+  display: flex;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #999;
+  font-size: 16px;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.2;
   text-align: center;
-  text-decoration: none;
-}
-
-.auth-tab:hover,
-.auth-tab.active {
-  color: var(--color-ink);
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition: color 180ms ease, border-color 180ms ease;
 }
 
 .auth-tab.active {
-  border-bottom-color: var(--color-accent);
+  border-bottom-color: #222;
+  color: #222;
+  font-weight: 700;
+}
+
+.auth-tab:focus-visible {
+  box-shadow: inset 0 0 0 2px #555;
 }
 
 .account-field {
@@ -398,10 +413,19 @@
   text-align: center;
 }
 
-.account-switch a {
+.auth-switch-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--color-accent);
+  font: inherit;
   font-weight: var(--font-weight-semibold);
-  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.auth-switch-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 /* Login and Register page */
@@ -425,7 +449,7 @@
 }
 
 .auth-page .auth-tab {
-  padding: 0.45rem 0.75rem;
+  padding: 0.35rem 0.5rem;
 }
 
 .auth-page .account-field {
@@ -451,6 +475,12 @@
 }
 
 /* Profile page */
+.profile-page {
+  min-height: 0;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
 .profile-card {
   box-shadow: var(--shadow-sm);
 }
@@ -458,19 +488,19 @@
 .profile-card-body {
   display: grid;
   justify-items: center;
-  padding: clamp(1.25rem, 5vw, 2.5rem);
+  padding: 1.25rem;
 }
 
 .profile-avatar {
   display: grid;
-  width: 96px;
-  height: 96px;
+  width: 64px;
+  height: 64px;
   place-items: center;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.75rem;
   background: var(--color-ink);
   border-radius: 50%;
   color: #fff;
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: var(--font-weight-bold);
 }
 
@@ -479,8 +509,14 @@
 }
 
 .profile-heading h1 {
-  margin-bottom: 0.2rem;
-  font-size: 2.25rem;
+  max-width: 100%;
+  margin-bottom: 0.1rem;
+  font-size: 1.75rem;
+  overflow-wrap: anywhere;
+}
+
+.profile-page .profile-heading > p {
+  margin-bottom: 0.25rem;
 }
 
 .profile-heading > p:last-child {
@@ -489,7 +525,7 @@
 
 .profile-details {
   width: 100%;
-  margin: 1.25rem 0 0;
+  margin: 0.75rem 0 0;
   border-top: 1px solid var(--color-border);
 }
 
@@ -497,7 +533,7 @@
   display: grid;
   grid-template-columns: minmax(5rem, 0.35fr) minmax(0, 0.65fr);
   gap: 1rem;
-  padding: 0.85rem 0;
+  padding: 0.5rem 0;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -577,9 +613,9 @@
     padding: 1.25rem;
   }
 
-  .profile-avatar {
-    width: 82px;
-    height: 82px;
+  .profile-page .profile-avatar {
+    width: 56px;
+    height: 56px;
   }
 }
 /* About and Contact pages */
