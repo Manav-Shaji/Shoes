@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import {
   Container,
   Nav,
@@ -9,10 +9,21 @@ import { Link, useLocation } from "react-router-dom";
 import { BsCart2 } from "react-icons/bs";
 import { SlLogin } from "react-icons/sl";
 import { CgProfile } from "react-icons/cg";
+import { Moon, Sun } from "lucide-react";
+
+import { UserContext } from "../context/UserContext.jsx";
+import { useTheme } from "../context/ThemeContext.jsx";
 
 function Navbar({ cartItems }) {
   const [expanded, setExpanded] = useState(false);
   const { pathname } = useLocation();
+  const { user } = useContext(UserContext);
+  const { theme, toggleTheme } = useTheme();
+
+  const userName = user?.fullName?.trim() || "";
+  const userInitial = userName.charAt(0).toUpperCase();
+
+  const closeMenu = () => setExpanded(false);
 
   return (
     <BootstrapNavbar
@@ -21,25 +32,24 @@ function Navbar({ cartItems }) {
       expanded={expanded}
       onToggle={setExpanded}>
       <Container>
-        {/* Store Logo */}
         <BootstrapNavbar.Brand
           as={Link}
           to="/"
           className="brand-name"
-          onClick={() => setExpanded(false)}>
+          onClick={closeMenu}>
           <span className="brand-mark">S</span>
-          <span>SHOE STORE</span>
+          SHOE STORE
         </BootstrapNavbar.Brand>
-        {/* Mobile Menu Button */}
+
         <BootstrapNavbar.Toggle aria-controls="navbar-menu" />
+
         <BootstrapNavbar.Collapse id="navbar-menu">
-          {/* Main Navigation */}
           <Nav className="site-nav me-auto">
             <Nav.Link
               as={Link}
               to="/"
               active={pathname === "/"}
-              onClick={() => setExpanded(false)}>
+              onClick={closeMenu}>
               Home
             </Nav.Link>
 
@@ -47,11 +57,11 @@ function Navbar({ cartItems }) {
               as={Link}
               to="/shoes"
               active={
-                pathname === "/shoes" ||
+                pathname.startsWith("/shoes") ||
                 pathname.startsWith("/categories/") ||
                 pathname.startsWith("/details/")
               }
-              onClick={() => setExpanded(false)}>
+              onClick={closeMenu}>
               Shoes
             </Nav.Link>
 
@@ -59,7 +69,7 @@ function Navbar({ cartItems }) {
               as={Link}
               to="/about"
               active={pathname === "/about"}
-              onClick={() => setExpanded(false)}>
+              onClick={closeMenu}>
               About
             </Nav.Link>
 
@@ -67,54 +77,60 @@ function Navbar({ cartItems }) {
               as={Link}
               to="/contact"
               active={pathname === "/contact"}
-              onClick={() => setExpanded(false)}>
+              onClick={closeMenu}>
               Contact
             </Nav.Link>
           </Nav>
 
-          {/* Header Icons */}
           <Nav className="header-actions ms-lg-auto align-items-center">
-            {/* Login */}
             <Nav.Link
               as={Link}
-              to="/login"
-              title="Login"
-              aria-label="Login"
-              active={pathname === "/login"}
-              onClick={() => setExpanded(false)}>
+              to={user ? "/profile" : "/login"}
+              title={user ? "Profile" : "Login"}
+              onClick={closeMenu}>
               <SlLogin size={22} />
             </Nav.Link>
 
-            {/* Shopping Cart */}
+            <Nav.Link
+              as="button"
+              type="button"
+              className="header-icon-link theme-toggle"
+              onClick={() => {
+                toggleTheme();
+                closeMenu();
+              }}
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+              title="Toggle theme">
+              {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
+            </Nav.Link>
+
             <Nav.Link
               as={Link}
               to="/cart"
               className="cart-link"
               title="Shopping Cart"
               aria-label={`Shopping cart with ${cartItems} items`}
-              active={pathname === "/cart"}
-              onClick={() => setExpanded(false)}>
+              onClick={closeMenu}>
               <BsCart2 size={22} />
-
               {cartItems > 0 && <span className="cart-count">{cartItems}</span>}
             </Nav.Link>
 
-            {/* Profile Dropdown */}
             <NavDropdown
-              title={<CgProfile size={22} />}
+              className="profile-dropdown"
+              title={
+                userInitial ? (
+                  <span className="profile-initial">{userInitial}</span>
+                ) : (
+                  <CgProfile size={22} />
+                )
+              }
               id="profile-dropdown"
               align="end">
-              <NavDropdown.Item
-                as={Link}
-                to="/profile"
-                active={pathname === "/profile"}>
+              <NavDropdown.Item as={Link} to="/profile">
                 My Profile
               </NavDropdown.Item>
 
-              <NavDropdown.Item
-                as={Link}
-                to="/Admin/ListProducts"
-                active={pathname === "/Admin/ListProducts"}>
+              <NavDropdown.Item as={Link} to="/Admin/ListProducts">
                 Admin Panel
               </NavDropdown.Item>
             </NavDropdown>

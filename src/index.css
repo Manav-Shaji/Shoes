@@ -1,10 +1,46 @@
+/* ==============================
+   LIGHT THEME (DEFAULT)
+============================== */
+
 :root {
-  --color-ink: #171715;
-  --color-muted: #6f706b;
-  --color-surface: #fff;
-  --color-canvas: #f6f6f3;
-  --color-border: #deded8;
-  --color-accent: #b94f2f;
+  color-scheme: light;
+  --bg: #f6f6f3;
+  --surface: #fff;
+  --text: #171715;
+  --text-muted: #6f706b;
+  --border: #deded8;
+  --accent: #b94f2f;
+  --accent-contrast: #fff;
+  --accent-rgb: 185, 79, 47;
+  --button-hover: #343430;
+  --status-positive: #43835d;
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--text);
+  --bs-secondary-color: var(--text-muted);
+  --bs-tertiary-color: var(--text-muted);
+  --bs-emphasis-color: var(--text);
+  --bs-emphasis-color-rgb: 23, 23, 21;
+  --bs-secondary-bg: var(--surface);
+  --bs-border-color: var(--border);
+  --bs-heading-color: var(--text);
+  --bs-link-color: var(--text);
+  --bs-link-hover-color: var(--accent);
+  --bs-dropdown-bg: var(--surface);
+  --bs-dropdown-color: var(--text);
+  --bs-table-bg: var(--surface);
+  --bs-table-color: var(--text);
+  --bs-navbar-color: var(--text-muted);
+  --bs-navbar-hover-color: var(--text);
+  --bs-navbar-active-color: var(--text);
+  --shadow-sm: 0 3px 12px rgb(23 23 21 / 8%);
+  --footer-bg: #171715;
+  --footer-text: #f5f5f0;
+  --footer-link: #d0d0c9;
+  --footer-muted: #b4b4ad;
+  --footer-border: rgb(255 255 255 / 18%);
+  --hero-bg: #171715;
+  --hero-text: #fff;
+  --hero-accent: #f0c4ad;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -23,21 +59,32 @@
   --font-weight-bold: 700;
   --font-weight-heavy: 800;
   --radius-sm: 3px;
-  --shadow-sm: 0 3px 12px rgb(23 23 21 / 8%);
-  --font-family-base: Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-
-  --bs-body-bg: var(--color-canvas);
-  --bs-body-color: var(--color-ink);
-  --bs-border-color: var(--color-border);
-  --bs-primary: var(--color-ink);
-  --bs-primary-rgb: 23, 23, 21;
-  --bs-link-color: var(--color-ink);
-  --bs-link-hover-color: var(--color-accent);
-  --bs-border-radius: var(--radius-sm);
-  --bs-border-radius-sm: var(--radius-sm);
-  --bs-border-radius-lg: var(--radius-sm);
-  --bs-box-shadow: var(--shadow-sm);
+  --font-family-base: Inter, "Segoe UI", Arial, sans-serif;
 }
+
+/* ==============================
+   DARK THEME
+============================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171715;
+  --surface: #252523;
+  --text: #f6f6f3;
+  --text-muted: #c1c1b9;
+  --border: #4a4a44;
+  --accent: #f09978;
+  --accent-contrast: #171715;
+  --accent-rgb: 240, 153, 120;
+  --button-hover: #deded8;
+  --status-positive: #78c793;
+  --bs-emphasis-color-rgb: 246, 246, 243;
+  --shadow-sm: 0 3px 12px rgb(0 0 0 / 28%);
+}
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
 
 * {
   box-sizing: border-box;
@@ -49,16 +96,15 @@ html {
 }
 
 body {
-  min-width: 0;
   margin: 0;
-  background: var(--color-canvas);
-  color: var(--color-ink);
+  min-width: 0;
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-family-base);
   font-size: var(--font-size-base);
-  font-weight: var(--font-weight-regular);
   line-height: 1.6;
+  font-weight: var(--font-weight-regular);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
 #root {
@@ -71,12 +117,9 @@ svg {
   max-width: 100%;
 }
 
-.container {
-  width: min(100% - 2rem, 1320px);
-  max-width: none;
-  padding-right: 0;
-  padding-left: 0;
-}
+/* ==============================
+   TYPOGRAPHY
+============================== */
 
 h1,
 h2,
@@ -84,8 +127,8 @@ h3,
 h4,
 h5,
 h6 {
-  color: var(--color-ink);
-  font-weight: 700;
+  color: var(--text);
+  font-weight: var(--font-weight-bold);
   letter-spacing: -0.035em;
 }
 
@@ -103,13 +146,17 @@ h3 {
 
 .section-eyebrow {
   margin-bottom: var(--space-2);
-  color: var(--color-accent);
+  color: var(--accent);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.14em;
   line-height: 1.4;
   text-transform: uppercase;
 }
+
+/* ==============================
+   BUTTONS AND LINKS
+============================== */
 
 a {
   transition: color 160ms ease;
@@ -118,38 +165,95 @@ a {
 button,
 .btn {
   border-radius: var(--radius-sm);
-  font-weight: 600;
-  transition: color 160ms ease, background-color 160ms ease,
+  font-weight: var(--font-weight-semibold);
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
     border-color 160ms ease;
 }
-
 .btn-primary {
-  --bs-btn-bg: var(--color-ink);
-  --bs-btn-border-color: var(--color-ink);
-  --bs-btn-hover-bg: #343430;
-  --bs-btn-hover-border-color: #343430;
-  --bs-btn-active-bg: #343430;
-  --bs-btn-active-border-color: #343430;
-  --bs-btn-disabled-bg: #777771;
-  --bs-btn-disabled-border-color: #777771;
+  --bs-btn-color: var(--bg);
+  --bs-btn-bg: var(--text);
+  --bs-btn-border-color: var(--text);
+  --bs-btn-hover-color: var(--bg);
+  --bs-btn-hover-bg: var(--button-hover);
+  --bs-btn-hover-border-color: var(--button-hover);
+  --bs-btn-active-color: var(--bg);
+  --bs-btn-active-bg: var(--button-hover);
+  --bs-btn-active-border-color: var(--button-hover);
+  --bs-btn-disabled-color: var(--bg);
+  --bs-btn-disabled-bg: var(--text-muted);
+  --bs-btn-disabled-border-color: var(--text-muted);
 }
+
+.btn-outline-dark {
+  --bs-btn-color: var(--text);
+  --bs-btn-border-color: var(--border);
+  --bs-btn-hover-color: var(--bg);
+  --bs-btn-hover-bg: var(--text);
+  --bs-btn-hover-border-color: var(--text);
+  --bs-btn-active-color: var(--bg);
+  --bs-btn-active-bg: var(--text);
+  --bs-btn-active-border-color: var(--text);
+  --bs-btn-disabled-color: var(--text-muted);
+  --bs-btn-disabled-border-color: var(--border);
+}
+
+/* ==============================
+   FORMS
+============================== */
 
 .form-control,
 .form-select {
-  border-color: var(--color-border);
+  border-color: var(--border);
   border-radius: var(--radius-sm);
 }
 
 .form-control:focus,
 .form-select:focus {
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 0.2rem rgb(185 79 47 / 18%);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgb(var(--accent-rgb) / 18%);
 }
 
+/* ==============================
+   KEYBOARD FOCUS
+============================== */
+
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
+
+/* ==============================
+   THEME TRANSITIONS
+============================== */
+
+.custom-navbar,
+.profile-dropdown .dropdown-menu,
+.profile-dropdown .dropdown-item,
+.product-card,
+.product-listing-empty,
+.account-panel,
+.profile-card,
+.cart-panel,
+.cart-table,
+.admin-table-panel,
+.form-control,
+.form-select,
+.site-footer,
+.support-cta {
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+:root[data-theme="dark"] .custom-navbar .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
 
 @media (prefers-reduced-motion: reduce) {
   *,

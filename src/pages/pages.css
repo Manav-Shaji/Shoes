@@ -1,7 +1,6 @@
-/* Home page */
+/* Home page styles */
 .home-content {
-  padding-top: clamp(3rem, 6vw, 5.5rem);
-  padding-bottom: clamp(3rem, 6vw, 5.5rem);
+  padding-block: clamp(3rem, 6vw, 5.5rem);
 }
 
 .home-featured {
@@ -25,7 +24,7 @@
 .section-description {
   max-width: 38rem;
   margin: 0;
-  color: var(--color-muted);
+  color: var(--text-muted);
 }
 
 .home-section-heading > .btn {
@@ -36,7 +35,7 @@
 .home-category-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--border);
 }
 
 .home-category-link {
@@ -46,8 +45,8 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1.25rem 1rem 1.25rem 0;
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-ink);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
   font-size: 1.05rem;
   font-weight: 600;
   text-decoration: none;
@@ -56,12 +55,12 @@
 
 .home-category-link:hover,
 .home-category-link:focus-visible {
-  color: var(--color-accent);
+  color: var(--accent);
 }
 
 .home-category-arrow {
   flex: 0 0 auto;
-  color: var(--color-accent);
+  color: var(--accent);
   transition: transform 160ms ease;
 }
 
@@ -85,11 +84,10 @@
     width: 100%;
   }
 }
-/* Shoes and Category pages */
+/* Shared listing styles for Shoes and Category pages */
 .product-listing-page {
   min-height: 55vh;
-  padding-top: clamp(2.75rem, 6vw, 5rem);
-  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+  padding-block: clamp(2.75rem, 6vw, 5rem) clamp(3.5rem, 7vw, 6rem);
 }
 
 .product-listing-heading {
@@ -108,20 +106,20 @@
 
 .product-listing-description {
   margin: 0;
-  color: var(--color-muted);
+  color: var(--text-muted);
 }
 
 .product-listing-count {
   flex: 0 0 auto;
   padding-bottom: 0.25rem;
-  color: var(--color-muted);
+  color: var(--text-muted);
   font-size: 0.88rem;
 }
 
 .product-listing-empty {
   padding: clamp(2.5rem, 6vw, 5rem) 1.5rem;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
+  border: 1px solid var(--border);
+  background: var(--surface);
   text-align: center;
 }
 
@@ -132,7 +130,7 @@
 
 .product-listing-empty p {
   margin-bottom: 1.5rem;
-  color: var(--color-muted);
+  color: var(--text-muted);
 }
 
 @media (max-width: 575.98px) {
@@ -147,12 +145,10 @@
     padding-bottom: 0;
   }
 }
-/* Product Details page */
+/* Product details page styles */
 .product-detail-page {
   width: min(100% - 2rem, 1200px);
-  max-width: 1200px;
-  padding-top: clamp(1.25rem, 3vw, 2rem);
-  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  padding-block: clamp(1.25rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .product-detail-image-wrap {
@@ -160,9 +156,9 @@
   max-width: 420px;
   margin-inline: auto;
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--color-canvas);
+  background: var(--bg);
   aspect-ratio: 1 / 1;
 }
 
@@ -180,7 +176,7 @@
 
 .product-detail-category {
   padding: 0.4rem 0.6rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   font-size: 0.72rem;
   font-weight: 600;
@@ -190,7 +186,7 @@
 
 .product-detail-brand {
   margin: 0.75rem 0 0.25rem;
-  color: var(--color-muted);
+  color: var(--text-muted);
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -206,7 +202,7 @@
 
 .product-detail-price {
   margin-bottom: 0.55rem;
-  color: var(--color-ink);
+  color: var(--text);
   font-size: clamp(1.625rem, 2.4vw, 1.875rem);
   font-weight: 700;
 }
@@ -216,12 +212,12 @@
   align-items: center;
   gap: 0.45rem;
   margin-bottom: 0.45rem;
-  color: var(--color-ink);
+  color: var(--text);
   font-size: 0.95rem;
 }
 
 .product-detail-rating svg {
-  color: var(--color-accent);
+  color: var(--accent);
 }
 
 .product-detail-stock {
@@ -229,7 +225,7 @@
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 0.65rem;
-  color: var(--color-muted);
+  color: var(--text-muted);
   font-size: 0.93rem;
 }
 
@@ -237,17 +233,17 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #43835d;
+  background: var(--status-positive);
 }
 
 .product-detail-stock span.out-of-stock {
-  background: var(--color-accent);
+  background: var(--accent);
 }
 
 .product-detail-description {
   max-width: 32rem;
   margin-bottom: 0;
-  color: var(--color-muted);
+  color: var(--text-muted);
   font-size: 0.95rem;
   line-height: 1.65;
 }
@@ -265,27 +261,26 @@
 }
 
 .product-detail-note {
-  color: var(--color-muted);
+  color: var(--text-muted);
   font-size: 0.78rem;
 }
 
 .product-detail-back {
   display: inline-block;
   margin-top: 0.65rem;
-  color: var(--color-ink);
+  color: var(--text);
   font-size: 0.9rem;
   font-weight: 600;
-  text-decoration-color: var(--color-accent);
+  text-decoration-color: var(--accent);
   text-underline-offset: 4px;
 }
 
 .product-detail-back:hover {
-  color: var(--color-accent);
+  color: var(--accent);
 }
 
 .product-not-found {
-  padding-top: 5rem;
-  padding-bottom: 5rem;
+  padding-block: 5rem;
 }
 
 .product-not-found h1 {
@@ -317,19 +312,18 @@
     font-size: 0.9rem;
   }
 }
-/* Shared Login, Register, Profile, and Cart styles */
+/* Shared styles for Login, Register, Profile, and Cart pages */
 .account-page {
   min-height: 55vh;
-  padding-top: clamp(2.75rem, 6vw, 5.25rem);
-  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+  padding-block: clamp(2.75rem, 6vw, 5.25rem) clamp(3.5rem, 7vw, 6rem);
 }
 
 .account-panel,
 .profile-card,
 .cart-panel {
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--color-surface);
+  background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
 
@@ -349,7 +343,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   width: 100%;
   margin-bottom: 1.5rem;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--border);
 }
 
 .auth-tab {
@@ -363,7 +357,7 @@
   border-bottom: 3px solid transparent;
   border-radius: 0;
   background: transparent;
-  color: #999;
+  color: var(--text-muted);
   font-size: 16px;
   font-family: inherit;
   font-weight: 500;
@@ -376,13 +370,13 @@
 }
 
 .auth-tab.active {
-  border-bottom-color: #222;
-  color: #222;
+  border-bottom-color: var(--text);
+  color: var(--text);
   font-weight: 700;
 }
 
 .auth-tab:focus-visible {
-  box-shadow: inset 0 0 0 2px #555;
+  box-shadow: inset 0 0 0 2px var(--accent);
 }
 
 .account-field {
@@ -391,7 +385,7 @@
 
 .account-field .form-label {
   margin-bottom: 0.4rem;
-  color: var(--color-ink);
+  color: var(--text);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
 }
@@ -409,7 +403,7 @@
 
 .account-switch {
   margin: 1.25rem 0 0;
-  color: var(--color-muted);
+  color: var(--text-muted);
   text-align: center;
 }
 
@@ -417,22 +411,21 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--color-accent);
+  color: var(--accent);
   font: inherit;
   font-weight: var(--font-weight-semibold);
   cursor: pointer;
 }
 
 .auth-switch-button:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-/* Login and Register page */
+/* Login and Register page-specific styles */
 .auth-page {
   min-height: auto;
-  padding-top: clamp(0.75rem, 2vw, 1.25rem);
-  padding-bottom: clamp(0.75rem, 2vw, 1.25rem);
+  padding-block: clamp(0.75rem, 2vw, 1.25rem);
 }
 
 .auth-page .account-panel {
@@ -474,15 +467,10 @@
   margin-top: 0.55rem;
 }
 
-/* Profile page */
+/* Profile page styles */
 .profile-page {
   min-height: 0;
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
-}
-
-.profile-card {
-  box-shadow: var(--shadow-sm);
+  padding-block: 1.25rem;
 }
 
 .profile-card-body {
@@ -491,15 +479,49 @@
   padding: 1.25rem;
 }
 
+.profile-logout-button {
+  --bs-btn-color: var(--accent-contrast);
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: var(--bg);
+  --bs-btn-hover-bg: var(--button-hover);
+  --bs-btn-hover-border-color: var(--button-hover);
+  --bs-btn-active-color: var(--bg);
+  --bs-btn-active-bg: var(--button-hover);
+  --bs-btn-active-border-color: var(--button-hover);
+  --bs-btn-disabled-color: var(--bg);
+  --bs-btn-disabled-bg: var(--text-muted);
+  --bs-btn-disabled-border-color: var(--text-muted);
+  min-width: 9rem;
+  min-height: 48px;
+  margin-top: 1.25rem;
+  padding: 0.65rem 1.25rem;
+  font-weight: var(--font-weight-semibold);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.profile-logout-button:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-logout-button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
 .profile-avatar {
   display: grid;
   width: 64px;
   height: 64px;
   place-items: center;
   margin-bottom: 0.75rem;
-  background: var(--color-ink);
+  background: var(--text);
   border-radius: 50%;
-  color: #fff;
+  color: var(--bg);
   font-size: 1.5rem;
   font-weight: var(--font-weight-bold);
 }
@@ -520,13 +542,13 @@
 }
 
 .profile-heading > p:last-child {
-  color: var(--color-muted);
+  color: var(--text-muted);
 }
 
 .profile-details {
   width: 100%;
   margin: 0.75rem 0 0;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--border);
 }
 
 .profile-details div {
@@ -534,11 +556,11 @@
   grid-template-columns: minmax(5rem, 0.35fr) minmax(0, 0.65fr);
   gap: 1rem;
   padding: 0.5rem 0;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--border);
 }
 
 .profile-details dt {
-  color: var(--color-muted);
+  color: var(--text-muted);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
 }
@@ -556,26 +578,49 @@
   margin: 0;
 }
 
-/* Cart page */
+/* Cart page styles */
 .cart-panel {
   overflow: hidden;
 }
 
 .cart-table {
+  --bs-table-bg: var(--surface);
+  --bs-table-color: var(--text);
+  --bs-table-border-color: var(--border);
+  --bs-table-hover-bg: var(--bg);
+  --bs-table-hover-color: var(--text);
   min-width: 880px;
 }
 
 .cart-table thead th {
   padding: 1rem;
-  background: var(--color-ink);
-  border-color: var(--color-ink);
-  color: #fff;
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
   font-size: var(--font-size-sm);
 }
 
 .cart-table td {
   padding: 1rem;
-  border-color: var(--color-border);
+  border-color: var(--border);
+}
+
+/* Admin table theme colors */
+.admin-table {
+  --bs-table-bg: var(--surface);
+  --bs-table-color: var(--text);
+  --bs-table-border-color: var(--border);
+  --bs-table-hover-bg: var(--bg);
+  --bs-table-hover-color: var(--text);
+}
+
+/* Product details Badge theme colors */
+.product-detail-category.bg-light {
+  background-color: var(--surface) !important;
+}
+
+.product-detail-category.text-dark {
+  color: var(--text) !important;
 }
 
 .cart-product {
@@ -590,13 +635,13 @@
   height: 64px;
   flex: 0 0 64px;
   border-radius: var(--radius-sm);
-  background: var(--color-canvas);
+  background: var(--bg);
   object-fit: cover;
 }
 
 .cart-empty {
   height: 180px;
-  color: var(--color-muted);
+  color: var(--text-muted);
   text-align: center;
   vertical-align: middle;
 }
@@ -618,11 +663,10 @@
     height: 56px;
   }
 }
-/* About and Contact pages */
+/* Shared styles for About and Contact pages */
 .support-page {
   min-height: 55vh;
-  padding-top: clamp(2.75rem, 6vw, 5.25rem);
-  padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
+  padding-block: clamp(2.75rem, 6vw, 5.25rem) clamp(3.5rem, 7vw, 6.5rem);
 }
 
 .support-hero {
@@ -631,7 +675,7 @@
   align-items: end;
   gap: clamp(2rem, 6vw, 6rem);
   padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--border);
 }
 
 .support-hero h1 {
@@ -644,12 +688,12 @@
 .support-hero-copy {
   max-width: 34rem;
   margin: 0 0 0.35rem;
-  color: var(--color-muted);
+  color: var(--text-muted);
   font-size: clamp(1.05rem, 2vw, 1.25rem);
   line-height: 1.65;
 }
 
-/* About page */
+/* About page styles */
 .about-story {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -667,7 +711,7 @@
   display: grid;
   gap: 1rem;
   max-width: 40rem;
-  color: var(--color-muted);
+  color: var(--text-muted);
   font-size: 1.05rem;
 }
 
@@ -678,14 +722,14 @@
 .about-values {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .about-value-card {
   min-width: 0;
   padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-right: 1px solid var(--color-border);
+  border-right: 1px solid var(--border);
 }
 
 .about-value-card:last-child {
@@ -695,7 +739,7 @@
 .about-value-card span {
   display: block;
   margin-bottom: 2.5rem;
-  color: var(--color-accent);
+  color: var(--accent);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-bold);
 }
@@ -706,31 +750,31 @@
 
 .about-value-card p {
   margin: 0;
-  color: var(--color-muted);
+  color: var(--text-muted);
 }
 
 .support-cta {
   margin-top: clamp(3rem, 7vw, 6rem);
   padding: clamp(2rem, 5vw, 4rem);
-  background: var(--color-ink);
-  color: #fff;
+  background: var(--text);
+  color: var(--bg);
 }
 
 .support-cta h2 {
   margin: 0;
-  color: #fff;
+  color: var(--bg);
   font-size: clamp(2rem, 4vw, 3.5rem);
 }
 
 .support-cta .btn {
   min-height: 48px;
   padding: 0.75rem 1.25rem;
-  background: #fff;
-  border-color: #fff;
-  color: var(--color-ink);
+  background: var(--bg);
+  border-color: var(--bg);
+  color: var(--text);
 }
 
-/* Contact page */
+/* Contact page styles */
 .contact-layout {
   padding-top: clamp(2.5rem, 6vw, 5rem);
 }
@@ -756,15 +800,15 @@
   gap: 0.9rem;
   min-height: 76px;
   padding: 0.85rem 1rem;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-ink);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
   text-decoration: none;
 }
 
 .contact-details a:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .contact-details svg {
@@ -781,7 +825,7 @@
 
 .contact-details small {
   margin-bottom: 0.1rem;
-  color: var(--color-muted);
+  color: var(--text-muted);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
@@ -789,13 +833,13 @@
 
 .contact-form-panel {
   padding: clamp(1.25rem, 4vw, 2.5rem);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
+  border: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .contact-form .form-label {
   margin-bottom: 0.45rem;
-  color: var(--color-ink);
+  color: var(--text);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
 }
@@ -836,7 +880,7 @@
 
   .about-value-card {
     border-right: 0;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--border);
   }
 
   .about-value-card:last-child {
@@ -859,17 +903,16 @@
     width: 100%;
   }
 }
-/* Admin page */
+/* Admin page styles */
 .admin-page {
   min-height: 55vh;
-  padding-top: clamp(2.75rem, 6vw, 5.25rem);
-  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+  padding-block: clamp(2.75rem, 6vw, 5.25rem) clamp(3.5rem, 7vw, 6rem);
 }
 
 .admin-table-panel {
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
+  border: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .admin-table {
@@ -878,9 +921,9 @@
 
 .admin-table thead th {
   padding: 1rem;
-  background: var(--color-ink);
-  border-color: var(--color-ink);
-  color: #fff;
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
   font-size: var(--font-size-sm);
   white-space: nowrap;
 }

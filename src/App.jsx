@@ -11,74 +11,96 @@ import Shoes from "./pages/Shoes.jsx";
 import Auth from "./pages/Auth.jsx";
 import Cart from "./pages/Cart.jsx";
 import Profile from "./pages/Profile.jsx";
-// import Register from "./pages/Register.jsx";
 import ListProducts from "./Admin/ListProducts.jsx";
+import { UserContext } from "./context/UserContext.jsx";
+import { ThemeProvider } from "./context/ThemeContext.jsx";
 
 function App() {
   const [cartItems, setCartItems] = useState(
-    JSON.parse(localStorage.getItem("cartItems")) || [],
+    () => JSON.parse(localStorage.getItem("cartItems")) || [],
   );
+  const [user, setUser] = useState(null);
+  const [accounts, setAccounts] = useState([]);
   const handleAddToCart = (product) => {
-    if (product.stock < 1) {
-      return;
-    }
-    const productIndex = cartItems.findIndex((item) => item.id === product.id);
-    const updatedItems = [...cartItems];
-    if (productIndex !== -1) {
-      updatedItems[productIndex] = {
-        ...updatedItems[productIndex],
-        quantity: updatedItems[productIndex].quantity + 1,
-      };
-    } else {
-      updatedItems.push({ ...product, quantity: 1 });
-    }
-    setCartItems(updatedItems);
-    localStorage.setItem("cartItems", JSON.stringify(updatedItems));
+    if (product.stock < 1) return;
+    setCartItems((prev) => {
+      const exists = prev.some((item) => item.id === product.id);
+      const updated = exists
+        ? prev.map((item) =>
+            item.id === product.id
+              ? { ...item, quantity: item.quantity + 1 }
+              : item,
+          )
+        : [...prev, { ...product, quantity: 1 }];
+      localStorage.setItem("cartItems", JSON.stringify(updated));
+      return updated;
+    });
   };
   const cartItemCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0,
   );
-  const [user, setUser] = useState(null);
-
+  const registerUser = (profile, password) => {
+    const email = profile.email.trim().toLowerCase();
+    if (accounts.some((acc) => acc.profile.email === email)) return false;
+    const newProfile = { ...profile, email };
+    setAccounts((prev) => [...prev, { profile: newProfile, password }]);
+    setUser(newProfile);
+    return true;
+  };
+  const loginUser = (email, password) => {
+    const account = accounts.find(
+      (acc) =>
+        acc.profile.email === email.trim().toLowerCase() &&
+        acc.password === password,
+    );
+    if (!account) return false;
+    setUser(account.profile);
+    return true;
+  };
+  const logoutUser = () => setUser(null);
   return (
-    <BrowserRouter>
-      <Navbar cartItems={cartItemCount} />
-      <Routes>
-        <Route path="/" element={<Home handleAddToCart={handleAddToCart} />} />
-        <Route
-          path="/shoes"
-          element={<Shoes handleAddToCart={handleAddToCart} />}
-        />
-        <Route
-          path="/categories/:category"
-          element={<Category handleAddToCart={handleAddToCart} />}
-        />
-        <Route
-          path="/details/:id"
-          element={<ProductDetails handleAddToCart={handleAddToCart} />}
-        />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/profile" element={<Profile user={user} />} />
-        <Route path="/cart" element={<Cart cartItems={cartItems} />} />
-        <Route
-          path="/login"
-          element={<Auth key="login" setUser={setUser} initialTab="login" />}
-        />
-        <Route
-          path="/register"
-          element={
-            <Auth key="register" setUser={setUser} initialTab="register" />
-          }
-        />
-        {/* <Route path="/register" element={<Register setUser={setUser} />} /> */}
+    <ThemeProvider>
+      <UserContext.Provider
+        value={{ user, registerUser, loginUser, logoutUser }}>
+        <BrowserRouter>
+          <Navbar cartItems={cartItemCount} />
+          <Routes>
+            <Route
+              path="/"
+              element={<Home handleAddToCart={handleAddToCart} />}
+            />
+            <Route
+              path="/shoes"
+              element={<Shoes handleAddToCart={handleAddToCart} />}
+            />
+            <Route
+              path="/categories/:category"
+              element={<Category handleAddToCart={handleAddToCart} />}
+            />
+            <Route
+              path="/details/:id"
+              element={<ProductDetails handleAddToCart={handleAddToCart} />}
+            />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/cart" element={<Cart cartItems={cartItems} />} />
+            <Route
+              path="/login"
+              element={<Auth key="login" initialTab="login" />}
+            />
+            <Route
+              path="/register"
+              element={<Auth key="register" initialTab="register" />}
+            />
+            <Route path="/Admin/ListProducts" element={<ListProducts />} />
+          </Routes>
 
-        <Route path="/Admin/ListProducts" element={<ListProducts />} />
-      </Routes>
-      <Footer />
-    </BrowserRouter>
+          <Footer />
+        </BrowserRouter>
+      </UserContext.Provider>
+    </ThemeProvider>
   );
 }
-
 export default App;

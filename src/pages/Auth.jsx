@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Button, Col, Container, Row, Form } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
+import { UserContext } from "../context/UserContext.jsx";
 
-function Auth({ initialTab = "login", setUser }) {
+function Auth({ initialTab = "login" }) {
   const navigate = useNavigate();
+  const { registerUser, loginUser } = useContext(UserContext);
   const [isRegister, setIsRegister] = useState(initialTab === "register");
   const [formData, setFormData] = useState({
     fullName: "",
@@ -25,10 +27,19 @@ function Auth({ initialTab = "login", setUser }) {
   function handleSubmit(e) {
     e.preventDefault();
     setError("");
+
     if (!isRegister) {
-      setError("Login is not available yet.");
+      const isLoggedIn = loginUser(formData.email, formData.password);
+
+      if (!isLoggedIn) {
+        setError("Invalid email or password.");
+        return;
+      }
+
+      navigate("/profile");
       return;
     }
+
     if (
       !formData.fullName.trim() ||
       !formData.email.trim() ||
@@ -41,13 +52,20 @@ function Auth({ initialTab = "login", setUser }) {
       setError("Passwords do not match.");
       return;
     }
-    setUser({
+
+    const isRegistered = registerUser({
       fullName: formData.fullName,
       phone: formData.phone,
       address: formData.address,
       email: formData.email,
       role: formData.role,
-    });
+    }, formData.password);
+
+    if (!isRegistered) {
+      setError("An account with this email already exists.");
+      return;
+    }
+
     alert("Registration Successful!");
     navigate("/profile");
   }
