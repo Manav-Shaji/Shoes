@@ -6,7 +6,6 @@ function ProductCard({ products, handleAddToCart }) {
     <Row className="product-grid g-4">
       {products.map((product) => {
         const isOutOfStock = product.stock < 1;
-
         return (
           <Col xs={12} sm={6} lg={4} xl={3} key={product.id}>
             <Card className="product-card h-100">
@@ -23,10 +22,8 @@ function ProductCard({ products, handleAddToCart }) {
                   />
                 </div>
               </Link>
-
               <Card.Body className="product-card-body">
                 <span className="product-card-brand">{product.brand}</span>
-
                 <Card.Title>
                   <Link
                     to={`/details/${product.id}`}
@@ -35,16 +32,13 @@ function ProductCard({ products, handleAddToCart }) {
                     {product.name}
                   </Link>
                 </Card.Title>
-
                 <span className="product-card-category">
                   {product.category}
                 </span>
-
                 <div className="product-card-purchase">
                   <strong className="product-card-price">
                     ₹{product.price.toLocaleString("en-IN")}
                   </strong>
-
                   <Button
                     variant="primary"
                     className="product-card-add"

@@ -21,9 +21,7 @@ function ProductDetails({ handleAddToCart }) {
       </Container>
     );
   }
-
   const isOutOfStock = product.stock < 1;
-
   return (
     <Container as="main" className="product-detail-page">
       <Row className="g-3 g-lg-4 align-items-center">

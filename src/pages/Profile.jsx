@@ -1,10 +1,9 @@
-import { useContext } from "react";
 import { Button, Card, Col, Container, Row } from "react-bootstrap";
 import { Link, useNavigate } from "react-router-dom";
-import { UserContext } from "../context/UserContext.jsx";
+import { useUser } from "../context/UserContext.jsx";
 
 function Profile() {
-  const { user, logoutUser } = useContext(UserContext);
+  const { user, logoutUser } = useUser();
   const navigate = useNavigate();
   const handleLogout = () => {
     logoutUser();

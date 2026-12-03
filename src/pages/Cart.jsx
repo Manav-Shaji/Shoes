@@ -2,13 +2,11 @@ import { Container, Table } from "react-bootstrap";
 import { Link } from "react-router-dom";
 
 const formatPrice = (price) => `₹${price.toLocaleString("en-IN")}`;
-
 function Cart({ cartItems }) {
   const grandTotal = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
     0,
   );
-
   return (
     <main className="account-page">
       <Container>

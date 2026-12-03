@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import {
   Container,
   Nav,
@@ -10,19 +10,16 @@ import { BsCart2 } from "react-icons/bs";
 import { SlLogin } from "react-icons/sl";
 import { CgProfile } from "react-icons/cg";
 import { Moon, Sun } from "lucide-react";
-
-import { UserContext } from "../context/UserContext.jsx";
+import { useUser } from "../context/UserContext.jsx";
 import { useTheme } from "../context/ThemeContext.jsx";
 
 function Navbar({ cartItems }) {
   const [expanded, setExpanded] = useState(false);
   const { pathname } = useLocation();
-  const { user } = useContext(UserContext);
+  const { user } = useUser();
   const { theme, toggleTheme } = useTheme();
-
   const userName = user?.fullName?.trim() || "";
   const userInitial = userName.charAt(0).toUpperCase();
-
   const closeMenu = () => setExpanded(false);
 
   return (
@@ -40,9 +37,7 @@ function Navbar({ cartItems }) {
           <span className="brand-mark">S</span>
           SHOE STORE
         </BootstrapNavbar.Brand>
-
         <BootstrapNavbar.Toggle aria-controls="navbar-menu" />
-
         <BootstrapNavbar.Collapse id="navbar-menu">
           <Nav className="site-nav me-auto">
             <Nav.Link
@@ -52,7 +47,6 @@ function Navbar({ cartItems }) {
               onClick={closeMenu}>
               Home
             </Nav.Link>
-
             <Nav.Link
               as={Link}
               to="/shoes"
@@ -64,7 +58,6 @@ function Navbar({ cartItems }) {
               onClick={closeMenu}>
               Shoes
             </Nav.Link>
-
             <Nav.Link
               as={Link}
               to="/about"
@@ -72,7 +65,6 @@ function Navbar({ cartItems }) {
               onClick={closeMenu}>
               About
             </Nav.Link>
-
             <Nav.Link
               as={Link}
               to="/contact"
@@ -81,7 +73,6 @@ function Navbar({ cartItems }) {
               Contact
             </Nav.Link>
           </Nav>
-
           <Nav className="header-actions ms-lg-auto align-items-center">
             <Nav.Link
               as={Link}
@@ -90,7 +81,6 @@ function Navbar({ cartItems }) {
               onClick={closeMenu}>
               <SlLogin size={22} />
             </Nav.Link>
-
             <Nav.Link
               as="button"
               type="button"
@@ -103,7 +93,6 @@ function Navbar({ cartItems }) {
               title="Toggle theme">
               {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
             </Nav.Link>
-
             <Nav.Link
               as={Link}
               to="/cart"
@@ -114,7 +103,6 @@ function Navbar({ cartItems }) {
               <BsCart2 size={22} />
               {cartItems > 0 && <span className="cart-count">{cartItems}</span>}
             </Nav.Link>
-
             <NavDropdown
               className="profile-dropdown"
               title={
@@ -129,7 +117,6 @@ function Navbar({ cartItems }) {
               <NavDropdown.Item as={Link} to="/profile">
                 My Profile
               </NavDropdown.Item>
-
               <NavDropdown.Item as={Link} to="/Admin/ListProducts">
                 Admin Panel
               </NavDropdown.Item>

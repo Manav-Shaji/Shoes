@@ -8,7 +8,6 @@ import { products } from "../data/products";
 function Home({ handleAddToCart }) {
   const featuredProducts = products.slice(0, 4);
   const categories = [...new Set(products.map((product) => product.category))];
-
   return (
     <main className="home-page">
       <ShoeCarousel />
@@ -32,7 +31,6 @@ function Home({ handleAddToCart }) {
             handleAddToCart={handleAddToCart}
           />
         </section>
-
         <section
           className="home-categories"
           aria-labelledby="categories-heading"

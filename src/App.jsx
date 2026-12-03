@@ -12,15 +12,13 @@ import Auth from "./pages/Auth.jsx";
 import Cart from "./pages/Cart.jsx";
 import Profile from "./pages/Profile.jsx";
 import ListProducts from "./Admin/ListProducts.jsx";
-import { UserContext } from "./context/UserContext.jsx";
+import { UserProvider } from "./context/UserContext.jsx";
 import { ThemeProvider } from "./context/ThemeContext.jsx";
 
 function App() {
   const [cartItems, setCartItems] = useState(
     () => JSON.parse(localStorage.getItem("cartItems")) || [],
   );
-  const [user, setUser] = useState(null);
-  const [accounts, setAccounts] = useState([]);
   const handleAddToCart = (product) => {
     if (product.stock < 1) return;
     setCartItems((prev) => {
@@ -40,29 +38,9 @@ function App() {
     (total, item) => total + item.quantity,
     0,
   );
-  const registerUser = (profile, password) => {
-    const email = profile.email.trim().toLowerCase();
-    if (accounts.some((acc) => acc.profile.email === email)) return false;
-    const newProfile = { ...profile, email };
-    setAccounts((prev) => [...prev, { profile: newProfile, password }]);
-    setUser(newProfile);
-    return true;
-  };
-  const loginUser = (email, password) => {
-    const account = accounts.find(
-      (acc) =>
-        acc.profile.email === email.trim().toLowerCase() &&
-        acc.password === password,
-    );
-    if (!account) return false;
-    setUser(account.profile);
-    return true;
-  };
-  const logoutUser = () => setUser(null);
   return (
     <ThemeProvider>
-      <UserContext.Provider
-        value={{ user, registerUser, loginUser, logoutUser }}>
+      <UserProvider>
         <BrowserRouter>
           <Navbar cartItems={cartItemCount} />
           <Routes>
@@ -99,7 +77,7 @@ function App() {
 
           <Footer />
         </BrowserRouter>
-      </UserContext.Provider>
+      </UserProvider>
     </ThemeProvider>
   );
 }
