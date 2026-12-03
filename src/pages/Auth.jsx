@@ -1,13 +1,16 @@
 import { useState } from "react";
+import { Formik } from "formik";
 import { Button, Col, Container, Row, Form } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../context/UserContext.jsx";
+import { loginSchema, registrationSchema } from "../validation/authSchema.js";
 
 function Auth({ initialTab = "login" }) {
   const navigate = useNavigate();
   const { registerUser, loginUser } = useUser();
   const [isRegister, setIsRegister] = useState(initialTab === "register");
-  const [formData, setFormData] = useState({
+  const [error, setError] = useState("");
+  const initialValues = {
     fullName: "",
     phone: "",
     address: "",
@@ -15,68 +18,39 @@ function Auth({ initialTab = "login" }) {
     password: "",
     confirmPassword: "",
     role: "user",
-  });
-  const [error, setError] = useState("");
-  const [validated, setValidated] = useState(false);
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
   };
-  const validateLogin = () => {
-    if (!formData.email.trim() || !formData.password) {
-      setError("Please fill in all required fields.");
-      return false;
-    }
-    return true;
-  };
-  const validateForm = () => {
-    if (
-      !formData.fullName.trim() ||
-      !formData.email.trim() ||
-      !formData.password
-    ) {
-      setError("Please fill in all required fields.");
-      return false;
-    }
-    if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match.");
-      return false;
-    }
-    return true;
-  };
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = (values) => {
     setError("");
-    setValidated(true);
-    if (!isRegister) {
-      if (!validateLogin()) return;
-      const success = loginUser(formData.email, formData.password);
+    const email = values.email.trim().toLowerCase();
+    if (isRegister) {
+      const success = registerUser(
+        {
+          fullName: values.fullName,
+          phone: values.phone,
+          address: values.address,
+          email: email,
+          role: values.role,
+        },
+        values.password,
+      );
+      if (!success) {
+        setError("Email already exists.");
+        return;
+      }
+      alert("Registration Successful!");
+    } else {
+      const success = loginUser(email, values.password);
       if (!success) {
         setError("Invalid email or password.");
         return;
       }
-      navigate("/profile");
-      return;
     }
-    if (!validateForm()) return;
-    const success = registerUser(
-      {
-        fullName: formData.fullName,
-        phone: formData.phone,
-        address: formData.address,
-        email: formData.email,
-        role: formData.role,
-      },
-      formData.password,
-    );
-    if (!success) {
-      setError("Email already exists.");
-      return;
-    }
-    alert("Registration Successful!");
     navigate("/profile");
+  };
+  const switchTab = (register, resetForm) => {
+    setIsRegister(register);
+    setError("");
+    resetForm();
   };
   return (
     <main className="account-page auth-page">
@@ -94,159 +68,166 @@ function Auth({ initialTab = "login" }) {
                 <button
                   type="button"
                   className={!isRegister ? "auth-tab active" : "auth-tab"}
-                  onClick={() => {
-                    setIsRegister(false);
-                    setError("");
-                    setValidated(false);
-                  }}>
+                  onClick={() => setIsRegister(false)}>
                   Login
                 </button>
                 <button
                   type="button"
                   className={isRegister ? "auth-tab active" : "auth-tab"}
-                  onClick={() => {
-                    setIsRegister(true);
-                    setError("");
-                    setValidated(false);
-                  }}>
+                  onClick={() => setIsRegister(true)}>
                   Register
                 </button>
               </nav>
-              <Form noValidate validated={validated} onSubmit={handleSubmit}>
-                {error && <p className="text-danger">{error}</p>}
-                {isRegister && (
-                  <>
+              <Formik
+                initialValues={initialValues}
+                validationSchema={isRegister ? registrationSchema : loginSchema}
+                onSubmit={handleSubmit}>
+                {({
+                  values,
+                  errors,
+                  touched,
+                  handleChange,
+                  handleBlur,
+                  handleSubmit,
+                  resetForm,
+                }) => (
+                  <Form
+                    noValidate
+                    onSubmit={handleSubmit}
+                    onChange={() => setError("")}>
+                    {error && <p className="text-danger">{error}</p>}
+                    {isRegister && (
+                      <>
+                        <Form.Group className="account-field">
+                          <Form.Label>Full Name</Form.Label>
+                          <Form.Control
+                            name="fullName"
+                            placeholder="Enter your full name"
+                            value={values.fullName}
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            isInvalid={touched.fullName && !!errors.fullName}
+                          />
+                          <Form.Control.Feedback type="invalid">
+                            {errors.fullName}
+                          </Form.Control.Feedback>
+                        </Form.Group>
+                        <Form.Group className="account-field">
+                          <Form.Label>Phone Number</Form.Label>
+                          <Form.Control
+                            type="tel"
+                            name="phone"
+                            placeholder="Enter phone number"
+                            value={values.phone}
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                          />
+                        </Form.Group>
+                        <Form.Group className="account-field">
+                          <Form.Label>Address</Form.Label>
+                          <Form.Control
+                            as="textarea"
+                            rows={2}
+                            name="address"
+                            placeholder="Enter your address"
+                            value={values.address}
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                          />
+                        </Form.Group>
+                      </>
+                    )}
                     <Form.Group className="account-field">
-                      <Form.Label>Full Name</Form.Label>
+                      <Form.Label>Email</Form.Label>
                       <Form.Control
-                        type="text"
-                        name="fullName"
-                        placeholder="Enter your full name"
-                        value={formData.fullName}
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        value={values.email}
                         onChange={handleChange}
-                        isInvalid={validated && !formData.fullName.trim()}
-                        required
+                        onBlur={handleBlur}
+                        isInvalid={touched.email && !!errors.email}
                       />
                       <Form.Control.Feedback type="invalid">
-                        Please enter your full name.
+                        {errors.email}
                       </Form.Control.Feedback>
                     </Form.Group>
                     <Form.Group className="account-field">
-                      <Form.Label>Phone Number</Form.Label>
-                      <Form.Control
-                        type="tel"
-                        name="phone"
-                        placeholder="Enter phone number"
-                        value={formData.phone}
-                        onChange={handleChange}
-                      />
-                    </Form.Group>
-                    <Form.Group className="account-field">
-                      <Form.Label>Address</Form.Label>
-                      <Form.Control
-                        as="textarea"
-                        rows={2}
-                        name="address"
-                        placeholder="Enter your address"
-                        value={formData.address}
-                        onChange={handleChange}
-                      />
-                    </Form.Group>
-                  </>
-                )}
-                <Form.Group className="account-field">
-                  <Form.Label>Email</Form.Label>
-                  <Form.Control
-                    type="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    isInvalid={validated && !formData.email.trim()}
-                    required
-                  />
-                  <Form.Control.Feedback type="invalid">
-                    Please enter a valid email address.
-                  </Form.Control.Feedback>
-                </Form.Group>
-                <Form.Group className="account-field">
-                  <Form.Label>Password</Form.Label>
-                  <Form.Control
-                    type="password"
-                    name="password"
-                    placeholder="Enter your password"
-                    value={formData.password}
-                    onChange={handleChange}
-                    isInvalid={validated && !formData.password}
-                    required
-                  />
-                  <Form.Control.Feedback type="invalid">
-                    Please enter your password.
-                  </Form.Control.Feedback>
-                </Form.Group>
-                {isRegister && (
-                  <>
-                    <Form.Group className="account-field">
-                      <Form.Label>Confirm Password</Form.Label>
+                      <Form.Label>Password</Form.Label>
                       <Form.Control
                         type="password"
-                        name="confirmPassword"
-                        placeholder="Confirm your password"
-                        value={formData.confirmPassword}
+                        name="password"
+                        placeholder="Enter your password"
+                        value={values.password}
                         onChange={handleChange}
-                        isInvalid={
-                          validated &&
-                          formData.password !== formData.confirmPassword
-                        }
-                        required
+                        onBlur={handleBlur}
+                        isInvalid={touched.password && !!errors.password}
                       />
                       <Form.Control.Feedback type="invalid">
-                        Passwords do not match.
+                        {errors.password}
                       </Form.Control.Feedback>
                     </Form.Group>
-                    <Form.Group className="account-field">
-                      <Form.Label>Account Type</Form.Label>
-                      <Form.Check
-                        type="radio"
-                        label="User"
-                        name="role"
-                        value="user"
-                        checked={formData.role === "user"}
-                        onChange={handleChange}
-                      />
-                      <Form.Check
-                        type="radio"
-                        label="Admin"
-                        name="role"
-                        value="admin"
-                        checked={formData.role === "admin"}
-                        onChange={handleChange}
-                      />
-                    </Form.Group>
-                  </>
+                    {isRegister && (
+                      <>
+                        <Form.Group className="account-field">
+                          <Form.Label>Confirm Password</Form.Label>
+                          <Form.Control
+                            type="password"
+                            name="confirmPassword"
+                            placeholder="Confirm your password"
+                            value={values.confirmPassword}
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            isInvalid={
+                              touched.confirmPassword &&
+                              !!errors.confirmPassword
+                            }
+                          />
+                          <Form.Control.Feedback type="invalid">
+                            {errors.confirmPassword}
+                          </Form.Control.Feedback>
+                        </Form.Group>
+                        <Form.Group className="account-field">
+                          <Form.Label>Account Type</Form.Label>
+                          <Form.Check
+                            type="radio"
+                            label="User"
+                            name="role"
+                            value="user"
+                            checked={values.role === "user"}
+                            onChange={handleChange}
+                          />
+                          <Form.Check
+                            type="radio"
+                            label="Admin"
+                            name="role"
+                            value="admin"
+                            checked={values.role === "admin"}
+                            onChange={handleChange}
+                          />
+                        </Form.Group>
+                      </>
+                    )}
+                    <Button
+                      type="submit"
+                      variant="primary"
+                      className="account-submit">
+                      {isRegister ? "Register" : "Login"}
+                    </Button>
+                    <p className="account-switch">
+                      {isRegister
+                        ? "Already have an account?"
+                        : "Don't have an account?"}
+                      <button
+                        type="button"
+                        className="auth-switch-button"
+                        onClick={() => switchTab(!isRegister, resetForm)}>
+                        {isRegister ? "Login" : "Register"}
+                      </button>
+                    </p>
+                  </Form>
                 )}
-                <Button
-                  type="submit"
-                  variant="primary"
-                  className="account-submit">
-                  {isRegister ? "Register" : "Login"}
-                </Button>
-              </Form>
-              <p className="account-switch">
-                {isRegister
-                  ? "Already have an account?"
-                  : "Don't have an account?"}
-                <button
-                  type="button"
-                  className="auth-switch-button"
-                  onClick={() => {
-                    setIsRegister(!isRegister);
-                    setError("");
-                    setValidated(false);
-                  }}>
-                  {isRegister ? "Login" : "Register"}
-                </button>
-              </p>
+              </Formik>
             </section>
           </Col>
         </Row>
