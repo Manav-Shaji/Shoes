@@ -10,13 +10,13 @@ import { BsCart2 } from "react-icons/bs";
 import { SlLogin } from "react-icons/sl";
 import { CgProfile } from "react-icons/cg";
 import { Moon, Sun } from "lucide-react";
-import { useUser } from "../context/UserContext.jsx";
+import { useSelector } from "react-redux";
 import { useTheme } from "../context/ThemeContext.jsx";
 
 function Navbar({ cartItems }) {
   const [expanded, setExpanded] = useState(false);
   const { pathname } = useLocation();
-  const { user } = useUser();
+  const user = useSelector((state) => state.user.currentUser);
   const { theme, toggleTheme } = useTheme();
   const userName = user?.fullName?.trim() || "";
   const userInitial = userName.charAt(0).toUpperCase();

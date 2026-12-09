@@ -1,8 +1,7 @@
 import { Container } from "react-bootstrap";
 import ProductCard from "../components/ProductCard";
-import { products } from "../data/products";
 
-function Shoes({ handleAddToCart }) {
+function Shoes({ products, handleAddToCart }) {
   return (
     <main className="product-listing-page">
       <Container>

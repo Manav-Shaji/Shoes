@@ -915,6 +915,32 @@
   background: var(--surface);
 }
 
+.admin-form-panel {
+  max-width: 900px;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-form-heading {
+  text-align: center;
+}
+
+.admin-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.admin-form-actions .btn {
+  min-height: 44px;
+}
+
 .admin-table {
   min-width: 760px;
 }

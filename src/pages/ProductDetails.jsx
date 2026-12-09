@@ -1,9 +1,8 @@
 import { Badge, Button, Col, Container, Row } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
 import { BsStarFill } from "react-icons/bs";
-import { products } from "../data/products";
 
-function ProductDetails({ handleAddToCart }) {
+function ProductDetails({ products, handleAddToCart }) {
   const { id } = useParams();
   const product = products.find((item) => item.id === Number(id));
 

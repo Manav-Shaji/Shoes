@@ -1,12 +1,16 @@
 import { Button, Card, Col, Container, Row } from "react-bootstrap";
+import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
-import { useUser } from "../context/UserContext.jsx";
+import { toast } from "react-toastify";
+import { userLogout } from "../redux/userSlice.js";
 
 function Profile() {
-  const { user, logoutUser } = useUser();
+  const user = useSelector((state) => state.user.currentUser);
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const handleLogout = () => {
-    logoutUser();
+    dispatch(userLogout());
+    toast.info("You have been logged out.", { toastId: "logout-success" });
     navigate("/login");
   };
 

@@ -1,9 +1,8 @@
 import { Container } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
-import { products } from "../data/products";
 
-function Category({ handleAddToCart }) {
+function Category({ products, handleAddToCart }) {
   const { category = "" } = useParams();
   const normalizedCategory = category
     .trim()
