@@ -22,8 +22,7 @@ function Navbar({ cartItems }) {
   const dispatch = useDispatch();
   const user = useSelector((state) => state.user.currentUser);
   const theme = useSelector((state) => state.theme.mode);
-  const isAdmin = user?.role === "admin";
-  const canManageProducts = isAdmin || user?.role === "seller";
+  const canManageProducts = user?.role === "admin" || user?.role === "seller";
   const userName = user?.fullName?.trim() || "";
   const userInitial = userName.charAt(0).toUpperCase();
   const closeMenu = () => setExpanded(false);
@@ -132,43 +131,30 @@ function Navbar({ cartItems }) {
             {user && (
               <NavDropdown
                 className="profile-dropdown"
-                title={
-                  userInitial ? (
-                    <span className="profile-initial">{userInitial}</span>
-                  ) : (
-                    <CgProfile size={22} />
-                  )
-                }
                 id="profile-dropdown"
-                align="end">
+                align="end"
+                title={
+                  <>
+                    {userInitial ? (
+                      <span className="profile-initial" aria-hidden="true">
+                        {userInitial}
+                      </span>
+                    ) : (
+                      <CgProfile size={22} aria-hidden="true" />
+                    )}
+                    <span className="visually-hidden">Open profile menu</span>
+                  </>
+                }>
                 <NavDropdown.Item as={Link} to="/profile" onClick={closeMenu}>
                   My Profile
                 </NavDropdown.Item>
                 {canManageProducts && (
-                  <>
-                    <NavDropdown.Item
-                      as={Link}
-                      to="/product/list"
-                      onClick={closeMenu}>
-                      Product List
-                    </NavDropdown.Item>
-                    <NavDropdown.Item
-                      as={Link}
-                      to="/product/add"
-                      onClick={closeMenu}>
-                      Add Product
-                    </NavDropdown.Item>
-                  </>
-                )}
-                {isAdmin && (
-                  <>
-                    <NavDropdown.Item
-                      as={Link}
-                      to="/admin/users"
-                      onClick={closeMenu}>
-                      User List
-                    </NavDropdown.Item>
-                  </>
+                  <NavDropdown.Item
+                    as={Link}
+                    to="/dashboard"
+                    onClick={closeMenu}>
+                    Dashboard
+                  </NavDropdown.Item>
                 )}
               </NavDropdown>
             )}
