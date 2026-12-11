@@ -17,8 +17,23 @@ const productsSlice = createSlice({
       };
       state.push(newProduct);
     },
+    productUpdated(state, action) {
+      const { id, updates } = action.payload;
+      const productIndex = state.findIndex((product) => product.id === id);
+      if (productIndex === -1) {
+        return;
+      }
+      state[productIndex] = { ...state[productIndex], ...updates, id };
+    },
+    productDeleted(state, action) {
+      return state.filter((product) => product.id !== action.payload);
+    },
   },
 });
 
-export const { productAdded } = productsSlice.actions;
+export const {
+  productAdded,
+  productUpdated,
+  productDeleted,
+} = productsSlice.actions;
 export default productsSlice.reducer;

@@ -14,27 +14,26 @@ function Cart({ cartItems }) {
           <p className="section-eyebrow">Your selection</p>
           <h1>Shopping Cart</h1>
         </header>
-        <div className="cart-panel">
-          <div className="table-responsive">
-            <Table hover className="cart-table align-middle mb-0">
-              <thead>
-                <tr>
-                  <th scope="col">S.No.</th>
-                  <th scope="col">Product</th>
-                  <th scope="col">Price</th>
-                  <th scope="col">Quantity</th>
-                  <th scope="col">Subtotal</th>
-                </tr>
-              </thead>
-              <tbody>
-                {cartItems.length === 0 ? (
+        {cartItems.length === 0 ? (
+          <div className="cart-panel cart-empty-state" role="status">
+            <h2>Your cart is empty</h2>
+            <p>Add a product to display here.</p>
+          </div>
+        ) : (
+          <div className="cart-panel">
+            <div className="table-responsive">
+              <Table hover className="cart-table align-middle mb-0">
+                <thead>
                   <tr>
-                    <td colSpan="5" className="cart-empty">
-                      Your cart is empty
-                    </td>
+                    <th scope="col">S.No.</th>
+                    <th scope="col">Product</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Subtotal</th>
                   </tr>
-                ) : (
-                  cartItems.map((item, index) => (
+                </thead>
+                <tbody>
+                  {cartItems.map((item, index) => (
                     <tr key={item.id}>
                       <td>{index + 1}</td>
                       <td>
@@ -55,10 +54,8 @@ function Cart({ cartItems }) {
                       <td>{item.quantity}</td>
                       <td>{formatPrice(item.price * item.quantity)}</td>
                     </tr>
-                  ))
-                )}
-              </tbody>
-              {cartItems.length > 0 && (
+                  ))}
+                </tbody>
                 <tfoot>
                   <tr>
                     <th colSpan="4" className="text-end">
@@ -67,10 +64,10 @@ function Cart({ cartItems }) {
                     <th>{formatPrice(grandTotal)}</th>
                   </tr>
                 </tfoot>
-              )}
-            </Table>
+              </Table>
+            </div>
           </div>
-        </div>
+        )}
         {cartItems.length === 0 && (
           <div className="mt-4">
             <Link to="/shoes" className="btn btn-primary">

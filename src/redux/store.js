@@ -1,19 +1,89 @@
 import { configureStore } from "@reduxjs/toolkit";
 import productsReducer from "./productsSlice.js";
-import userReducer from "./userSlice.js";
+import userReducer, { resolveUserRole } from "./userSlice.js";
+import themeReducer from "./themeSlice.js";
 
 const savedUser = localStorage.getItem("shoeStoreUserState");
+let preloadedUserState;
+if (savedUser) {
+  try {
+    const parsedUserState = JSON.parse(savedUser);
+    if (
+      parsedUserState === null ||
+      typeof parsedUserState !== "object" ||
+      !Array.isArray(parsedUserState.users)
+    ) {
+      console.error("Saved user state has an invalid shape.");
+    } else {
+      const users = parsedUserState.users
+        .filter((user) => {
+          const isValidUser =
+            user !== null &&
+            typeof user === "object" &&
+            typeof user.email === "string";
+          if (!isValidUser) {
+            console.error("Invalid saved user entry was ignored.");
+          }
+          return isValidUser;
+        })
+        .map((user) => {
+          const email = user.email.trim().toLowerCase();
+          return {
+            ...user,
+            email,
+            role: resolveUserRole(email, user.role),
+          };
+        });
+      const currentUser = parsedUserState.currentUser;
+      const isValidCurrentUser =
+        currentUser !== null &&
+        typeof currentUser === "object" &&
+        typeof currentUser.email === "string";
+      if (currentUser && !isValidCurrentUser) {
+        console.error("Invalid saved current user was ignored.");
+      }
+
+      preloadedUserState = {
+        ...parsedUserState,
+        users,
+        currentUser: isValidCurrentUser
+          ? {
+              ...currentUser,
+              email: currentUser.email.trim().toLowerCase(),
+              role: resolveUserRole(
+                currentUser.email,
+                currentUser.role,
+              ),
+            }
+          : null,
+      };
+    }
+  } catch (error) {
+    console.error("Could not parse saved user state.", error);
+  }
+}
+
 const store = configureStore({
   reducer: {
     products: productsReducer,
     user: userReducer,
+    theme: themeReducer,
   },
-  preloadedState: savedUser ? { user: JSON.parse(savedUser) } : undefined,
+  preloadedState: preloadedUserState ? { user: preloadedUserState } : undefined,
 });
+let currentTheme = store.getState().theme.mode;
+document.documentElement.dataset.theme = currentTheme;
+
 store.subscribe(() => {
   const state = store.getState();
   localStorage.setItem("shoeStoreUserState", JSON.stringify(state.user));
   localStorage.setItem("shoeStoreProducts", JSON.stringify(state.products));
+  localStorage.setItem("theme", state.theme.mode);
+
+  if (state.theme.mode !== currentTheme) {
+    currentTheme = state.theme.mode;
+    document.documentElement.dataset.theme = currentTheme;
+  }
 });
 
 export default store;

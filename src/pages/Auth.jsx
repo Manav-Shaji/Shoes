@@ -66,6 +66,7 @@ function Auth() {
           address: values.address,
           email,
           role: "user",
+          status: "Active",
           password: values.password,
         }),
       );
@@ -97,7 +98,7 @@ function Auth() {
       }),
     );
     toast.success("Login successful!", { toastId: "login-success" });
-    navigate("/profile");
+    navigate(location.state?.from || "/");
   };
 
   const switchPage = (page) => {

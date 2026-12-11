@@ -1,4 +1,4 @@
-# Shoe Store
+# Urban Step
 
 A small React storefront built with Vite. This guide maps the main files and
 explains how data moves through the app.
@@ -22,13 +22,12 @@ npm run build
 | Location | Purpose |
 | --- | --- |
 | `src/main.jsx` | Starts React, loads the styles, and provides Redux to the app. |
-| `src/App.jsx` | Defines the routes and reads the shared product catalog from Redux. |
+| `src/App.jsx` | Defines routes and owns the shared cart state. |
 | `src/pages/` | Page components for the routes. |
 | `src/components/` | Shared pieces such as the navigation bar and product cards. |
 | `src/data/products.js` | The starter shoe catalog. |
 | `src/Admin/` | Admin product list and add-product form. |
-| `src/redux/` | User and product slices, store setup, and localStorage persistence. |
-| `src/context/ThemeContext.jsx` | Theme state shared with components. |
+| `src/redux/` | Theme, user, and product slices, store setup, and persistence. |
 | `src/index.css`, `src/components/components.css`, `src/pages/pages.css` | Global, component, and page styles. |
 
 ## How the app works
@@ -42,23 +41,24 @@ npm run build
    `productAdded`; the Redux store saves the updated catalog under
    `shoeStoreProducts`.
 4. Product pages receive the shared catalog as a prop. They pass a product to
-   `handleAddToCart` when the shopper selects **Add to Cart**.
+   `handleAddToCart` when the shopper selects **Add to Cart**. `App` checks
+   available stock, updates cart state, and saves it under `cartItems`.
 5. `App` owns the cart because the cart count, product pages, and cart page all
-   need the same data. The cart is saved in `localStorage` under `cartItems`.
+   need the same data. It saves the cart in `localStorage` under `cartItems`.
 6. Account forms dispatch Redux actions from `src/redux/userSlice.js`. The store
    restores and saves that user state using `shoeStoreUserState`.
-7. `ThemeProvider` shares the current theme with components such as the
-   navigation bar and saves it under `theme`.
+7. Redux stores the current theme for components such as the navigation bar
+   and saves it under `theme`.
 
 ## React and JavaScript concepts to notice
 
 - **Components** are functions that return JSX, such as `ProductCard`.
 - **Props** pass data or functions from a parent to a child.
-- **State** remembers values that can change; `useState` is used for the cart.
-- **Effects** synchronize React state with browser storage; `useEffect` saves
-  the cart when it changes.
-- **Context** shares the theme without passing it through every component.
-- **Redux** stores the product catalog and account data used by multiple pages.
+- **State** remembers values that can change; `useState` stores the cart.
+- **Event handlers** update cart state and save it when a shopper selects
+  **Add to Cart**.
+- **Redux** stores the product catalog, account data, and theme used by
+  multiple components and pages.
 - **Array methods** help display and find products: `map` renders lists,
   `filter` selects a category, `find` selects a product, and `reduce` totals
   the cart.

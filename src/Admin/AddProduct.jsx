@@ -4,9 +4,10 @@ import { Button, Col, Container, Form, Row } from "react-bootstrap";
 import { useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+
 import { productAdded } from "../redux/productsSlice.js";
 
-// Initial values
+// Initial form values
 const initialValues = {
   name: "",
   brand: "",
@@ -18,46 +19,36 @@ const initialValues = {
   description: "",
 };
 
-// Validation
+// Form validation
 const validationSchema = Yup.object({
-  name: Yup.string().trim().required("Name is required"),
-  brand: Yup.string().trim().required("Brand is required"),
-  category: Yup.string().trim().required("Category is required"),
+  name: Yup.string().required("Name is required"),
+  brand: Yup.string().required("Brand is required"),
+  category: Yup.string().required("Category is required"),
   price: Yup.number()
-    .typeError("Invalid price")
+    .typeError("Enter a valid price")
     .moreThan(0)
     .required("Required"),
   rating: Yup.number()
-    .typeError("Invalid rating")
+    .typeError("Enter a valid rating")
     .min(0)
     .max(5)
     .required("Required"),
   stock: Yup.number()
-    .typeError("Invalid stock")
+    .typeError("Enter a valid stock")
     .integer()
     .min(0)
     .required("Required"),
   image: Yup.string()
-    .trim()
-    .url("Invalid image URL")
-    .matches(/^https?:\/\//i, "Use an HTTP or HTTPS URL")
+    .url("Enter a valid image URL")
     .required("Image is required"),
   description: Yup.string(),
 });
-function InputField({ label, name, type = "text", ...props }) {
-  return (
-    <Form.Group className="account-field">
-      <Form.Label htmlFor={name}>{label}</Form.Label>
-      <Form.Control id={name} name={name} type={type} {...props} />
-      <Form.Control.Feedback type="invalid">
-        {props.error}
-      </Form.Control.Feedback>
-    </Form.Group>
-  );
-}
+
 function AddProduct() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  // Add product
   const handleSubmit = (values) => {
     dispatch(
       productAdded({
@@ -67,9 +58,12 @@ function AddProduct() {
         stock: Number(values.stock),
       }),
     );
+
     toast.success("Product added successfully!");
-    navigate("/Admin/ListProducts");
+
+    navigate("/product/list");
   };
+
   return (
     <main className="admin-page">
       <Container>
@@ -80,6 +74,7 @@ function AddProduct() {
             Enter the details for the new shoe.
           </p>
         </header>
+
         <section className="admin-form-panel">
           <Formik
             initialValues={initialValues}
@@ -92,64 +87,170 @@ function AddProduct() {
               handleChange,
               handleBlur,
               handleSubmit,
-            }) => {
-              return (
-                <Form noValidate onSubmit={handleSubmit}>
-                  <Row className="g-3">
-                    {[
-                      { name: "name", label: "Product Name" },
-                      { name: "brand", label: "Brand" },
-                      { name: "category", label: "Category" },
-                      { name: "price", label: "Price (₹)", type: "number" },
-                      { name: "rating", label: "Rating (0-5)", type: "number" },
-                      { name: "stock", label: "Stock", type: "number" },
-                      { name: "image", label: "Image URL", type: "url" },
-                      {
-                        name: "description",
-                        label: "Description",
-                        type: "textarea",
-                      },
-                    ].map((field) => (
-                      <Col
-                        md={
-                          field.name === "image" || field.name === "description"
-                            ? 12
-                            : 6
-                        }
-                        key={field.name}>
-                        <InputField
-                          {...field}
-                          value={values[field.name]}
-                          onChange={handleChange}
-                          onBlur={handleBlur}
-                          isInvalid={
-                            touched[field.name] && !!errors[field.name]
-                          }
-                          error={touched[field.name] && errors[field.name]}
-                          as={
-                            field.type === "textarea" ? "textarea" : undefined
-                          }
-                          rows={field.type === "textarea" ? 4 : undefined}
-                          placeholder={`Enter ${field.label.toLowerCase()}`}
-                        />
-                      </Col>
-                    ))}
-                  </Row>
-                  <div className="admin-form-actions">
-                    <Link
-                      to="/Admin/ListProducts"
-                      className="btn btn-outline-dark">
-                      Cancel
-                    </Link>
-                    <Button type="submit">Save Product</Button>
-                  </div>
-                </Form>
-              );
-            }}
+            }) => (
+              <Form noValidate onSubmit={handleSubmit}>
+                <Row className="g-3">
+                  {/* Product Name */}
+                  <Col md={6}>
+                    <Form.Group className="account-field">
+                      <Form.Label>Product Name</Form.Label>
+                      <Form.Control
+                        name="name"
+                        value={values.name}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        isInvalid={touched.name && !!errors.name}
+                        placeholder="Enter product name"
+                      />
+                      <Form.Control.Feedback type="invalid">
+                        {errors.name}
+                      </Form.Control.Feedback>
+                    </Form.Group>
+                  </Col>
+
+                  {/* Brand */}
+                  <Col md={6}>
+                    <Form.Group className="account-field">
+                      <Form.Label>Brand</Form.Label>
+                      <Form.Control
+                        name="brand"
+                        value={values.brand}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        isInvalid={touched.brand && !!errors.brand}
+                        placeholder="Enter brand"
+                      />
+                      <Form.Control.Feedback type="invalid">
+                        {errors.brand}
+                      </Form.Control.Feedback>
+                    </Form.Group>
+                  </Col>
+
+                  {/* Category */}
+                  <Col md={6}>
+                    <Form.Group className="account-field">
+                      <Form.Label>Category</Form.Label>
+                      <Form.Control
+                        name="category"
+                        value={values.category}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        isInvalid={touched.category && !!errors.category}
+                        placeholder="Enter category"
+                      />
+                      <Form.Control.Feedback type="invalid">
+                        {errors.category}
+                      </Form.Control.Feedback>
+                    </Form.Group>
+                  </Col>
+
+                  {/* Price */}
+                  <Col md={6}>
+                    <Form.Group className="account-field">
+                      <Form.Label>Price (₹)</Form.Label>
+                      <Form.Control
+                        type="number"
+                        name="price"
+                        value={values.price}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        isInvalid={touched.price && !!errors.price}
+                        placeholder="Enter price"
+                      />
+                      <Form.Control.Feedback type="invalid">
+                        {errors.price}
+                      </Form.Control.Feedback>
+                    </Form.Group>
+                  </Col>
+
+                  {/* Rating */}
+                  <Col md={6}>
+                    <Form.Group className="account-field">
+                      <Form.Label>Rating (0-5)</Form.Label>
+                      <Form.Control
+                        type="number"
+                        name="rating"
+                        value={values.rating}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        isInvalid={touched.rating && !!errors.rating}
+                        placeholder="Enter rating"
+                      />
+                      <Form.Control.Feedback type="invalid">
+                        {errors.rating}
+                      </Form.Control.Feedback>
+                    </Form.Group>
+                  </Col>
+
+                  {/* Stock */}
+                  <Col md={6}>
+                    <Form.Group className="account-field">
+                      <Form.Label>Stock</Form.Label>
+                      <Form.Control
+                        type="number"
+                        name="stock"
+                        value={values.stock}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        isInvalid={touched.stock && !!errors.stock}
+                        placeholder="Enter stock"
+                      />
+                      <Form.Control.Feedback type="invalid">
+                        {errors.stock}
+                      </Form.Control.Feedback>
+                    </Form.Group>
+                  </Col>
+
+                  {/* Image URL */}
+                  <Col md={12}>
+                    <Form.Group className="account-field">
+                      <Form.Label>Image URL</Form.Label>
+                      <Form.Control
+                        name="image"
+                        value={values.image}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        isInvalid={touched.image && !!errors.image}
+                        placeholder="Enter image URL"
+                      />
+                      <Form.Control.Feedback type="invalid">
+                        {errors.image}
+                      </Form.Control.Feedback>
+                    </Form.Group>
+                  </Col>
+
+                  {/* Description */}
+                  <Col md={12}>
+                    <Form.Group className="account-field">
+                      <Form.Label>Description</Form.Label>
+                      <Form.Control
+                        as="textarea"
+                        rows={4}
+                        name="description"
+                        value={values.description}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        placeholder="Enter product description"
+                      />
+                    </Form.Group>
+                  </Col>
+                </Row>
+
+                {/* Form Buttons */}
+                <div className="admin-form-actions">
+                  <Link to="/product/list" className="btn btn-outline-dark">
+                    Cancel
+                  </Link>
+
+                  <Button type="submit">Save Product</Button>
+                </div>
+              </Form>
+            )}
           </Formik>
         </section>
       </Container>
     </main>
   );
 }
+
 export default AddProduct;

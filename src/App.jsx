@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { useState } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
 import Navbar from "./components/Navbar.jsx";
@@ -13,123 +13,139 @@ import Shoes from "./pages/Shoes.jsx";
 import Auth from "./pages/Auth.jsx";
 import Cart from "./pages/Cart.jsx";
 import Profile from "./pages/Profile.jsx";
+import Unauthorized from "./pages/Unauthorized.jsx";
 import ListProducts from "./Admin/ListProducts.jsx";
 import AddProduct from "./Admin/AddProduct.jsx";
-import { ThemeProvider } from "./context/ThemeContext.jsx";
-
-const CART_STORAGE_KEY = "cartItems";
-
+import EditProduct from "./Admin/EditProduct.jsx";
+import ListUsers from "./Admin/ListUsers.jsx";
+import Protect from "./utils/Protect.jsx";
+const loadCart = () => {
+  try {
+    const savedCart = localStorage.getItem("cartItems");
+    return savedCart ? JSON.parse(savedCart) : [];
+  } catch (error) {
+    console.log("Error loading cart:", error);
+    return [];
+  }
+};
 function App() {
-  const [cartItems, setCartItems] = useState(
-    () => JSON.parse(localStorage.getItem(CART_STORAGE_KEY)) || [],
-  );
   const productList = useSelector((state) => state.products);
-
-  // Keep the saved cart in sync whenever the cart changes.
-  useEffect(() => {
-    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
-  }, [cartItems]);
-
+  const users = useSelector((state) => state.user.users);
+  const [cartItems, setCartItems] = useState(loadCart);
   const handleAddToCart = (product) => {
     if (product.stock < 1) {
-      toast.error(`${product.name} is out of stock`, {
-        toastId: `out-of-stock-${product.id}`,
-      });
+      toast.error("Product is out of stock");
       return;
     }
-    setCartItems((prev) => {
-      const exists = prev.some((item) => item.id === product.id);
-      const updated = exists
-        ? prev.map((item) =>
-            item.id === product.id
-              ? { ...item, quantity: item.quantity + 1 }
-              : item,
-          )
-        : [...prev, { ...product, quantity: 1 }];
-      return updated;
-    });
-    toast.success(`${product.name} added to cart`, {
-      toastId: `added-to-cart-${product.id}`,
-    });
+    const existingItem = cartItems.find((item) => item.id === product.id);
+    let updatedCart;
+    if (existingItem) {
+      if (existingItem.quantity >= product.stock) {
+        toast.error("Maximum stock limit reached");
+        return;
+      }
+      updatedCart = cartItems.map((item) =>
+        item.id === product.id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item,
+      );
+    } else {
+      updatedCart = [...cartItems, { ...product, quantity: 1 }];
+    }
+    setCartItems(updatedCart);
+    localStorage.setItem("cartItems", JSON.stringify(updatedCart));
+    toast.success("Product added to cart");
   };
   const cartItemCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0,
   );
-
   return (
-    <ThemeProvider>
-      <BrowserRouter>
-        <div className="app-shell">
-          <ToastContainer
-            position="top-right"
-            autoClose={3000}
-            hideProgressBar={false}
-            newestOnTop
-            closeOnClick
-            pauseOnHover
-            draggable
-          />
-          <Navbar cartItems={cartItemCount} />
-          <div className="app-content">
-            <Routes>
+    <BrowserRouter>
+      <div className="app-shell">
+        <ToastContainer position="top-right" autoClose={2000} />
+        <Navbar cartItems={cartItemCount} />
+        <div className="app-content">
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <Home
+                  products={productList}
+                  handleAddToCart={handleAddToCart}
+                />
+              }
+            />
+            <Route
+              path="/shoes"
+              element={
+                <Shoes
+                  products={productList}
+                  handleAddToCart={handleAddToCart}
+                />
+              }
+            />
+            <Route
+              path="/categories/:category"
+              element={
+                <Category
+                  products={productList}
+                  handleAddToCart={handleAddToCart}
+                />
+              }
+            />
+            <Route
+              path="/details/:id"
+              element={
+                <ProductDetails
+                  products={productList}
+                  handleAddToCart={handleAddToCart}
+                />
+              }
+            />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/cart" element={<Cart cartItems={cartItems} />} />
+            <Route path="/login" element={<Auth />} />
+            <Route path="/register" element={<Auth />} />
+            <Route path="/unauthorized" element={<Unauthorized />} />
+            <Route
+              element={<Protect allowedRoles={["admin", "seller"]} />}
+            >
               <Route
-                path="/"
-                element={
-                  <Home
-                    products={productList}
-                    handleAddToCart={handleAddToCart}
-                  />
-                }
+                path="/product"
+                element={<Navigate to="/product/list" replace />}
               />
               <Route
-                path="/shoes"
-                element={
-                  <Shoes
-                    products={productList}
-                    handleAddToCart={handleAddToCart}
-                  />
-                }
-              />
-              <Route
-                path="/categories/:category"
-                element={
-                  <Category
-                    products={productList}
-                    handleAddToCart={handleAddToCart}
-                  />
-                }
-              />
-              <Route
-                path="/details/:id"
-                element={
-                  <ProductDetails
-                    products={productList}
-                    handleAddToCart={handleAddToCart}
-                  />
-                }
-              />
-              <Route path="/about" element={<About />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/profile" element={<Profile />} />
-              <Route path="/cart" element={<Cart cartItems={cartItems} />} />
-              <Route path="/login" element={<Auth />} />
-              <Route path="/register" element={<Auth />} />
-              <Route
-                path="/Admin/ListProducts"
+                path="/product/list"
                 element={<ListProducts products={productList} />}
               />
+              <Route path="/product/add" element={<AddProduct />} />
               <Route
-                path="/Admin/AddProduct"
-                element={<AddProduct />}
+                path="/product/edit/:id"
+                element={<EditProduct products={productList} />}
               />
-            </Routes>
-          </div>
-
-          <Footer />
+            </Route>
+            <Route element={<Protect allowedRoles={["admin"]} />}>
+              <Route
+                path="/admin"
+                element={<Navigate to="/admin/users" replace />}
+              />
+              <Route
+                path="/admin/users"
+                element={<ListUsers users={users} />}
+              />
+              <Route
+                path="/product/users"
+                element={<Navigate to="/admin/users" replace />}
+              />
+            </Route>
+          </Routes>
         </div>
-      </BrowserRouter>
-    </ThemeProvider>
+        <Footer />
+      </div>
+    </BrowserRouter>
   );
 }
 export default App;
