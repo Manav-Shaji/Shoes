@@ -4,6 +4,7 @@ import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import { MdDelete, MdEdit } from "react-icons/md";
+import { Trash2 } from "lucide-react";
 import { productDeleted } from "../redux/productsSlice.js";
 
 function ListProducts({ products }) {
@@ -101,15 +102,32 @@ function ListProducts({ products }) {
           </Col>
         </Row>
       </Container>
-      <Modal show={Boolean(productToDelete)} onHide={handleClose} centered>
+      <Modal
+        className="store-confirm-modal"
+        show={Boolean(productToDelete)}
+        onHide={handleClose}
+        centered
+        aria-labelledby="product-delete-modal-title">
         <Modal.Header closeButton>
-          <Modal.Title>Confirm product deletion</Modal.Title>
+          <Modal.Title
+            id="product-delete-modal-title"
+            className="store-confirm-title">
+            <span className="store-confirm-icon">
+              <Trash2 aria-hidden="true" size={19} />
+            </span>
+            <span>Delete product?</span>
+          </Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          Delete "{productToDelete?.name}"? This action cannot be undone.
+          <p className="store-confirm-message">
+            Delete <strong>{productToDelete?.name}</strong>?
+          </p>
+          <p className="store-confirm-note mb-0">
+            This action cannot be undone.
+          </p>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={handleClose}>
+          <Button variant="outline-dark" onClick={handleClose}>
             Cancel
           </Button>
           <Button variant="danger" onClick={confirmDelete}>

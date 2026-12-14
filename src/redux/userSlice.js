@@ -11,6 +11,10 @@ export function resolveUserRole(email, role) {
   return USER_ROLES.includes(role) ? role : "user";
 }
 
+export function resolveUserStatus(status) {
+  return status === "Inactive" ? "Inactive" : "Active";
+}
+
 const userSlice = createSlice({
   name: "user",
   initialState: {
@@ -24,6 +28,7 @@ const userSlice = createSlice({
         ...action.payload,
         email,
         role: resolveUserRole(email, "user"),
+        status: resolveUserStatus(action.payload.status),
       });
     },
     userLogin(state, action) {
@@ -32,6 +37,7 @@ const userSlice = createSlice({
         ...action.payload,
         email,
         role: resolveUserRole(email, action.payload.role),
+        status: resolveUserStatus(action.payload.status),
       };
     },
     changeUserRole(state, action) {
@@ -54,6 +60,32 @@ const userSlice = createSlice({
         state.currentUser.role = role;
       }
     },
+    changeUserStatus(state, action) {
+      const { email, status } = action.payload;
+      const normalizedEmail = email.trim().toLowerCase();
+      if (
+        !["Active", "Inactive"].includes(status) ||
+        normalizedEmail === ADMIN_EMAIL
+      ) {
+        return;
+      }
+      const user = state.users.find(
+        (registeredUser) =>
+          registeredUser.email.trim().toLowerCase() === normalizedEmail,
+      );
+      if (!user) {
+        return;
+      }
+      user.status = status;
+      if (
+        state.currentUser?.email?.trim().toLowerCase() === normalizedEmail
+      ) {
+        state.currentUser.status = status;
+        if (status === "Inactive") {
+          state.currentUser = null;
+        }
+      }
+    },
     userLogout(state) {
       state.currentUser = null;
     },
@@ -63,6 +95,7 @@ export const {
   userRegister,
   userLogin,
   changeUserRole,
+  changeUserStatus,
   userLogout,
 } = userSlice.actions;
 export default userSlice.reducer;

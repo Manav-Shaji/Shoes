@@ -87,6 +87,12 @@ function Auth() {
       });
       return;
     }
+    if (matchingUser.status === "Inactive") {
+      toast.error("This account is inactive. Contact an administrator.", {
+        toastId: "inactive-user",
+      });
+      return;
+    }
 
     dispatch(
       userLogin({
@@ -95,6 +101,7 @@ function Auth() {
         address: matchingUser.address,
         email: matchingUser.email,
         role: matchingUser.role,
+        status: matchingUser.status,
       }),
     );
     toast.success("Login successful!", { toastId: "login-success" });

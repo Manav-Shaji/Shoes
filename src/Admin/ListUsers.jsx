@@ -4,15 +4,24 @@ import { toast } from "react-toastify";
 import {
   ADMIN_EMAIL,
   changeUserRole,
+  changeUserStatus,
   USER_ROLES,
 } from "../redux/userSlice.js";
 
 function ListUsers({ users }) {
   const dispatch = useDispatch();
 
+  const capitalizeFirstLetter = (value) =>
+    value.charAt(0).toUpperCase() + value.slice(1);
+
   const handleRoleChange = (email, role) => {
     dispatch(changeUserRole({ email, role }));
     toast.success("User role updated successfully.");
+  };
+
+  const handleStatusChange = (email, status) => {
+    dispatch(changeUserStatus({ email, status }));
+    toast.success(`User status updated to ${status}.`);
   };
 
   return (
@@ -73,16 +82,37 @@ function ListUsers({ users }) {
                                 }>
                                 {USER_ROLES.map((role) => (
                                   <option key={role} value={role}>
-                                    {role}
+                                    {capitalizeFirstLetter(role)}
                                   </option>
                                 ))}
                               </Form.Select>
                             </td>
 
                             <td>
-                              <Badge bg={statusColor}>
-                                {user.status || "Unknown"}
-                              </Badge>
+                              <div className="admin-user-status">
+                                <Badge bg={statusColor}>
+                                  {user.status || "Unknown"}
+                                </Badge>
+                                <Form.Check
+                                  type="switch"
+                                  id={`status-${user.email}`}
+                                  label=""
+                                  checked={user.status === "Active"}
+                                  disabled={
+                                    user.email?.trim().toLowerCase() ===
+                                    ADMIN_EMAIL
+                                  }
+                                  onChange={(event) =>
+                                    handleStatusChange(
+                                      user.email,
+                                      event.target.checked
+                                        ? "Active"
+                                        : "Inactive",
+                                    )
+                                  }
+                                  aria-label={`Toggle status for ${user.fullName || user.email}`}
+                                />
+                              </div>
                             </td>
                           </tr>
                         );

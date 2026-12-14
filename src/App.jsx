@@ -1,7 +1,7 @@
-import { useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
+import { addToCart } from "./redux/cartSlice.js";
 import PublicLayout from "./Layouts/PublicLayout.jsx";
 import AdminLayout from "./Layouts/AdminLayout.jsx";
 import Home from "./pages/Home.jsx";
@@ -20,41 +20,24 @@ import EditProduct from "./Admin/EditProduct.jsx";
 import ListUsers from "./Admin/ListUsers.jsx";
 import Dashboard from "./Admin/components/Dashboard.jsx";
 import Protect from "./utils/Protect.jsx";
-const loadCart = () => {
-  try {
-    const savedCart = localStorage.getItem("cartItems");
-    return savedCart ? JSON.parse(savedCart) : [];
-  } catch (error) {
-    console.log("Error loading cart:", error);
-    return [];
-  }
-};
+
 function App() {
+  const dispatch = useDispatch();
   const productList = useSelector((state) => state.products);
   const users = useSelector((state) => state.user.users);
-  const [cartItems, setCartItems] = useState(loadCart);
+  const cartItems = useSelector((state) => state.cart);
+  const themeMode = useSelector((state) => state.theme.mode);
+
   const handleAddToCart = (product) => {
-    if (product.stock < 1) {
-      toast.error("Product is out of stock");
+    const added = dispatch(addToCart(product));
+    if (!added) {
+      toast.error(
+        product.stock < 1
+          ? "Product is out of stock"
+          : "Maximum stock limit reached",
+      );
       return;
     }
-    const existingItem = cartItems.find((item) => item.id === product.id);
-    let updatedCart;
-    if (existingItem) {
-      if (existingItem.quantity >= product.stock) {
-        toast.error("Maximum stock limit reached");
-        return;
-      }
-      updatedCart = cartItems.map((item) =>
-        item.id === product.id
-          ? { ...item, quantity: item.quantity + 1 }
-          : item,
-      );
-    } else {
-      updatedCart = [...cartItems, { ...product, quantity: 1 }];
-    }
-    setCartItems(updatedCart);
-    localStorage.setItem("cartItems", JSON.stringify(updatedCart));
     toast.success("Product added to cart");
   };
   const cartItemCount = cartItems.reduce(
@@ -63,7 +46,17 @@ function App() {
   );
   return (
     <BrowserRouter>
-      <ToastContainer position="top-right" autoClose={2000} />
+      <ToastContainer
+        position="top-right"
+        autoClose={3500}
+        closeOnClick
+        newestOnTop
+        pauseOnFocusLoss
+        pauseOnHover
+        draggable
+        limit={3}
+        theme={themeMode === "dark" ? "dark" : "light"}
+      />
       <Routes>
         <Route element={<PublicLayout cartItems={cartItemCount} />}>
           <Route

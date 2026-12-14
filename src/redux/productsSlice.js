@@ -1,10 +1,58 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { products as starterProducts } from "../data/products.js";
 
 const STORAGE_KEY = "shoeStoreProducts";
+
+function isValidProduct(product) {
+  return (
+    product !== null &&
+    typeof product === "object" &&
+    Number.isFinite(product.id) &&
+    typeof product.name === "string" &&
+    typeof product.brand === "string" &&
+    typeof product.category === "string" &&
+    Number.isFinite(product.price) &&
+    Number.isFinite(product.rating) &&
+    Number.isFinite(product.stock) &&
+    typeof product.image === "string"
+  );
+}
+
 function loadProducts() {
-  const savedProducts = localStorage.getItem(STORAGE_KEY);
-  return savedProducts ? JSON.parse(savedProducts) : starterProducts;
+  let savedProducts;
+  try {
+    savedProducts = localStorage.getItem(STORAGE_KEY);
+  } catch (error) {
+    console.error("Could not read saved products.", error);
+  }
+
+  if (savedProducts) {
+    try {
+      const parsedProducts = JSON.parse(savedProducts);
+      if (Array.isArray(parsedProducts)) {
+        const validProducts = parsedProducts.filter(isValidProduct);
+        if (validProducts.length !== parsedProducts.length) {
+          console.error("Invalid saved products were ignored.");
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(validProducts));
+          } catch (error) {
+            console.error("Could not save valid products.", error);
+          }
+        }
+        return validProducts;
+      } else {
+        console.error("Saved product data is invalid.");
+      }
+    } catch (error) {
+      console.error("Could not parse saved products.", error);
+    }
+  }
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+  } catch (error) {
+    console.error("Could not initialize the saved product list.", error);
+  }
+  return [];
 }
 const productsSlice = createSlice({
   name: "products",

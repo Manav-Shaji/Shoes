@@ -1,6 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
+import cartReducer from "./cartSlice.js";
 import productsReducer from "./productsSlice.js";
-import userReducer, { resolveUserRole } from "./userSlice.js";
+import userReducer, {
+  resolveUserRole,
+  resolveUserStatus,
+} from "./userSlice.js";
 import themeReducer from "./themeSlice.js";
 
 const savedUser = localStorage.getItem("shoeStoreUserState");
@@ -32,6 +36,7 @@ if (savedUser) {
             ...user,
             email,
             role: resolveUserRole(email, user.role),
+            status: resolveUserStatus(user.status),
           };
         });
       const currentUser = parsedUserState.currentUser;
@@ -42,18 +47,25 @@ if (savedUser) {
       if (currentUser && !isValidCurrentUser) {
         console.error("Invalid saved current user was ignored.");
       }
+      const registeredCurrentUser =
+        isValidCurrentUser &&
+        users.find(
+          (user) =>
+            user.email ===
+            currentUser.email.trim().toLowerCase(),
+        );
 
       preloadedUserState = {
         ...parsedUserState,
         users,
-        currentUser: isValidCurrentUser
+        currentUser:
+          registeredCurrentUser &&
+          registeredCurrentUser.status !== "Inactive"
           ? {
               ...currentUser,
               email: currentUser.email.trim().toLowerCase(),
-              role: resolveUserRole(
-                currentUser.email,
-                currentUser.role,
-              ),
+              role: registeredCurrentUser.role,
+              status: registeredCurrentUser.status,
             }
           : null,
       };
@@ -65,6 +77,7 @@ if (savedUser) {
 
 const store = configureStore({
   reducer: {
+    cart: cartReducer,
     products: productsReducer,
     user: userReducer,
     theme: themeReducer,
@@ -78,6 +91,7 @@ store.subscribe(() => {
   const state = store.getState();
   localStorage.setItem("shoeStoreUserState", JSON.stringify(state.user));
   localStorage.setItem("shoeStoreProducts", JSON.stringify(state.products));
+  localStorage.setItem("cartItems", JSON.stringify(state.cart));
   localStorage.setItem("theme", state.theme.mode);
 
   if (state.theme.mode !== currentTheme) {
