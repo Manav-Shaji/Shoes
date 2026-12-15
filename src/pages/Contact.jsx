@@ -14,7 +14,7 @@ function Contact() {
             and our team will be glad to help.
           </p>
         </section>
-        <Row className="contact-layout g-4 g-lg-5">
+        <Row className="contact-layout g-3">
           <Col lg={5}>
             <section className="contact-information" aria-labelledby="contact-info-heading">
               <p className="section-eyebrow">Get in touch</p>
@@ -48,7 +48,7 @@ function Contact() {
             <section className="contact-form-panel" aria-labelledby="message-heading">
               <h2 id="message-heading">Send a message</h2>
               <Form className="contact-form">
-                <Row className="g-3">
+                <Row className="g-1">
                   <Col sm={6}>
                     <Form.Group controlId="contact-name">
                       <Form.Label>Name</Form.Label>

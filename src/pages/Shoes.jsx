@@ -1,6 +1,55 @@
-import { Container } from "react-bootstrap";
+import { useState } from "react";
+import {
+  Button,
+  Card,
+  Col,
+  Container,
+  Form,
+  InputGroup,
+  Row,
+} from "react-bootstrap";
+import { RotateCcw, Search } from "lucide-react";
 import ProductCard from "../components/ProductCard";
+
 function Shoes({ products, handleAddToCart }) {
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("All");
+  const [brand, setBrand] = useState("All");
+  const [sort, setSort] = useState("featured");
+  const categories = ["All", ...new Set(products.map((item) => item.category))];
+  const brands = ["All", ...new Set(products.map((item) => item.brand))];
+  const filteredProducts = products.filter((item) => {
+    return (
+      (item.name.toLowerCase().includes(search.toLowerCase()) ||
+        item.brand.toLowerCase().includes(search.toLowerCase())) &&
+      (category === "All" || item.category === category) &&
+      (brand === "All" || item.brand === brand)
+    );
+  });
+  switch (sort) {
+    case "price-low":
+      filteredProducts.sort((a, b) => a.price - b.price);
+      break;
+    case "price-high":
+      filteredProducts.sort((a, b) => b.price - a.price);
+      break;
+    case "name":
+      filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+      break;
+    case "rating":
+      filteredProducts.sort((a, b) => b.rating - a.rating);
+      break;
+    default:
+      filteredProducts.sort((a, b) => a.id - b.id);
+  }
+  const resetFilters = () => {
+    setSearch("");
+    setCategory("All");
+    setBrand("All");
+    setSort("featured");
+  };
+  const hasFilters =
+    search || category !== "All" || brand !== "All" || sort !== "featured";
   return (
     <main className="product-listing-page">
       <Container>
@@ -13,13 +62,93 @@ function Shoes({ products, handleAddToCart }) {
             </p>
           </div>
           <span className="product-listing-count">
-            {products.length} styles
+            {filteredProducts.length} styles
           </span>
         </header>
-        <ProductCard
-          products={products}
-          handleAddToCart={handleAddToCart}
-        />
+        <Card className="product-listing-tools">
+          <Card.Body>
+            <Row className="g-3">
+            <Col xs={12} md={6} lg={4}>
+              <Form.Label>Search</Form.Label>
+              <InputGroup className="product-search-field">
+                <InputGroup.Text>
+                  <Search size={18} aria-hidden="true" />
+                </InputGroup.Text>
+                <Form.Control
+                  type="search"
+                  placeholder="Shoes or brands"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </InputGroup>
+            </Col>
+            <Col xs={6} md={3} lg={2}>
+              <Form.Label>Category</Form.Label>
+              <Form.Select
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}>
+                {categories.map((item) => (
+                  <option key={item}>{item}</option>
+                ))}
+              </Form.Select>
+            </Col>
+            <Col xs={6} md={3} lg={2}>
+              <Form.Label>Brand</Form.Label>
+              <Form.Select
+                value={brand}
+                onChange={(e) => setBrand(e.target.value)}>
+                {brands.map((item) => (
+                  <option key={item}>{item}</option>
+                ))}
+              </Form.Select>
+            </Col>
+            <Col xs={12} lg={4}>
+              <Form.Label>Sort by</Form.Label>
+              <Form.Select
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}>
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+                <option value="rating">Highest Rated</option>
+              </Form.Select>
+            </Col>
+          </Row>
+          {hasFilters && (
+            <div className="product-filter-actions">
+              <span>
+                Showing {filteredProducts.length} of {products.length} products
+              </span>
+              <Button
+                variant="outline-secondary"
+                size="sm"
+                onClick={resetFilters}>
+                <RotateCcw size={14} />
+                Reset filters
+              </Button>
+            </div>
+          )}
+          </Card.Body>
+        </Card>
+        {filteredProducts.length === 0 ? (
+          <Card className="product-listing-empty">
+            <Card.Body>
+              <h2>No shoes match your search.</h2>
+              <p>Try another search or adjust the filters.</p>
+              {hasFilters && (
+                <Button variant="primary" onClick={resetFilters}>
+                  Reset filters
+                </Button>
+              )}
+            </Card.Body>
+          </Card>
+        ) : (
+          <ProductCard
+            products={filteredProducts}
+            handleAddToCart={handleAddToCart}
+          />
+        )}
       </Container>
     </main>
   );
