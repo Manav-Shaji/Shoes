@@ -14,7 +14,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { toggleTheme } from "../redux/themeSlice.js";
 import { userLogout } from "../redux/userSlice.js";
-
 function Navbar({ cartItems }) {
   const [expanded, setExpanded] = useState(false);
   const { pathname } = useLocation();
@@ -22,17 +21,28 @@ function Navbar({ cartItems }) {
   const dispatch = useDispatch();
   const user = useSelector((state) => state.user.currentUser);
   const theme = useSelector((state) => state.theme.mode);
-  const canManageProducts = user?.role === "admin" || user?.role === "seller";
-  const userName = user?.fullName?.trim() || "";
-  const userInitial = userName.charAt(0).toUpperCase();
-  const closeMenu = () => setExpanded(false);
+  const isAdmin = user?.role === "admin";
+  const isSeller = user?.role === "seller";
+  const isUser = user?.role === "user";
+  const closeMenu = () => {
+    setExpanded(false);
+  };
   const handleLogout = () => {
     dispatch(userLogout());
-    toast.info("You have been logged out.", { toastId: "logout-success" });
+    toast.info("You have been logged out.", {
+      toastId: "logout-success",
+    });
     closeMenu();
     navigate("/login");
   };
-
+  const handleTheme = () => {
+    dispatch(toggleTheme());
+    closeMenu();
+  };
+  const isShoesActive =
+    pathname.startsWith("/shoes") ||
+    pathname.startsWith("/categories/") ||
+    pathname.startsWith("/details/");
   return (
     <BootstrapNavbar
       expand="lg"
@@ -61,11 +71,7 @@ function Navbar({ cartItems }) {
             <Nav.Link
               as={Link}
               to="/shoes"
-              active={
-                pathname.startsWith("/shoes") ||
-                pathname.startsWith("/categories/") ||
-                pathname.startsWith("/details/")
-              }
+              active={isShoesActive}
               onClick={closeMenu}>
               Shoes
             </Nav.Link>
@@ -85,7 +91,7 @@ function Navbar({ cartItems }) {
             </Nav.Link>
           </Nav>
           <Nav className="header-actions ms-lg-auto align-items-center">
-            {!user && (
+            {!user ? (
               <Nav.Link
                 as={Link}
                 to="/login"
@@ -94,8 +100,7 @@ function Navbar({ cartItems }) {
                 onClick={closeMenu}>
                 <SlLogin size={22} />
               </Nav.Link>
-            )}
-            {user && (
+            ) : (
               <Nav.Link
                 as="button"
                 type="button"
@@ -110,11 +115,8 @@ function Navbar({ cartItems }) {
               as="button"
               type="button"
               className="header-icon-link theme-toggle"
-              onClick={() => {
-                dispatch(toggleTheme());
-                closeMenu();
-              }}
-              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+              onClick={handleTheme}
+              aria-label="Toggle theme"
               title="Toggle theme">
               {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
             </Nav.Link>
@@ -134,24 +136,29 @@ function Navbar({ cartItems }) {
                 id="profile-dropdown"
                 align="end"
                 title={
-                  <>
-                    {userInitial ? (
-                      <span className="profile-initial" aria-hidden="true">
-                        {userInitial}
-                      </span>
-                    ) : (
-                      <CgProfile size={22} aria-hidden="true" />
-                    )}
-                    <span className="visually-hidden">Open profile menu</span>
-                  </>
+                  user.fullName?.trim() ? (
+                    <span className="profile-initial">
+                      {user.fullName.trim().charAt(0).toUpperCase()}
+                    </span>
+                  ) : (
+                    <CgProfile size={22} />
+                  )
                 }>
                 <NavDropdown.Item as={Link} to="/profile" onClick={closeMenu}>
                   My Profile
                 </NavDropdown.Item>
-                {canManageProducts && (
+                {(isAdmin || isSeller) && (
                   <NavDropdown.Item
                     as={Link}
                     to="/dashboard"
+                    onClick={closeMenu}>
+                    Dashboard
+                  </NavDropdown.Item>
+                )}
+                {isUser && (
+                  <NavDropdown.Item
+                    as={Link}
+                    to="/user/dashboard"
                     onClick={closeMenu}>
                     Dashboard
                   </NavDropdown.Item>
@@ -164,5 +171,4 @@ function Navbar({ cartItems }) {
     </BootstrapNavbar>
   );
 }
-
 export default Navbar;

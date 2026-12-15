@@ -4,10 +4,7 @@ import { Button, Col, Container, Form, Row } from "react-bootstrap";
 import { useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-
 import { productAdded } from "../redux/productsSlice.js";
-
-// Initial form values
 const initialValues = {
   name: "",
   brand: "",
@@ -18,8 +15,6 @@ const initialValues = {
   image: "",
   description: "",
 };
-
-// Form validation
 const validationSchema = Yup.object({
   name: Yup.string().required("Name is required"),
   brand: Yup.string().required("Brand is required"),
@@ -43,12 +38,9 @@ const validationSchema = Yup.object({
     .required("Image is required"),
   description: Yup.string(),
 });
-
 function AddProduct() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
-  // Add product
   const handleSubmit = (values) => {
     dispatch(
       productAdded({
@@ -58,12 +50,9 @@ function AddProduct() {
         stock: Number(values.stock),
       }),
     );
-
     toast.success("Product added successfully!");
-
     navigate("/product/list");
   };
-
   return (
     <main className="admin-page">
       <Container>
@@ -74,7 +63,6 @@ function AddProduct() {
             Enter the details for the new shoe.
           </p>
         </header>
-
         <section className="admin-form-panel">
           <Formik
             initialValues={initialValues}
@@ -90,7 +78,6 @@ function AddProduct() {
             }) => (
               <Form noValidate onSubmit={handleSubmit}>
                 <Row className="g-3">
-                  {/* Product Name */}
                   <Col md={6}>
                     <Form.Group className="account-field">
                       <Form.Label>Product Name</Form.Label>
@@ -107,8 +94,6 @@ function AddProduct() {
                       </Form.Control.Feedback>
                     </Form.Group>
                   </Col>
-
-                  {/* Brand */}
                   <Col md={6}>
                     <Form.Group className="account-field">
                       <Form.Label>Brand</Form.Label>
@@ -125,8 +110,6 @@ function AddProduct() {
                       </Form.Control.Feedback>
                     </Form.Group>
                   </Col>
-
-                  {/* Category */}
                   <Col md={6}>
                     <Form.Group className="account-field">
                       <Form.Label>Category</Form.Label>
@@ -143,8 +126,6 @@ function AddProduct() {
                       </Form.Control.Feedback>
                     </Form.Group>
                   </Col>
-
-                  {/* Price */}
                   <Col md={6}>
                     <Form.Group className="account-field">
                       <Form.Label>Price (₹)</Form.Label>
@@ -162,8 +143,6 @@ function AddProduct() {
                       </Form.Control.Feedback>
                     </Form.Group>
                   </Col>
-
-                  {/* Rating */}
                   <Col md={6}>
                     <Form.Group className="account-field">
                       <Form.Label>Rating (0-5)</Form.Label>
@@ -181,8 +160,6 @@ function AddProduct() {
                       </Form.Control.Feedback>
                     </Form.Group>
                   </Col>
-
-                  {/* Stock */}
                   <Col md={6}>
                     <Form.Group className="account-field">
                       <Form.Label>Stock</Form.Label>
@@ -200,8 +177,6 @@ function AddProduct() {
                       </Form.Control.Feedback>
                     </Form.Group>
                   </Col>
-
-                  {/* Image URL */}
                   <Col md={12}>
                     <Form.Group className="account-field">
                       <Form.Label>Image URL</Form.Label>
@@ -218,8 +193,6 @@ function AddProduct() {
                       </Form.Control.Feedback>
                     </Form.Group>
                   </Col>
-
-                  {/* Description */}
                   <Col md={12}>
                     <Form.Group className="account-field">
                       <Form.Label>Description</Form.Label>
@@ -235,13 +208,10 @@ function AddProduct() {
                     </Form.Group>
                   </Col>
                 </Row>
-
-                {/* Form Buttons */}
                 <div className="admin-form-actions">
                   <Link to="/product/list" className="btn btn-outline-dark">
                     Cancel
                   </Link>
-
                   <Button type="submit">Save Product</Button>
                 </div>
               </Form>
@@ -252,5 +222,4 @@ function AddProduct() {
     </main>
   );
 }
-
 export default AddProduct;

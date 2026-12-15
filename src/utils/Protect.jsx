@@ -1,6 +1,5 @@
 import { useSelector } from "react-redux";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
-
 const Protect = ({ allowedRoles = ["admin"] }) => {
   const currentUser = useSelector((state) => state.user.currentUser);
   const users = useSelector((state) => state.user.users);

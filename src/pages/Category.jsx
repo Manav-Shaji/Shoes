@@ -1,7 +1,6 @@
 import { Container } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
-
 function Category({ products, handleAddToCart }) {
   const { category = "" } = useParams();
   const normalizedCategory = category
@@ -15,7 +14,6 @@ function Category({ products, handleAddToCart }) {
   const categoryTitle =
     categoryProducts[0]?.category ||
     normalizedCategory.replace(/\b\w/g, (letter) => letter.toUpperCase());
-
   return (
     <main className="product-listing-page">
       <Container>
@@ -54,5 +52,4 @@ function Category({ products, handleAddToCart }) {
     </main>
   );
 }
-
 export default Category;

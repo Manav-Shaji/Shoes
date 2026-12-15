@@ -5,36 +5,33 @@ import {
   ChevronRight,
   LayoutDashboard,
   Package,
+  ShoppingBag,
   UsersRound,
 } from "lucide-react";
 import { useSelector } from "react-redux";
 import { NavLink } from "react-router-dom";
-
 function AdminSideNavBar() {
   const [isExpanded, setIsExpanded] = useState(() =>
     window.matchMedia("(min-width: 992px)").matches,
   );
   const currentUser = useSelector((state) => state.user.currentUser);
-
   useEffect(() => {
     const desktopViewport = window.matchMedia("(min-width: 992px)");
     const syncSidebarWithViewport = (event) => {
       setIsExpanded(event.matches);
     };
-
     desktopViewport.addEventListener("change", syncSidebarWithViewport);
     return () =>
       desktopViewport.removeEventListener("change", syncSidebarWithViewport);
   }, []);
-
   const links = [
     { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { to: "/product/list", label: "Product list", icon: Package },
+    { to: "/user/orders", label: "My Orders", icon: ShoppingBag },
     ...(currentUser?.role === "admin"
       ? [{ to: "/admin/users", label: "Users", icon: UsersRound }]
       : []),
   ];
-
   return (
     <aside className="admin-sidebar border-end flex-shrink-0 p-3">
       <Button
@@ -82,5 +79,4 @@ function AdminSideNavBar() {
     </aside>
   );
 }
-
 export { AdminSideNavBar };

@@ -1,6 +1,5 @@
 import { Col, Container, Row } from "react-bootstrap";
 import { Link } from "react-router-dom";
-
 function About() {
   return (
     <main className="support-page">
@@ -15,7 +14,6 @@ function About() {
             and everyday footwear in one curated collection.
           </p>
         </section>
-
         <section className="about-story" aria-labelledby="story-heading">
           <div className="about-story-heading">
             <p className="section-eyebrow">Our approach</p>
@@ -33,7 +31,6 @@ function About() {
             </p>
           </div>
         </section>
-
         <section className="about-values" aria-label="What matters to us">
           <article className="about-value-card">
             <span>01</span>
@@ -51,7 +48,6 @@ function About() {
             <p>Simple product details to help you compare and choose with confidence.</p>
           </article>
         </section>
-
         <section className="support-cta" aria-labelledby="about-cta-heading">
           <Row className="align-items-center g-4">
             <Col lg={8}>
@@ -69,5 +65,4 @@ function About() {
     </main>
   );
 }
-
 export default About;

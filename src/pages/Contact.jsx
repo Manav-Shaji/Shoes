@@ -1,6 +1,5 @@
 import { Col, Container, Form, Row } from "react-bootstrap";
 import { BsEnvelope, BsGeoAlt, BsTelephone } from "react-icons/bs";
-
 function Contact() {
   return (
     <main className="support-page">
@@ -15,7 +14,6 @@ function Contact() {
             and our team will be glad to help.
           </p>
         </section>
-
         <Row className="contact-layout g-4 g-lg-5">
           <Col lg={5}>
             <section className="contact-information" aria-labelledby="contact-info-heading">
@@ -93,5 +91,4 @@ function Contact() {
     </main>
   );
 }
-
 export default Contact;

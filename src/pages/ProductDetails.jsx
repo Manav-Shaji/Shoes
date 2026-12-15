@@ -1,11 +1,11 @@
 import { Badge, Button, Col, Container, Row } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
 import { BsStarFill } from "react-icons/bs";
-
+import { useSelector } from "react-redux";
 function ProductDetails({ products, handleAddToCart }) {
   const { id } = useParams();
+  const cartItems = useSelector((state) => state.cart);
   const product = products.find((item) => item.id === Number(id));
-
   if (!product) {
     return (
       <Container
@@ -21,6 +21,7 @@ function ProductDetails({ products, handleAddToCart }) {
     );
   }
   const isOutOfStock = product.stock < 1;
+  const isInCart = cartItems.some((item) => item.id === product.id);
   return (
     <Container as="main" className="product-detail-page">
       <Row className="g-3 g-lg-4 align-items-center">
@@ -66,10 +67,18 @@ function ProductDetails({ products, handleAddToCart }) {
               <Button
                 variant="primary"
                 className="product-detail-add"
-                disabled={isOutOfStock}
-                onClick={() => handleAddToCart(product)}
+                disabled={isOutOfStock && !isInCart}
+                as={isInCart ? Link : "button"}
+                to={isInCart ? "/cart" : undefined}
+                onClick={
+                  isInCart ? undefined : () => handleAddToCart(product)
+                }
               >
-                {isOutOfStock ? "Out of Stock" : "Add to Cart"}
+                {isInCart
+                  ? "Go to Cart"
+                  : isOutOfStock
+                    ? "Out of Stock"
+                    : "Add to Cart"}
               </Button>
             </div>
             <Link to="/" className="product-detail-back">
@@ -81,5 +90,4 @@ function ProductDetails({ products, handleAddToCart }) {
     </Container>
   );
 }
-
 export default ProductDetails;

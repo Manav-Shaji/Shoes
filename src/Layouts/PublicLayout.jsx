@@ -1,7 +1,6 @@
 import { Outlet } from "react-router-dom";
 import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
-
 function PublicLayout({ cartItems = 0 }) {
   return (
     <div className="app-shell">
@@ -13,5 +12,4 @@ function PublicLayout({ cartItems = 0 }) {
     </div>
   );
 }
-
 export default PublicLayout;

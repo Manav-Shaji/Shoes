@@ -3,7 +3,6 @@ import { BsArrowUpRight } from "react-icons/bs";
 import { Link } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import ShoeCarousel from "../components/ShoeCarousel";
-
 function Home({ products, handleAddToCart }) {
   const featuredProducts = products.slice(0, 4);
   const categories = [...new Set(products.map((product) => product.category))];
@@ -60,5 +59,4 @@ function Home({ products, handleAddToCart }) {
     </main>
   );
 }
-
 export default Home;

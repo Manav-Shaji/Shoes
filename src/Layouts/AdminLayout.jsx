@@ -1,7 +1,6 @@
 import { Outlet } from "react-router-dom";
 import AdminNavbar from "../Admin/components/Navbar.jsx";
 import { AdminSideNavBar } from "../Admin/components/SideNavbar.jsx";
-
 function AdminLayout({ cartItems }) {
   return (
     <div className="d-flex">
@@ -13,5 +12,4 @@ function AdminLayout({ cartItems }) {
     </div>
   );
 }
-
 export default AdminLayout;

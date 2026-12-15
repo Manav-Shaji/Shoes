@@ -1,6 +1,5 @@
 import { Button, Card, Col, Container, Row } from "react-bootstrap";
 import { Link } from "react-router-dom";
-
 function Unauthorized() {
   return (
     <main className="account-page">
@@ -26,5 +25,4 @@ function Unauthorized() {
     </main>
   );
 }
-
 export default Unauthorized;

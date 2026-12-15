@@ -1,6 +1,5 @@
 import { Carousel } from "react-bootstrap";
 import { Link } from "react-router-dom";
-
 const heroSlides = [
   {
     id: "running",
@@ -36,7 +35,6 @@ const heroSlides = [
       "Supportive styles for training days and everything that follows.",
   },
 ];
-
 function ShoeCarousel() {
   return (
     <section className="home-hero" aria-label="Featured footwear">
@@ -73,5 +71,4 @@ function ShoeCarousel() {
     </section>
   );
 }
-
 export default ShoeCarousel;

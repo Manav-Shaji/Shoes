@@ -6,29 +6,23 @@ import { toast } from "react-toastify";
 import { MdDelete, MdEdit } from "react-icons/md";
 import { Trash2 } from "lucide-react";
 import { productDeleted } from "../redux/productsSlice.js";
-
 function ListProducts({ products }) {
   const dispatch = useDispatch();
   const [productToDelete, setProductToDelete] = useState(null);
-
   const handleDelete = (product) => {
     setProductToDelete(product);
   };
-
   const handleClose = () => {
     setProductToDelete(null);
   };
-
   const confirmDelete = () => {
     if (!productToDelete) {
       return;
     }
-
     dispatch(productDeleted(productToDelete.id));
     toast.success(`${productToDelete.name} deleted successfully.`);
     handleClose();
   };
-
   return (
     <main className="admin-page">
       <Container>
@@ -41,7 +35,6 @@ function ListProducts({ products }) {
             Add Product
           </Link>
         </div>
-
         <Row>
           <Col xs={12}>
             <div className="admin-table-panel">
@@ -138,5 +131,4 @@ function ListProducts({ products }) {
     </main>
   );
 }
-
 export default ListProducts;

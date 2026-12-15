@@ -1,7 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-
 const STORAGE_KEY = "shoeStoreProducts";
-
 function isValidProduct(product) {
   return (
     product !== null &&
@@ -16,7 +14,6 @@ function isValidProduct(product) {
     typeof product.image === "string"
   );
 }
-
 function loadProducts() {
   let savedProducts;
   try {
@@ -24,7 +21,6 @@ function loadProducts() {
   } catch (error) {
     console.error("Could not read saved products.", error);
   }
-
   if (savedProducts) {
     try {
       const parsedProducts = JSON.parse(savedProducts);
@@ -46,7 +42,6 @@ function loadProducts() {
       console.error("Could not parse saved products.", error);
     }
   }
-
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
   } catch (error) {
@@ -76,12 +71,20 @@ const productsSlice = createSlice({
     productDeleted(state, action) {
       return state.filter((product) => product.id !== action.payload);
     },
+    stockPurchased(state, action) {
+      action.payload.forEach((item) => {
+        const product = state.find((product) => product.id === item.id);
+        if (product) {
+          product.stock = Math.max(0, product.stock - item.quantity);
+        }
+      });
+    },
   },
 });
-
 export const {
   productAdded,
   productUpdated,
   productDeleted,
+  stockPurchased,
 } = productsSlice.actions;
 export default productsSlice.reducer;

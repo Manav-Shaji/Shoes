@@ -1,5 +1,4 @@
 import { createSlice } from "@reduxjs/toolkit";
-
 const savedTheme = localStorage.getItem("theme");
 const initialTheme = savedTheme === "dark" ? "dark" : "light";
 const themeSlice = createSlice({

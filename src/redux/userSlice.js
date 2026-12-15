@@ -1,20 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
-
 export const USER_ROLES = ["admin", "seller", "user"];
-export const ADMIN_EMAIL = "manavshaji2002@gmail.com";
-
 export function resolveUserRole(email, role) {
-  const normalizedEmail = email.trim().toLowerCase();
-  if (normalizedEmail === ADMIN_EMAIL) {
-    return "admin";
-  }
   return USER_ROLES.includes(role) ? role : "user";
 }
-
 export function resolveUserStatus(status) {
   return status === "Inactive" ? "Inactive" : "Active";
 }
-
 const userSlice = createSlice({
   name: "user",
   initialState: {
@@ -43,7 +34,7 @@ const userSlice = createSlice({
     changeUserRole(state, action) {
       const { email, role } = action.payload;
       const normalizedEmail = email.trim().toLowerCase();
-      if (!USER_ROLES.includes(role) || normalizedEmail === ADMIN_EMAIL) {
+      if (!USER_ROLES.includes(role)) {
         return;
       }
       const user = state.users.find(
@@ -51,6 +42,9 @@ const userSlice = createSlice({
           registeredUser.email.trim().toLowerCase() === normalizedEmail,
       );
       if (!user) {
+        return;
+      }
+      if (user.role === "admin") {
         return;
       }
       user.role = role;
@@ -64,8 +58,7 @@ const userSlice = createSlice({
       const { email, status } = action.payload;
       const normalizedEmail = email.trim().toLowerCase();
       if (
-        !["Active", "Inactive"].includes(status) ||
-        normalizedEmail === ADMIN_EMAIL
+        !["Active", "Inactive"].includes(status)
       ) {
         return;
       }
@@ -74,6 +67,9 @@ const userSlice = createSlice({
           registeredUser.email.trim().toLowerCase() === normalizedEmail,
       );
       if (!user) {
+        return;
+      }
+      if (user.role === "admin") {
         return;
       }
       user.status = status;

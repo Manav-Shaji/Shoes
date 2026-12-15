@@ -1,6 +1,5 @@
 import { Container } from "react-bootstrap";
 import ProductCard from "../components/ProductCard";
-
 function Shoes({ products, handleAddToCart }) {
   return (
     <main className="product-listing-page">
@@ -25,5 +24,4 @@ function Shoes({ products, handleAddToCart }) {
     </main>
   );
 }
-
 export default Shoes;

@@ -4,6 +4,7 @@ import { ToastContainer, toast } from "react-toastify";
 import { addToCart } from "./redux/cartSlice.js";
 import PublicLayout from "./Layouts/PublicLayout.jsx";
 import AdminLayout from "./Layouts/AdminLayout.jsx";
+import UserLayout from "./Layouts/UserLayout.jsx";
 import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
@@ -19,18 +20,19 @@ import AddProduct from "./Admin/AddProduct.jsx";
 import EditProduct from "./Admin/EditProduct.jsx";
 import ListUsers from "./Admin/ListUsers.jsx";
 import Dashboard from "./Admin/components/Dashboard.jsx";
+import UserDashboard from "./User/UserDashboard.jsx";
+import UserOrders from "./User/UserOrders.jsx";
 import Protect from "./utils/Protect.jsx";
-
 function App() {
   const dispatch = useDispatch();
-  const productList = useSelector((state) => state.products);
+  const products = useSelector((state) => state.products);
   const users = useSelector((state) => state.user.users);
   const cartItems = useSelector((state) => state.cart);
-  const themeMode = useSelector((state) => state.theme.mode);
-
+  const theme = useSelector((state) => state.theme.mode);
+  const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
   const handleAddToCart = (product) => {
-    const added = dispatch(addToCart(product));
-    if (!added) {
+    const result = dispatch(addToCart(product));
+    if (!result) {
       toast.error(
         product.stock < 1
           ? "Product is out of stock"
@@ -40,57 +42,44 @@ function App() {
     }
     toast.success("Product added to cart");
   };
-  const cartItemCount = cartItems.reduce(
-    (total, item) => total + item.quantity,
-    0,
-  );
   return (
     <BrowserRouter>
       <ToastContainer
         position="top-right"
         autoClose={3500}
+        limit={3}
         closeOnClick
         newestOnTop
         pauseOnFocusLoss
         pauseOnHover
         draggable
-        limit={3}
-        theme={themeMode === "dark" ? "dark" : "light"}
+        theme={theme === "dark" ? "dark" : "light"}
       />
       <Routes>
-        <Route element={<PublicLayout cartItems={cartItemCount} />}>
+        <Route element={<PublicLayout cartItems={cartCount} />}>
           <Route
             path="/"
             element={
-              <Home
-                products={productList}
-                handleAddToCart={handleAddToCart}
-              />
+              <Home products={products} handleAddToCart={handleAddToCart} />
             }
           />
           <Route
             path="/shoes"
             element={
-              <Shoes
-                products={productList}
-                handleAddToCart={handleAddToCart}
-              />
+              <Shoes products={products} handleAddToCart={handleAddToCart} />
             }
           />
           <Route
             path="/categories/:category"
             element={
-              <Category
-                products={productList}
-                handleAddToCart={handleAddToCart}
-              />
+              <Category products={products} handleAddToCart={handleAddToCart} />
             }
           />
           <Route
             path="/details/:id"
             element={
               <ProductDetails
-                products={productList}
+                products={products}
                 handleAddToCart={handleAddToCart}
               />
             }
@@ -104,33 +93,41 @@ function App() {
           <Route path="/unauthorized" element={<Unauthorized />} />
         </Route>
         <Route element={<Protect allowedRoles={["admin", "seller"]} />}>
-          <Route element={<AdminLayout cartItems={cartItemCount} />}>
+          <Route element={<AdminLayout cartItems={cartCount} />}>
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/user/orders" element={<UserOrders />} />
             <Route
               path="/product"
               element={<Navigate to="/product/list" replace />}
             />
             <Route
               path="/product/list"
-              element={<ListProducts products={productList} />}
+              element={<ListProducts products={products} />}
             />
             <Route path="/product/add" element={<AddProduct />} />
             <Route
               path="/product/edit/:id"
-              element={<EditProduct products={productList} />}
+              element={<EditProduct products={products} />}
             />
           </Route>
         </Route>
+        <Route element={<Protect allowedRoles={["user", "seller", "admin"]} />}>
+          <Route element={<UserLayout cartItems={cartCount} />}>
+            <Route
+              path="/user"
+              element={<Navigate to="/user/dashboard" replace />}
+            />
+            <Route path="/user/dashboard" element={<UserDashboard />} />
+            <Route path="/user/orders" element={<UserOrders />} />
+          </Route>
+        </Route>
         <Route element={<Protect allowedRoles={["admin"]} />}>
-          <Route element={<AdminLayout cartItems={cartItemCount} />}>
+          <Route element={<AdminLayout cartItems={cartCount} />}>
             <Route
               path="/admin"
               element={<Navigate to="/dashboard" replace />}
             />
-            <Route
-              path="/admin/users"
-              element={<ListUsers users={users} />}
-            />
+            <Route path="/admin/users" element={<ListUsers users={users} />} />
             <Route
               path="/product/users"
               element={<Navigate to="/admin/users" replace />}

@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { userLogout } from "../redux/userSlice.js";
-
 function Profile() {
   const user = useSelector((state) => state.user.currentUser);
   const dispatch = useDispatch();
@@ -13,7 +12,6 @@ function Profile() {
     toast.info("You have been logged out.", { toastId: "logout-success" });
     navigate("/login");
   };
-
   if (!user) {
     return (
       <main className="account-page profile-page">
@@ -29,10 +27,8 @@ function Profile() {
       </main>
     );
   }
-
   const fullName = user.fullName?.trim() || "User";
   const role = user.role === "admin" ? "Admin" : "User";
-
   return (
     <main className="account-page profile-page">
       <Container>
@@ -43,35 +39,29 @@ function Profile() {
                 <div className="profile-avatar">
                   {fullName.charAt(0).toUpperCase()}
                 </div>
-
                 <div className="profile-heading">
                   <p className="section-eyebrow">My account</p>
                   <h1>{fullName}</h1>
                   <p>{role} account</p>
                 </div>
-
                 <dl className="profile-details">
                   <div>
                     <dt>Email</dt>
                     <dd>{user.email || "Not provided"}</dd>
                   </div>
-
                   <div>
                     <dt>Role</dt>
                     <dd>{role}</dd>
                   </div>
-
                   <div>
                     <dt>Phone Number</dt>
                     <dd>{user.phone || "Not provided"}</dd>
                   </div>
-
                   <div>
                     <dt>Address</dt>
                     <dd>{user.address || "Not provided"}</dd>
                   </div>
                 </dl>
-
                 <Button
                   variant="primary"
                   className="profile-logout-button"
@@ -87,5 +77,4 @@ function Profile() {
     </main>
   );
 }
-
 export default Profile;

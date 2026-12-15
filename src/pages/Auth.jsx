@@ -5,14 +5,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { userLogin, userRegister } from "../redux/userSlice.js";
-
 const loginSchema = Yup.object({
   email: Yup.string()
     .email("Enter a valid email address")
     .required("Email is required"),
   password: Yup.string().required("Password is required"),
 });
-
 const registrationSchema = Yup.object({
   fullName: Yup.string().trim().required("Full name is required"),
   phone: Yup.string(),
@@ -27,12 +25,10 @@ const registrationSchema = Yup.object({
     .oneOf([Yup.ref("password")], "Passwords do not match")
     .required("Please confirm your password"),
 });
-
 const loginValues = {
   email: "",
   password: "",
 };
-
 const registrationValues = {
   fullName: "",
   phone: "",
@@ -41,24 +37,20 @@ const registrationValues = {
   password: "",
   confirmPassword: "",
 };
-
 function Auth() {
   const dispatch = useDispatch();
   const users = useSelector((state) => state.user.users);
   const navigate = useNavigate();
   const location = useLocation();
   const isRegisterPage = location.pathname === "/register";
-
   const handleSubmit = (values) => {
     const email = values.email.trim().toLowerCase();
-
     if (isRegisterPage) {
       const alreadyRegistered = users.some((user) => user.email === email);
       if (alreadyRegistered) {
         toast.error("Email already exists.", { toastId: "email-exists" });
         return;
       }
-
       dispatch(
         userRegister({
           fullName: values.fullName,
@@ -76,11 +68,9 @@ function Auth() {
       navigate("/login");
       return;
     }
-
     const matchingUser = users.find(
       (user) => user.email === email && user.password === values.password,
     );
-
     if (!matchingUser) {
       toast.error("Invalid email or password.", {
         toastId: "invalid-login",
@@ -93,7 +83,6 @@ function Auth() {
       });
       return;
     }
-
     dispatch(
       userLogin({
         fullName: matchingUser.fullName,
@@ -107,11 +96,9 @@ function Auth() {
     toast.success("Login successful!", { toastId: "login-success" });
     navigate(location.state?.from || "/");
   };
-
   const switchPage = (page) => {
     navigate(page === "register" ? "/register" : "/login");
   };
-
   return (
     <main className="account-page auth-page">
       <Container>
@@ -330,5 +317,4 @@ function Auth() {
     </main>
   );
 }
-
 export default Auth;

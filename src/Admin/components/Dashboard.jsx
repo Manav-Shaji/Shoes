@@ -15,9 +15,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { useSelector } from "react-redux";
-
 const LOW_STOCK_THRESHOLD = 5;
-
 const ROLE_CARDS = [
   {
     role: "user",
@@ -38,11 +36,9 @@ const ROLE_CARDS = [
     icon: ShieldCheck,
   },
 ];
-
 function Dashboard() {
   const users = useSelector((state) => state.user.users);
   const products = useSelector((state) => state.products);
-
   const roleCards = ROLE_CARDS.map((card) => ({
     ...card,
     count: users.filter((user) => user.role === card.role).length,
@@ -54,7 +50,6 @@ function Dashboard() {
   const lowStockProducts = products.filter(
     (product) => Number(product.stock || 0) <= LOW_STOCK_THRESHOLD,
   );
-
   return (
     <main className="admin-page dashboard-page">
       <Container>
@@ -70,7 +65,6 @@ function Dashboard() {
             Current store data
           </Badge>
         </header>
-
         <section aria-labelledby="accounts-heading" className="mb-5">
           <div className="d-flex align-items-end justify-content-between mb-3">
             <div>
@@ -103,7 +97,6 @@ function Dashboard() {
             ))}
           </Row>
         </section>
-
         <section aria-labelledby="inventory-heading">
           <div className="mb-3">
             <p className="section-eyebrow mb-1">Catalog</p>
@@ -169,7 +162,6 @@ function Dashboard() {
               </Card>
             </Col>
           </Row>
-
           <Card className="dashboard-stock-panel mt-4">
             <Card.Header className="d-flex flex-wrap justify-content-between align-items-center gap-2">
               <h3 className="h5 mb-0">Replenishment watch</h3>
@@ -218,5 +210,4 @@ function Dashboard() {
     </main>
   );
 }
-
 export default Dashboard;

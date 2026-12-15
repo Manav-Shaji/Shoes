@@ -1,6 +1,5 @@
 import { Container } from "react-bootstrap";
 import { Link, matchPath, useLocation } from "react-router-dom";
-
 function Footer() {
   const { pathname } = useLocation();
   const isRouteActive = (path) => matchPath(path, pathname) !== null;
@@ -11,7 +10,6 @@ function Footer() {
     isRouteActive("/details/:id");
   const isAboutActive = isRouteActive("/about");
   const isContactActive = isRouteActive("/contact");
-
   return (
     <footer className="site-footer">
       <Container>
@@ -59,5 +57,4 @@ function Footer() {
     </footer>
   );
 }
-
 export default Footer;

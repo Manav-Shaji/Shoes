@@ -4,10 +4,7 @@ import { Alert, Button, Col, Container, Form, Row } from "react-bootstrap";
 import { useDispatch } from "react-redux";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
-
 import { productUpdated } from "../redux/productsSlice.js";
-
-// Form validation
 const validationSchema = Yup.object({
   name: Yup.string().required("Name is required"),
   brand: Yup.string().required("Brand is required"),
@@ -23,16 +20,11 @@ const validationSchema = Yup.object({
     .required("Image is required"),
   description: Yup.string(),
 });
-
 function EditProduct({ products }) {
   const { id } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
-  // Find product using ID
   const product = products.find((item) => String(item.id) === id);
-
-  // Check if product exists
   if (!product) {
     return (
       <main className="admin-page">
@@ -45,8 +37,6 @@ function EditProduct({ products }) {
       </main>
     );
   }
-
-  // Initial form values
   const initialValues = {
     name: product.name,
     brand: product.brand,
@@ -57,8 +47,6 @@ function EditProduct({ products }) {
     image: product.image,
     description: product.description || "",
   };
-
-  // Update product
   const handleSubmit = (values) => {
     dispatch(
       productUpdated({
@@ -71,11 +59,9 @@ function EditProduct({ products }) {
         },
       }),
     );
-
     toast.success("Product updated successfully!");
     navigate("/product/list");
   };
-
   return (
     <main className="admin-page">
       <Container>
@@ -86,7 +72,6 @@ function EditProduct({ products }) {
             Update the details for this shoe.
           </p>
         </header>
-
         <section className="admin-form-panel">
           <Formik
             initialValues={initialValues}
@@ -102,7 +87,6 @@ function EditProduct({ products }) {
             }) => (
               <Form noValidate onSubmit={handleSubmit}>
                 <Row className="g-3">
-                  {/* Product Name */}
                   <Col md={6}>
                     <Form.Group className="account-field">
                       <Form.Label>Product Name</Form.Label>
@@ -118,8 +102,6 @@ function EditProduct({ products }) {
                       </Form.Control.Feedback>
                     </Form.Group>
                   </Col>
-
-                  {/* Brand */}
                   <Col md={6}>
                     <Form.Group className="account-field">
                       <Form.Label>Brand</Form.Label>
@@ -135,8 +117,6 @@ function EditProduct({ products }) {
                       </Form.Control.Feedback>
                     </Form.Group>
                   </Col>
-
-                  {/* Category */}
                   <Col md={6}>
                     <Form.Group className="account-field">
                       <Form.Label>Category</Form.Label>
@@ -152,8 +132,6 @@ function EditProduct({ products }) {
                       </Form.Control.Feedback>
                     </Form.Group>
                   </Col>
-
-                  {/* Price */}
                   <Col md={6}>
                     <Form.Group className="account-field">
                       <Form.Label>Price (₹)</Form.Label>
@@ -170,8 +148,6 @@ function EditProduct({ products }) {
                       </Form.Control.Feedback>
                     </Form.Group>
                   </Col>
-
-                  {/* Rating */}
                   <Col md={6}>
                     <Form.Group className="account-field">
                       <Form.Label>Rating (0-5)</Form.Label>
@@ -188,8 +164,6 @@ function EditProduct({ products }) {
                       </Form.Control.Feedback>
                     </Form.Group>
                   </Col>
-
-                  {/* Stock */}
                   <Col md={6}>
                     <Form.Group className="account-field">
                       <Form.Label>Stock</Form.Label>
@@ -206,8 +180,6 @@ function EditProduct({ products }) {
                       </Form.Control.Feedback>
                     </Form.Group>
                   </Col>
-
-                  {/* Image URL */}
                   <Col md={12}>
                     <Form.Group className="account-field">
                       <Form.Label>Image URL</Form.Label>
@@ -223,8 +195,6 @@ function EditProduct({ products }) {
                       </Form.Control.Feedback>
                     </Form.Group>
                   </Col>
-
-                  {/* Description */}
                   <Col md={12}>
                     <Form.Group className="account-field">
                       <Form.Label>Description</Form.Label>
@@ -239,13 +209,10 @@ function EditProduct({ products }) {
                     </Form.Group>
                   </Col>
                 </Row>
-
-                {/* Buttons */}
                 <div className="admin-form-actions">
                   <Link to="/product/list" className="btn btn-outline-dark">
                     Cancel
                   </Link>
-
                   <Button type="submit">Save Changes</Button>
                 </div>
               </Form>
@@ -256,5 +223,4 @@ function EditProduct({ products }) {
     </main>
   );
 }
-
 export default EditProduct;
