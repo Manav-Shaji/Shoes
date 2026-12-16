@@ -156,16 +156,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.35rem;
   margin-top: 2.5rem;
 }
-.product-pagination-pages {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-}
-.product-pagination-button {
+.product-pagination .page-link {
   min-width: 44px;
   min-height: 44px;
   padding: 0.65rem 0.85rem;
@@ -175,22 +170,23 @@
   color: var(--text);
   font-size: 0.88rem;
   font-weight: 600;
+  text-align: center;
 }
-.product-pagination-button:hover,
-.product-pagination-button:focus-visible {
+.product-pagination .page-link:hover,
+.product-pagination .page-link:focus-visible {
   border-color: var(--text);
   background: var(--surface);
   color: var(--text);
 }
-.product-pagination-button.active,
-.product-pagination-button.active:hover,
-.product-pagination-button.active:focus-visible {
+.product-pagination .active > .page-link,
+.product-pagination .active > .page-link:hover,
+.product-pagination .active > .page-link:focus-visible {
   border-color: var(--text);
   background: var(--text);
   color: var(--surface);
 }
-.product-pagination-button:disabled,
-.product-pagination-button:disabled:hover {
+.product-pagination .disabled > .page-link,
+.product-pagination .disabled > .page-link:hover {
   border-color: var(--border);
   background: var(--surface);
   color: var(--text-muted);
@@ -205,20 +201,6 @@
   }
   .product-listing-count {
     padding-bottom: 0;
-  }
-  .product-pagination {
-    align-items: stretch;
-    flex-wrap: wrap;
-  }
-  .product-pagination-pages {
-    order: 3;
-    width: 100%;
-  }
-  .product-pagination-button {
-    flex: 1;
-  }
-  .product-pagination-pages .product-pagination-button {
-    flex: 0 1 44px;
   }
 }
 .product-detail-page {

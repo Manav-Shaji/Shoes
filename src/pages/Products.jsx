@@ -6,6 +6,7 @@ import {
   Container,
   Form,
   InputGroup,
+  Pagination,
   Row,
 } from "react-bootstrap";
 import { RotateCcw, Search } from "lucide-react";
@@ -176,34 +177,28 @@ function Products({ products, handleAddToCart }) {
               handleAddToCart={handleAddToCart}
             />
             {totalPages > 1 && (
-              <nav
+              <Pagination
                 className="product-pagination"
                 aria-label="Product listing pages">
-                <Button
-                  className="product-pagination-button"
+                <Pagination.Prev
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage(currentPage - 1)}>
                   Previous
-                </Button>
-                <div className="product-pagination-pages">
-                  {Array.from({ length: totalPages }, (_, index) => (
-                    <Button
-                      key={index + 1}
-                      className="product-pagination-button"
-                      active={currentPage === index + 1}
-                      onClick={() => setCurrentPage(index + 1)}>
-                      {index + 1}
-                    </Button>
-                  ))}
-                </div>
-
-                <Button
-                  className="product-pagination-button"
+                </Pagination.Prev>
+                {Array.from({ length: totalPages }, (_, index) => (
+                  <Pagination.Item
+                    key={index + 1}
+                    active={currentPage === index + 1}
+                    onClick={() => setCurrentPage(index + 1)}>
+                    {index + 1}
+                  </Pagination.Item>
+                ))}
+                <Pagination.Next
                   disabled={currentPage === totalPages}
                   onClick={() => setCurrentPage(currentPage + 1)}>
                   Next
-                </Button>
-              </nav>
+                </Pagination.Next>
+              </Pagination>
             )}
           </>
         )}
