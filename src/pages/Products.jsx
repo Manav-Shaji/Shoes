@@ -21,17 +21,23 @@ function Products({ products, handleAddToCart }) {
 
   const productsPerPage = 8;
 
+  // Categories and brands
   const categories = ["All", ...new Set(products.map((item) => item.category))];
   const brands = ["All", ...new Set(products.map((item) => item.brand))];
 
-  const filteredProducts = products.filter((item) => {
-    return (
-      (item.name.toLowerCase().includes(search.toLowerCase()) ||
-        item.brand.toLowerCase().includes(search.toLowerCase())) &&
-      (category === "All" || item.category === category) &&
-      (brand === "All" || item.brand === brand)
-    );
+  // Filter products
+  let filteredProducts = products.filter((item) => {
+    const matchesSearch =
+      item.name.toLowerCase().includes(search.toLowerCase()) ||
+      item.brand.toLowerCase().includes(search.toLowerCase());
+
+    const matchesCategory = category === "All" || item.category === category;
+    const matchesBrand = brand === "All" || item.brand === brand;
+
+    return matchesSearch && matchesCategory && matchesBrand;
   });
+
+  // Sort products
   if (sort === "price-low") {
     filteredProducts.sort((a, b) => a.price - b.price);
   } else if (sort === "price-high") {
@@ -43,12 +49,18 @@ function Products({ products, handleAddToCart }) {
   } else {
     filteredProducts.sort((a, b) => a.id - b.id);
   }
+
+  // Pagination
   const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
   const startIndex = (currentPage - 1) * productsPerPage;
-  const paginatedProducts = filteredProducts.slice(
-    startIndex,
+  const lastIndex = Math.min(
     startIndex + productsPerPage,
+    filteredProducts.length,
   );
+
+  const paginatedProducts = filteredProducts.slice(startIndex, lastIndex);
+
+  // Reset filters
   const resetFilters = () => {
     setSearch("");
     setCategory("All");
@@ -58,10 +70,7 @@ function Products({ products, handleAddToCart }) {
   };
 
   const hasFilters =
-    search !== "" ||
-    category !== "All" ||
-    brand !== "All" ||
-    sort !== "featured";
+    search || category !== "All" || brand !== "All" || sort !== "featured";
 
   return (
     <main className="product-listing-page">
@@ -79,6 +88,7 @@ function Products({ products, handleAddToCart }) {
             {filteredProducts.length} styles
           </span>
         </header>
+
         <Card className="product-listing-tools">
           <Card.Body>
             <Row className="g-3">
@@ -86,7 +96,7 @@ function Products({ products, handleAddToCart }) {
                 <Form.Label>Search</Form.Label>
                 <InputGroup className="product-search-field">
                   <InputGroup.Text>
-                    <Search size={18} aria-hidden="true" />
+                    <Search size={18} />
                   </InputGroup.Text>
                   <Form.Control
                     type="search"
@@ -99,6 +109,7 @@ function Products({ products, handleAddToCart }) {
                   />
                 </InputGroup>
               </Col>
+
               <Col xs={6} md={3} lg={2}>
                 <Form.Label>Category</Form.Label>
                 <Form.Select
@@ -112,6 +123,7 @@ function Products({ products, handleAddToCart }) {
                   ))}
                 </Form.Select>
               </Col>
+
               <Col xs={6} md={3} lg={2}>
                 <Form.Label>Brand</Form.Label>
                 <Form.Select
@@ -125,6 +137,7 @@ function Products({ products, handleAddToCart }) {
                   ))}
                 </Form.Select>
               </Col>
+
               <Col xs={12} lg={4}>
                 <Form.Label>Sort by</Form.Label>
                 <Form.Select
@@ -141,12 +154,14 @@ function Products({ products, handleAddToCart }) {
                 </Form.Select>
               </Col>
             </Row>
+
             {hasFilters && (
               <div className="product-filter-actions">
                 <span>
                   Showing {filteredProducts.length} of {products.length}{" "}
                   products
                 </span>
+
                 <Button
                   variant="outline-secondary"
                   size="sm"
@@ -158,11 +173,13 @@ function Products({ products, handleAddToCart }) {
             )}
           </Card.Body>
         </Card>
+
         {filteredProducts.length === 0 ? (
           <Card className="product-listing-empty">
             <Card.Body>
               <h2>No products match your search.</h2>
               <p>Try another search or adjust the filters.</p>
+
               {hasFilters && (
                 <Button variant="primary" onClick={resetFilters}>
                   Reset filters
@@ -176,15 +193,14 @@ function Products({ products, handleAddToCart }) {
               products={paginatedProducts}
               handleAddToCart={handleAddToCart}
             />
+
             {totalPages > 1 && (
-              <Pagination
-                className="product-pagination"
-                aria-label="Product listing pages">
+              <Pagination className="product-pagination">
                 <Pagination.Prev
                   disabled={currentPage === 1}
-                  onClick={() => setCurrentPage(currentPage - 1)}>
-                  Previous
-                </Pagination.Prev>
+                  onClick={() => setCurrentPage(currentPage - 1)}
+                />
+
                 {Array.from({ length: totalPages }, (_, index) => (
                   <Pagination.Item
                     key={index + 1}
@@ -193,11 +209,11 @@ function Products({ products, handleAddToCart }) {
                     {index + 1}
                   </Pagination.Item>
                 ))}
+
                 <Pagination.Next
                   disabled={currentPage === totalPages}
-                  onClick={() => setCurrentPage(currentPage + 1)}>
-                  Next
-                </Pagination.Next>
+                  onClick={() => setCurrentPage(currentPage + 1)}
+                />
               </Pagination>
             )}
           </>
