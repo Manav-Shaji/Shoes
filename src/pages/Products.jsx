@@ -16,8 +16,13 @@ function Products({ products, handleAddToCart }) {
   const [category, setCategory] = useState("All");
   const [brand, setBrand] = useState("All");
   const [sort, setSort] = useState("featured");
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const productsPerPage = 8;
+
   const categories = ["All", ...new Set(products.map((item) => item.category))];
   const brands = ["All", ...new Set(products.map((item) => item.brand))];
+
   const filteredProducts = products.filter((item) => {
     return (
       (item.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -26,30 +31,37 @@ function Products({ products, handleAddToCart }) {
       (brand === "All" || item.brand === brand)
     );
   });
-  switch (sort) {
-    case "price-low":
-      filteredProducts.sort((a, b) => a.price - b.price);
-      break;
-    case "price-high":
-      filteredProducts.sort((a, b) => b.price - a.price);
-      break;
-    case "name":
-      filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
-      break;
-    case "rating":
-      filteredProducts.sort((a, b) => b.rating - a.rating);
-      break;
-    default:
-      filteredProducts.sort((a, b) => a.id - b.id);
+  if (sort === "price-low") {
+    filteredProducts.sort((a, b) => a.price - b.price);
+  } else if (sort === "price-high") {
+    filteredProducts.sort((a, b) => b.price - a.price);
+  } else if (sort === "name") {
+    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (sort === "rating") {
+    filteredProducts.sort((a, b) => b.rating - a.rating);
+  } else {
+    filteredProducts.sort((a, b) => a.id - b.id);
   }
+  const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+  const startIndex = (currentPage - 1) * productsPerPage;
+  const paginatedProducts = filteredProducts.slice(
+    startIndex,
+    startIndex + productsPerPage,
+  );
   const resetFilters = () => {
     setSearch("");
     setCategory("All");
     setBrand("All");
     setSort("featured");
+    setCurrentPage(1);
   };
+
   const hasFilters =
-    search || category !== "All" || brand !== "All" || sort !== "featured";
+    search !== "" ||
+    category !== "All" ||
+    brand !== "All" ||
+    sort !== "featured";
+
   return (
     <main className="product-listing-page">
       <Container>
@@ -61,6 +73,7 @@ function Products({ products, handleAddToCart }) {
               Find a pair for every pace, plan, and place.
             </p>
           </div>
+
           <span className="product-listing-count">
             {filteredProducts.length} styles
           </span>
@@ -68,67 +81,80 @@ function Products({ products, handleAddToCart }) {
         <Card className="product-listing-tools">
           <Card.Body>
             <Row className="g-3">
-            <Col xs={12} md={6} lg={4}>
-              <Form.Label>Search</Form.Label>
-              <InputGroup className="product-search-field">
-                <InputGroup.Text>
-                  <Search size={18} aria-hidden="true" />
-                </InputGroup.Text>
-                <Form.Control
-                  type="search"
-                  placeholder="Products or brands"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                />
-              </InputGroup>
-            </Col>
-            <Col xs={6} md={3} lg={2}>
-              <Form.Label>Category</Form.Label>
-              <Form.Select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}>
-                {categories.map((item) => (
-                  <option key={item}>{item}</option>
-                ))}
-              </Form.Select>
-            </Col>
-            <Col xs={6} md={3} lg={2}>
-              <Form.Label>Brand</Form.Label>
-              <Form.Select
-                value={brand}
-                onChange={(e) => setBrand(e.target.value)}>
-                {brands.map((item) => (
-                  <option key={item}>{item}</option>
-                ))}
-              </Form.Select>
-            </Col>
-            <Col xs={12} lg={4}>
-              <Form.Label>Sort by</Form.Label>
-              <Form.Select
-                value={sort}
-                onChange={(e) => setSort(e.target.value)}>
-                <option value="featured">Featured</option>
-                <option value="price-low">Price: Low to High</option>
-                <option value="price-high">Price: High to Low</option>
-                <option value="name">Name: A to Z</option>
-                <option value="rating">Highest Rated</option>
-              </Form.Select>
-            </Col>
-          </Row>
-          {hasFilters && (
-            <div className="product-filter-actions">
-              <span>
-                Showing {filteredProducts.length} of {products.length} products
-              </span>
-              <Button
-                variant="outline-secondary"
-                size="sm"
-                onClick={resetFilters}>
-                <RotateCcw size={14} />
-                Reset filters
-              </Button>
-            </div>
-          )}
+              <Col xs={12} md={6} lg={4}>
+                <Form.Label>Search</Form.Label>
+                <InputGroup className="product-search-field">
+                  <InputGroup.Text>
+                    <Search size={18} aria-hidden="true" />
+                  </InputGroup.Text>
+                  <Form.Control
+                    type="search"
+                    placeholder="Products or brands"
+                    value={search}
+                    onChange={(e) => {
+                      setSearch(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                  />
+                </InputGroup>
+              </Col>
+              <Col xs={6} md={3} lg={2}>
+                <Form.Label>Category</Form.Label>
+                <Form.Select
+                  value={category}
+                  onChange={(e) => {
+                    setCategory(e.target.value);
+                    setCurrentPage(1);
+                  }}>
+                  {categories.map((item) => (
+                    <option key={item}>{item}</option>
+                  ))}
+                </Form.Select>
+              </Col>
+              <Col xs={6} md={3} lg={2}>
+                <Form.Label>Brand</Form.Label>
+                <Form.Select
+                  value={brand}
+                  onChange={(e) => {
+                    setBrand(e.target.value);
+                    setCurrentPage(1);
+                  }}>
+                  {brands.map((item) => (
+                    <option key={item}>{item}</option>
+                  ))}
+                </Form.Select>
+              </Col>
+              <Col xs={12} lg={4}>
+                <Form.Label>Sort by</Form.Label>
+                <Form.Select
+                  value={sort}
+                  onChange={(e) => {
+                    setSort(e.target.value);
+                    setCurrentPage(1);
+                  }}>
+                  <option value="featured">Featured</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                  <option value="name">Name: A to Z</option>
+                  <option value="rating">Highest Rated</option>
+                </Form.Select>
+              </Col>
+            </Row>
+            {hasFilters && (
+              <div className="product-filter-actions">
+                <span>
+                  Showing {filteredProducts.length} of {products.length}{" "}
+                  products
+                </span>
+                <Button
+                  variant="outline-secondary"
+                  size="sm"
+                  onClick={resetFilters}>
+                  <RotateCcw size={14} />
+                  Reset filters
+                </Button>
+              </div>
+            )}
           </Card.Body>
         </Card>
         {filteredProducts.length === 0 ? (
@@ -144,13 +170,46 @@ function Products({ products, handleAddToCart }) {
             </Card.Body>
           </Card>
         ) : (
-          <ProductCard
-            products={filteredProducts}
-            handleAddToCart={handleAddToCart}
-          />
+          <>
+            <ProductCard
+              products={paginatedProducts}
+              handleAddToCart={handleAddToCart}
+            />
+            {totalPages > 1 && (
+              <nav
+                className="product-pagination"
+                aria-label="Product listing pages">
+                <Button
+                  className="product-pagination-button"
+                  disabled={currentPage === 1}
+                  onClick={() => setCurrentPage(currentPage - 1)}>
+                  Previous
+                </Button>
+                <div className="product-pagination-pages">
+                  {Array.from({ length: totalPages }, (_, index) => (
+                    <Button
+                      key={index + 1}
+                      className="product-pagination-button"
+                      active={currentPage === index + 1}
+                      onClick={() => setCurrentPage(index + 1)}>
+                      {index + 1}
+                    </Button>
+                  ))}
+                </div>
+
+                <Button
+                  className="product-pagination-button"
+                  disabled={currentPage === totalPages}
+                  onClick={() => setCurrentPage(currentPage + 1)}>
+                  Next
+                </Button>
+              </nav>
+            )}
+          </>
         )}
       </Container>
     </main>
   );
 }
+
 export default Products;

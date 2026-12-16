@@ -14,19 +14,19 @@ import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { toggleTheme } from "../redux/themeSlice.js";
 import { userLogout } from "../redux/userSlice.js";
+
 function Navbar({ cartItems }) {
   const [expanded, setExpanded] = useState(false);
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
+
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
   const user = useSelector((state) => state.user.currentUser);
   const theme = useSelector((state) => state.theme.mode);
-  const isAdmin = user?.role === "admin";
-  const isSeller = user?.role === "seller";
-  const isUser = user?.role === "user";
-  const closeMenu = () => {
-    setExpanded(false);
-  };
+
+  const closeMenu = () => setExpanded(false);
+
   const handleLogout = () => {
     dispatch(userLogout());
     toast.info("You have been logged out.", {
@@ -35,14 +35,17 @@ function Navbar({ cartItems }) {
     closeMenu();
     navigate("/login");
   };
+
   const handleTheme = () => {
     dispatch(toggleTheme());
     closeMenu();
   };
+
   const isProductsActive =
     pathname.startsWith("/products") ||
     pathname.startsWith("/categories/") ||
     pathname.startsWith("/details/");
+
   return (
     <BootstrapNavbar
       expand="lg"
@@ -58,7 +61,9 @@ function Navbar({ cartItems }) {
           <span className="brand-mark">U</span>
           URBAN STEP
         </BootstrapNavbar.Brand>
+
         <BootstrapNavbar.Toggle aria-controls="navbar-menu" />
+
         <BootstrapNavbar.Collapse id="navbar-menu">
           <Nav className="site-nav me-auto">
             <Nav.Link
@@ -68,13 +73,15 @@ function Navbar({ cartItems }) {
               onClick={closeMenu}>
               Home
             </Nav.Link>
+
             <Nav.Link
               as={Link}
               to="/products"
               active={isProductsActive}
               onClick={closeMenu}>
-              Products
+              Shoes
             </Nav.Link>
+
             <Nav.Link
               as={Link}
               to="/about"
@@ -82,6 +89,7 @@ function Navbar({ cartItems }) {
               onClick={closeMenu}>
               About
             </Nav.Link>
+
             <Nav.Link
               as={Link}
               to="/contact"
@@ -90,17 +98,10 @@ function Navbar({ cartItems }) {
               Contact
             </Nav.Link>
           </Nav>
+
           <Nav className="header-actions ms-lg-auto align-items-center">
-            {!user ? (
-              <Nav.Link
-                as={Link}
-                to="/login"
-                title="Login"
-                aria-label="Login"
-                onClick={closeMenu}>
-                <SlLogin size={22} />
-              </Nav.Link>
-            ) : (
+            {/* Login / Logout */}
+            {user ? (
               <Nav.Link
                 as="button"
                 type="button"
@@ -110,16 +111,29 @@ function Navbar({ cartItems }) {
                 onClick={handleLogout}>
                 <SlLogout size={22} />
               </Nav.Link>
+            ) : (
+              <Nav.Link
+                as={Link}
+                to="/login"
+                title="Login"
+                aria-label="Login"
+                onClick={closeMenu}>
+                <SlLogin size={22} />
+              </Nav.Link>
             )}
+
+            {/* Theme Toggle */}
             <Nav.Link
               as="button"
               type="button"
               className="header-icon-link theme-toggle"
               onClick={handleTheme}
-              aria-label="Toggle theme"
-              title="Toggle theme">
+              title="Toggle theme"
+              aria-label="Toggle theme">
               {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
             </Nav.Link>
+
+            {/* Shopping Cart */}
             <Nav.Link
               as={Link}
               to="/cart"
@@ -130,6 +144,8 @@ function Navbar({ cartItems }) {
               <BsCart2 size={22} />
               {cartItems > 0 && <span className="cart-count">{cartItems}</span>}
             </Nav.Link>
+
+            {/* Profile */}
             {user && (
               <NavDropdown
                 className="profile-dropdown"
@@ -147,7 +163,8 @@ function Navbar({ cartItems }) {
                 <NavDropdown.Item as={Link} to="/profile" onClick={closeMenu}>
                   My Profile
                 </NavDropdown.Item>
-                {(isAdmin || isSeller) && (
+
+                {(user.role === "admin" || user.role === "seller") && (
                   <NavDropdown.Item
                     as={Link}
                     to="/dashboard"
@@ -155,7 +172,8 @@ function Navbar({ cartItems }) {
                     Dashboard
                   </NavDropdown.Item>
                 )}
-                {isUser && (
+
+                {user.role === "user" && (
                   <NavDropdown.Item
                     as={Link}
                     to="/user/dashboard"
@@ -171,4 +189,5 @@ function Navbar({ cartItems }) {
     </BootstrapNavbar>
   );
 }
+
 export default Navbar;
