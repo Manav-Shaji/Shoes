@@ -4,8 +4,8 @@ function Footer() {
   const { pathname } = useLocation();
   const isRouteActive = (path) => matchPath(path, pathname) !== null;
   const isHomeActive = isRouteActive("/");
-  const isShoesActive =
-    isRouteActive("/shoes") ||
+  const isProductsActive =
+    isRouteActive("/products") ||
     isRouteActive("/categories/:category") ||
     isRouteActive("/details/:id");
   const isAboutActive = isRouteActive("/about");
@@ -26,10 +26,10 @@ function Footer() {
               </li>
               <li>
                 <Link
-                  to="/shoes"
-                  aria-current={isShoesActive ? "page" : undefined}
+                  to="/products"
+                  aria-current={isProductsActive ? "page" : undefined}
                 >
-                  Shoes
+                  Products
                 </Link>
               </li>
               <li>

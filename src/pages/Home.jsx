@@ -20,8 +20,8 @@ function Home({ products, handleAddToCart }) {
                 move.
               </p>
             </div>
-            <Link className="btn btn-outline-dark" to="/shoes">
-              View all shoes
+            <Link className="btn btn-outline-dark" to="/products">
+              View all products
             </Link>
           </div>
           <ProductCard

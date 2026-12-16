@@ -35,7 +35,7 @@ npm run build
 1. `src/main.jsx` renders `<App />`. The Redux `Provider` makes the Redux store
    available to components inside the app.
 2. `src/App.jsx` uses React Router to choose a page from the current URL. For
-   example, `/shoes` shows the shoe list and `/details/1` shows one product.
+   example, `/products` shows the product list and `/details/1` shows one product.
 3. The products slice loads saved products from `localStorage` or uses the
    starter catalog from `src/data/products.js`. The admin form dispatches
    `productAdded`; the Redux store saves the updated catalog under

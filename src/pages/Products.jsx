@@ -11,7 +11,7 @@ import {
 import { RotateCcw, Search } from "lucide-react";
 import ProductCard from "../components/ProductCard";
 
-function Shoes({ products, handleAddToCart }) {
+function Products({ products, handleAddToCart }) {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [brand, setBrand] = useState("All");
@@ -56,7 +56,7 @@ function Shoes({ products, handleAddToCart }) {
         <header className="product-listing-heading">
           <div>
             <p className="section-eyebrow">The full collection</p>
-            <h1>All shoes.</h1>
+            <h1>All products.</h1>
             <p className="product-listing-description">
               Find a pair for every pace, plan, and place.
             </p>
@@ -76,7 +76,7 @@ function Shoes({ products, handleAddToCart }) {
                 </InputGroup.Text>
                 <Form.Control
                   type="search"
-                  placeholder="Shoes or brands"
+                  placeholder="Products or brands"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
@@ -134,7 +134,7 @@ function Shoes({ products, handleAddToCart }) {
         {filteredProducts.length === 0 ? (
           <Card className="product-listing-empty">
             <Card.Body>
-              <h2>No shoes match your search.</h2>
+              <h2>No products match your search.</h2>
               <p>Try another search or adjust the filters.</p>
               {hasFilters && (
                 <Button variant="primary" onClick={resetFilters}>
@@ -153,4 +153,4 @@ function Shoes({ products, handleAddToCart }) {
     </main>
   );
 }
-export default Shoes;
+export default Products;

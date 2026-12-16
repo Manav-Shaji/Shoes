@@ -55,8 +55,8 @@ function About() {
               <h2 id="about-cta-heading">Find your next pair.</h2>
             </Col>
             <Col lg={4} className="text-lg-end">
-              <Link className="btn btn-primary" to="/shoes">
-                Shop all shoes
+              <Link className="btn btn-primary" to="/products">
+                Shop all products
               </Link>
             </Col>
           </Row>

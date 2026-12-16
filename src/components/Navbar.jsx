@@ -39,8 +39,8 @@ function Navbar({ cartItems }) {
     dispatch(toggleTheme());
     closeMenu();
   };
-  const isShoesActive =
-    pathname.startsWith("/shoes") ||
+  const isProductsActive =
+    pathname.startsWith("/products") ||
     pathname.startsWith("/categories/") ||
     pathname.startsWith("/details/");
   return (
@@ -70,10 +70,10 @@ function Navbar({ cartItems }) {
             </Nav.Link>
             <Nav.Link
               as={Link}
-              to="/shoes"
-              active={isShoesActive}
+              to="/products"
+              active={isProductsActive}
               onClick={closeMenu}>
-              Shoes
+              Products
             </Nav.Link>
             <Nav.Link
               as={Link}

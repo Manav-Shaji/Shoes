@@ -53,7 +53,7 @@ function UserDashboard() {
         {recentOrders.length === 0 ? (
           <div className="cart-panel cart-empty-state">
             <h2>You have no orders yet</h2>
-            <Link to="/shoes" className="btn btn-primary">
+            <Link to="/products" className="btn btn-primary">
               Continue Shopping
             </Link>
           </div>

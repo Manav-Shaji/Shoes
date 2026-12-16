@@ -54,8 +54,8 @@ function ShoeCarousel() {
               <h1 className="home-hero-title">{slide.title}</h1>
               <p className="home-hero-description">{slide.description}</p>
               <div className="home-hero-actions">
-                <Link className="btn btn-light" to="/shoes">
-                  Shop all shoes
+                <Link className="btn btn-light" to="/products">
+                  Shop all products
                 </Link>
                 <Link
                   className="btn btn-outline-light"

@@ -96,7 +96,7 @@ function Cart({ cartItems }) {
           <div className="cart-panel cart-empty-state" role="status">
             <h2>Your cart is empty</h2>
             <p>Add a product to display here.</p>
-            <Link to="/shoes" className="btn btn-primary">
+            <Link to="/products" className="btn btn-primary">
               Continue Shopping
             </Link>
           </div>

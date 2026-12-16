@@ -41,10 +41,10 @@ function Category({ products, handleAddToCart }) {
           />
         ) : (
           <div className="product-listing-empty" role="status">
-            <h2>No shoes found in this category.</h2>
+            <h2>No products found in this category.</h2>
             <p>Browse the full collection to find a pair that fits.</p>
-            <Link className="btn btn-primary" to="/shoes">
-              Shop all shoes
+            <Link className="btn btn-primary" to="/products">
+              Shop all products
             </Link>
           </div>
         )}

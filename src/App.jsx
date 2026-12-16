@@ -10,7 +10,7 @@ import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
 import Category from "./pages/Category.jsx";
 import ProductDetails from "./pages/ProductDetails.jsx";
-import Shoes from "./pages/Shoes.jsx";
+import Products from "./pages/Products.jsx";
 import Auth from "./pages/Auth.jsx";
 import Cart from "./pages/Cart.jsx";
 import Profile from "./pages/Profile.jsx";
@@ -64,9 +64,9 @@ function App() {
             }
           />
           <Route
-            path="/shoes"
+            path="/products"
             element={
-              <Shoes products={products} handleAddToCart={handleAddToCart} />
+              <Products products={products} handleAddToCart={handleAddToCart} />
             }
           />
           <Route
