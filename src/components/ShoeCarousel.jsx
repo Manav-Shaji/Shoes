@@ -38,7 +38,7 @@ const heroSlides = [
 function ShoeCarousel() {
   return (
     <section className="home-hero" aria-label="Featured footwear">
-      <Carousel className="home-hero-carousel" interval={null}>
+      <Carousel className="home-hero-carousel" interval={5000} pause="hover">
         {heroSlides.map((slide) => (
           <Carousel.Item key={slide.id}>
             <img
