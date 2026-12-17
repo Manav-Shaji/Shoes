@@ -124,6 +124,35 @@
 .product-search-field .form-control {
   border-color: var(--border);
 }
+.product-search-field .form-control::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+.product-search-field .product-search-clear {
+  --bs-btn-color: var(--text-muted);
+  --bs-btn-bg: var(--surface);
+  --bs-btn-border-color: var(--border);
+  --bs-btn-hover-color: var(--accent);
+  --bs-btn-hover-bg: rgb(var(--accent-rgb) / 10%);
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-active-color: var(--accent);
+  --bs-btn-active-bg: rgb(var(--accent-rgb) / 16%);
+  --bs-btn-active-border-color: var(--accent);
+  display: inline-flex;
+  flex: 0 0 2.75rem;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  padding: 0;
+  border-left: 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+.product-search-field .form-control:focus + .product-search-clear {
+  border-color: var(--accent);
+}
 .product-filter-actions {
   display: flex;
   align-items: center;
