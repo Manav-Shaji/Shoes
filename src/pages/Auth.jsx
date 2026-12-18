@@ -43,31 +43,30 @@ function Auth() {
   const navigate = useNavigate();
   const location = useLocation();
   const isRegisterPage = location.pathname === "/register";
-  const handleSubmit = (values) => {
-    const email = values.email.trim().toLowerCase();
-    if (isRegisterPage) {
-      const alreadyRegistered = users.some((user) => user.email === email);
-      if (alreadyRegistered) {
-        toast.error("Email already exists.", { toastId: "email-exists" });
-        return;
-      }
-      dispatch(
-        userRegister({
-          fullName: values.fullName,
-          phone: values.phone,
-          address: values.address,
-          email,
-          role: "user",
-          status: "Active",
-          password: values.password,
-        }),
-      );
-      toast.success("Registration successful!", {
-        toastId: "registration-success",
-      });
-      navigate("/login", { state: location.state });
+  const handleRegister = (values, email) => {
+    const alreadyRegistered = users.some((user) => user.email === email);
+    if (alreadyRegistered) {
+      toast.error("Email already exists.", { toastId: "email-exists" });
       return;
     }
+    dispatch(
+      userRegister({
+        fullName: values.fullName,
+        phone: values.phone,
+        address: values.address,
+        email,
+        role: "user",
+        status: "Active",
+        password: values.password,
+      }),
+    );
+    toast.success("Registration successful!", {
+      toastId: "registration-success",
+    });
+    navigate("/login", { state: location.state });
+  };
+
+  const handleLogin = (values, email) => {
     const matchingUser = users.find(
       (user) => user.email === email && user.password === values.password,
     );
@@ -95,6 +94,15 @@ function Auth() {
     );
     toast.success("Login successful!", { toastId: "login-success" });
     navigate(location.state?.from || "/");
+  };
+
+  const handleSubmit = (values) => {
+    const email = values.email.trim().toLowerCase();
+    if (isRegisterPage) {
+      handleRegister(values, email);
+      return;
+    }
+    handleLogin(values, email);
   };
   const switchPage = (page) => {
     navigate(page === "register" ? "/register" : "/login", {

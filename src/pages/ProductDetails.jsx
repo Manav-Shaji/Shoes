@@ -14,9 +14,9 @@ function ProductDetails({ products, handleAddToCart }) {
       >
         <p className="section-eyebrow">Product details</p>
         <h1>Product not found.</h1>
-        <Link to="/" className="btn btn-primary">
+        <Button as={Link} to="/" variant="primary">
           Back to home
-        </Link>
+        </Button>
       </Container>
     );
   }
@@ -64,22 +64,23 @@ function ProductDetails({ products, handleAddToCart }) {
               </p>
             )}
             <div className="product-detail-actions">
-              <Button
-                variant="primary"
-                className="product-detail-add"
-                disabled={isOutOfStock && !isInCart}
-                as={isInCart ? Link : "button"}
-                to={isInCart ? "/cart" : undefined}
-                onClick={
-                  isInCart ? undefined : () => handleAddToCart(product)
-                }
-              >
-                {isInCart
-                  ? "Go to Cart"
-                  : isOutOfStock
-                    ? "Out of Stock"
-                    : "Add to Cart"}
-              </Button>
+              {isInCart ? (
+                <Button
+                  as={Link}
+                  to="/cart"
+                  variant="primary"
+                  className="product-detail-add">
+                  Go to Cart
+                </Button>
+              ) : (
+                <Button
+                  variant="primary"
+                  className="product-detail-add"
+                  disabled={isOutOfStock}
+                  onClick={() => handleAddToCart(product)}>
+                  {isOutOfStock ? "Out of Stock" : "Add to Cart"}
+                </Button>
+              )}
             </div>
             <Link to="/" className="product-detail-back">
               Continue browsing

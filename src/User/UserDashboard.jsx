@@ -1,4 +1,4 @@
-import { Card, Col, Container, Row, Table } from "react-bootstrap";
+import { Button, Card, Col, Container, Row, Table } from "react-bootstrap";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 function UserDashboard() {
@@ -53,9 +53,9 @@ function UserDashboard() {
         {recentOrders.length === 0 ? (
           <div className="cart-panel cart-empty-state">
             <h2>You have no orders yet</h2>
-            <Link to="/products" className="btn btn-primary">
+            <Button as={Link} to="/products" variant="primary">
               Continue Shopping
-            </Link>
+            </Button>
           </div>
         ) : (
           <Card className="admin-table-panel">

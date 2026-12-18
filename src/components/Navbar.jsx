@@ -46,6 +46,16 @@ function Navbar({ cartItems }) {
     pathname.startsWith("/categories/") ||
     pathname.startsWith("/details/");
 
+  const navLinks = [
+    { to: "/", label: "Home", active: pathname === "/" },
+    { to: "/products", label: "Shoes", active: isProductsActive },
+    { to: "/about", label: "About", active: pathname === "/about" },
+    { to: "/contact", label: "Contact", active: pathname === "/contact" },
+  ];
+
+  const isStaffUser = user?.role === "admin" || user?.role === "seller";
+  const dashboardPath = isStaffUser ? "/dashboard" : "/user/dashboard";
+
   return (
     <BootstrapNavbar
       expand="lg"
@@ -66,37 +76,16 @@ function Navbar({ cartItems }) {
 
         <BootstrapNavbar.Collapse id="navbar-menu">
           <Nav className="site-nav me-auto">
-            <Nav.Link
-              as={Link}
-              to="/"
-              active={pathname === "/"}
-              onClick={closeMenu}>
-              Home
-            </Nav.Link>
-
-            <Nav.Link
-              as={Link}
-              to="/products"
-              active={isProductsActive}
-              onClick={closeMenu}>
-              Shoes
-            </Nav.Link>
-
-            <Nav.Link
-              as={Link}
-              to="/about"
-              active={pathname === "/about"}
-              onClick={closeMenu}>
-              About
-            </Nav.Link>
-
-            <Nav.Link
-              as={Link}
-              to="/contact"
-              active={pathname === "/contact"}
-              onClick={closeMenu}>
-              Contact
-            </Nav.Link>
+            {navLinks.map((link) => (
+              <Nav.Link
+                key={link.to}
+                as={Link}
+                to={link.to}
+                active={link.active}
+                onClick={closeMenu}>
+                {link.label}
+              </Nav.Link>
+            ))}
           </Nav>
 
           <Nav className="header-actions ms-lg-auto align-items-center">
@@ -164,23 +153,12 @@ function Navbar({ cartItems }) {
                   My Profile
                 </NavDropdown.Item>
 
-                {(user.role === "admin" || user.role === "seller") && (
-                  <NavDropdown.Item
-                    as={Link}
-                    to="/dashboard"
-                    onClick={closeMenu}>
-                    Dashboard
-                  </NavDropdown.Item>
-                )}
-
-                {user.role === "user" && (
-                  <NavDropdown.Item
-                    as={Link}
-                    to="/user/dashboard"
-                    onClick={closeMenu}>
-                    Dashboard
-                  </NavDropdown.Item>
-                )}
+                <NavDropdown.Item
+                  as={Link}
+                  to={dashboardPath}
+                  onClick={closeMenu}>
+                  Dashboard
+                </NavDropdown.Item>
               </NavDropdown>
             )}
           </Nav>

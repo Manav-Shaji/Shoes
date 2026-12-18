@@ -1,4 +1,4 @@
-import { Container } from "react-bootstrap";
+import { Button, Container } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 function Category({ products, handleAddToCart }) {
@@ -43,9 +43,9 @@ function Category({ products, handleAddToCart }) {
           <div className="product-listing-empty" role="status">
             <h2>No products found in this category.</h2>
             <p>Browse the full collection to find a pair that fits.</p>
-            <Link className="btn btn-primary" to="/products">
+            <Button as={Link} variant="primary" to="/products">
               Shop all products
-            </Link>
+            </Button>
           </div>
         )}
       </Container>

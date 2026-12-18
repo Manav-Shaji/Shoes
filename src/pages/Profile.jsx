@@ -19,16 +19,21 @@ function Profile() {
           <section className="account-panel text-center">
             <h1>No profile found</h1>
             <p>Create an account to view your profile.</p>
-            <Link to="/register" className="btn btn-primary">
+            <Button as={Link} to="/register" variant="primary">
               Register
-            </Link>
+            </Button>
           </section>
         </Container>
       </main>
     );
   }
+  const roleLabels = {
+    admin: "Admin",
+    seller: "Seller",
+    user: "User",
+  };
   const fullName = user.fullName?.trim() || "User";
-  const role = user.role === "admin" ? "Admin" : "User";
+  const role = roleLabels[user.role] || "User";
   return (
     <main className="account-page profile-page">
       <Container>

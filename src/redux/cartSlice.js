@@ -1,7 +1,16 @@
 import { createSlice } from "@reduxjs/toolkit";
 const loadCart = () => {
-  const savedCart = localStorage.getItem("cartItems");
-  return savedCart ? JSON.parse(savedCart) : [];
+  try {
+    const savedCart = localStorage.getItem("cartItems");
+    if (!savedCart) {
+      return [];
+    }
+    const parsedCart = JSON.parse(savedCart);
+    return Array.isArray(parsedCart) ? parsedCart : [];
+  } catch (error) {
+    console.error("Could not parse saved cart items.", error);
+    return [];
+  }
 };
 const cartSlice = createSlice({
   name: "cart",
@@ -33,7 +42,6 @@ const cartSlice = createSlice({
     },
     removeCartItem: (state, action) => {
       return state.filter((item) => item.id !== action.payload);
-      loca
     },
     clearCart: () => {
       return [];

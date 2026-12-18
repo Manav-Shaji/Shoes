@@ -1,10 +1,17 @@
 import { createSlice } from "@reduxjs/toolkit";
-const savedTheme = localStorage.getItem("theme");
-const initialTheme = savedTheme === "dark" ? "dark" : "light";
+const loadTheme = () => {
+  try {
+    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
+  } catch (error) {
+    console.error("Could not read saved theme.", error);
+    return "light";
+  }
+};
+
 const themeSlice = createSlice({
   name: "theme",
   initialState: {
-    mode: initialTheme,
+    mode: loadTheme(),
   },
   reducers: {
     toggleTheme(state) {

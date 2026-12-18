@@ -1,4 +1,4 @@
-import { Col, Container, Form, Row } from "react-bootstrap";
+import { Button, Col, Container, Form, Row } from "react-bootstrap";
 import { BsEnvelope, BsGeoAlt, BsTelephone } from "react-icons/bs";
 function Contact() {
   return (
@@ -78,9 +78,9 @@ function Contact() {
                     </Form.Group>
                   </Col>
                   <Col xs={12}>
-                    <button type="submit" className="btn btn-primary contact-submit">
+                    <Button type="submit" variant="primary" className="contact-submit">
                       Send message
-                    </button>
+                    </Button>
                   </Col>
                 </Row>
               </Form>

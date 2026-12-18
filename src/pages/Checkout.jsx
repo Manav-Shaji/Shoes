@@ -1,7 +1,15 @@
 import { Formik } from "formik";
 import * as Yup from "yup";
 import { useDispatch, useSelector } from "react-redux";
-import { Button, Col, Container, Form, Row } from "react-bootstrap";
+import {
+  Button,
+  Card,
+  Col,
+  Container,
+  Form,
+  ListGroup,
+  Row,
+} from "react-bootstrap";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { clearCart } from "../redux/cartSlice.js";
@@ -31,34 +39,40 @@ function Checkout({ cartItems }) {
   const navigate = useNavigate();
   const products = useSelector((state) => state.products);
   const user = useSelector((state) => state.user.currentUser);
-  const totalItems = cartItems.reduce(
+  const detailedCartItems = cartItems.map((item) => {
+    const product = products.find((product) => product.id === item.id);
+    const currentItem = product || item;
+    return {
+      ...item,
+      product,
+      currentItem,
+      subtotal: currentItem.price * item.quantity,
+    };
+  });
+  const totalItems = detailedCartItems.reduce(
     (total, item) => total + item.quantity,
     0,
   );
-  const grandTotal = cartItems.reduce((total, item) => {
-    const product = products.find((product) => product.id === item.id);
-    return total + (product ? product.price : item.price) * item.quantity;
-  }, 0);
+  const grandTotal = detailedCartItems.reduce(
+    (total, item) => total + item.subtotal,
+    0,
+  );
   const handleSubmit = (values) => {
-    const unavailableItem = cartItems.find((item) => {
-      const product = products.find((product) => product.id === item.id);
-      return !product || item.quantity > product.stock;
-    });
+    const unavailableItem = detailedCartItems.find(
+      (item) => !item.product || item.quantity > item.product.stock,
+    );
     if (unavailableItem) {
       toast.error("Not enough stock for " + unavailableItem.name);
       return;
     }
-    const items = cartItems.map((item) => {
-      const product = products.find((product) => product.id === item.id);
-      return {
-        id: product.id,
-        name: product.name,
-        brand: product.brand,
-        image: product.image,
-        price: product.price,
-        quantity: item.quantity,
-      };
-    });
+    const items = detailedCartItems.map(({ product, quantity }) => ({
+      id: product.id,
+      name: product.name,
+      brand: product.brand,
+      image: product.image,
+      price: product.price,
+      quantity,
+    }));
     const order = {
       id: "ORD-" + new Date().getTime(),
       userEmail: user.email,
@@ -89,9 +103,9 @@ function Checkout({ cartItems }) {
           <div className="cart-panel cart-empty-state" role="status">
             <h1>Your cart is empty</h1>
             <p>Add a product before checking out.</p>
-            <Link to="/products" className="btn btn-primary">
+            <Button as={Link} to="/products" variant="primary">
               Continue Shopping
-            </Link>
+            </Button>
           </div>
         </Container>
       </main>
@@ -125,50 +139,60 @@ function Checkout({ cartItems }) {
             handleSubmit,
           }) => (
             <Form noValidate onSubmit={handleSubmit}>
-              <Row className="g-4">
+              <Row className="g-3">
                 <Col lg={7}>
                   <section className="checkout-panel">
                     <h2>Delivery details</h2>
-                    <Form.Group
-                      className="checkout-field"
-                      controlId="checkout-full-name">
-                      <Form.Label>Full Name</Form.Label>
-                      <Form.Control
-                        name="fullName"
-                        autoComplete="name"
-                        value={values.fullName}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        isInvalid={touched.fullName && Boolean(errors.fullName)}
-                      />
-                      <Form.Control.Feedback type="invalid">
-                        {errors.fullName}
-                      </Form.Control.Feedback>
-                    </Form.Group>
-                    <Form.Group
-                      className="checkout-field"
-                      controlId="checkout-phone">
-                      <Form.Label>Phone Number</Form.Label>
-                      <Form.Control
-                        type="tel"
-                        name="phone"
-                        autoComplete="tel"
-                        value={values.phone}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        isInvalid={touched.phone && Boolean(errors.phone)}
-                      />
-                      <Form.Control.Feedback type="invalid">
-                        {errors.phone}
-                      </Form.Control.Feedback>
-                    </Form.Group>
+                    <Row className="g-2">
+                      <Col sm={6}>
+                        <Form.Group
+                          className="checkout-field"
+                          controlId="checkout-full-name">
+                          <Form.Label>Full Name</Form.Label>
+                          <Form.Control
+                            name="fullName"
+                            autoComplete="name"
+                            value={values.fullName}
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            isInvalid={
+                              touched.fullName && Boolean(errors.fullName)
+                            }
+                          />
+                          <Form.Control.Feedback type="invalid">
+                            {errors.fullName}
+                          </Form.Control.Feedback>
+                        </Form.Group>
+                      </Col>
+                      <Col sm={6}>
+                        <Form.Group
+                          className="checkout-field"
+                          controlId="checkout-phone">
+                          <Form.Label>Phone Number</Form.Label>
+                          <Form.Control
+                            type="tel"
+                            name="phone"
+                            autoComplete="tel"
+                            value={values.phone}
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            isInvalid={
+                              touched.phone && Boolean(errors.phone)
+                            }
+                          />
+                          <Form.Control.Feedback type="invalid">
+                            {errors.phone}
+                          </Form.Control.Feedback>
+                        </Form.Group>
+                      </Col>
+                    </Row>
                     <Form.Group
                       className="checkout-field"
                       controlId="checkout-address">
                       <Form.Label>Street Address</Form.Label>
                       <Form.Control
                         as="textarea"
-                        rows={3}
+                        rows={2}
                         name="address"
                         autoComplete="street-address"
                         value={values.address}
@@ -180,8 +204,8 @@ function Checkout({ cartItems }) {
                         {errors.address}
                       </Form.Control.Feedback>
                     </Form.Group>
-                    <Row className="g-3">
-                      <Col md={6}>
+                    <Row className="g-2">
+                      <Col sm={4}>
                         <Form.Group
                           className="checkout-field"
                           controlId="checkout-city">
@@ -201,7 +225,7 @@ function Checkout({ cartItems }) {
                           </Form.Control.Feedback>
                         </Form.Group>
                       </Col>
-                      <Col md={6}>
+                      <Col sm={4}>
                         <Form.Group
                           className="checkout-field"
                           controlId="checkout-state">
@@ -221,7 +245,7 @@ function Checkout({ cartItems }) {
                           </Form.Control.Feedback>
                         </Form.Group>
                       </Col>
-                      <Col md={6}>
+                      <Col sm={4}>
                         <Form.Group
                           className="checkout-field"
                           controlId="checkout-postal-code">
@@ -245,69 +269,82 @@ function Checkout({ cartItems }) {
                     </Row>
                     <fieldset className="checkout-payment">
                       <legend>Payment method</legend>
-                      {["Cash on Delivery", "Card on Delivery"].map(
-                        (method) => (
+                      <div className="checkout-payment-options">
+                        {[
+                          {
+                            value: "Cash on Delivery",
+                            label: "Cash on Delivery",
+                            disabled: false,
+                          },
+                          {
+                            value: "Online Payment",
+                            label: "Online Payment (Coming soon)",
+                            disabled: true,
+                          },
+                        ].map((method) => (
                           <Form.Check
-                            key={method}
+                            key={method.value}
                             className="checkout-payment-option"
                             type="radio"
-                            id={`checkout-${method.toLowerCase().replaceAll(" ", "-")}`}
+                            id={`checkout-${method.value.toLowerCase().replaceAll(" ", "-")}`}
                             name="paymentMethod"
-                            label={method}
-                            value={method}
-                            checked={values.paymentMethod === method}
+                            label={method.label}
+                            value={method.value}
+                            checked={values.paymentMethod === method.value}
+                            disabled={method.disabled}
                             onChange={handleChange}
                           />
-                        ),
-                      )}
+                        ))}
+                      </div>
                     </fieldset>
                   </section>
                 </Col>
                 <Col lg={5}>
-                  <aside className="checkout-panel checkout-summary">
-                    <h2>Order summary</h2>
-                    <div className="checkout-summary-items">
-                      {cartItems.map((item) => {
-                        const product = products.find(
-                          (product) => product.id === item.id,
-                        );
-                        const currentItem = product || item;
-                        return (
-                          <div className="checkout-summary-item" key={item.id}>
-                            <img
-                              src={currentItem.image}
-                              alt={currentItem.name}
-                              className="checkout-summary-image"
-                            />
-                            <div className="checkout-summary-details">
-                              <strong>{currentItem.name}</strong>
-                              <span>
-                                {item.quantity} × ₹
-                                {currentItem.price.toLocaleString("en-IN")}
-                              </span>
-                            </div>
-                            <strong>
-                              ₹
-                              {(
-                                currentItem.price * item.quantity
-                              ).toLocaleString("en-IN")}
-                            </strong>
-                          </div>
-                        );
-                      })}
-                    </div>
-                    <div className="checkout-summary-line">
-                      <span>Items</span>
-                      <strong>{totalItems}</strong>
-                    </div>
-                    <div className="checkout-summary-line checkout-summary-total">
-                      <span>Total</span>
-                      <strong>₹{grandTotal.toLocaleString("en-IN")}</strong>
-                    </div>
-                    <Button type="submit" className="checkout-place-order">
-                      Place Order
-                    </Button>
-                  </aside>
+                  <Card
+                    as="aside"
+                    className="checkout-panel checkout-summary">
+                    <Card.Body className="p-0">
+                      <Card.Title as="h2">Order summary</Card.Title>
+                      <ListGroup
+                        variant="flush"
+                        className="checkout-summary-items">
+                        {detailedCartItems.map(
+                          ({ id, quantity, currentItem, subtotal }) => (
+                            <ListGroup.Item
+                              className="checkout-summary-item"
+                              key={id}>
+                              <img
+                                src={currentItem.image}
+                                alt={currentItem.name}
+                                className="checkout-summary-image"
+                              />
+                              <div className="checkout-summary-details">
+                                <strong>{currentItem.name}</strong>
+                                <span>
+                                  {quantity} × ₹
+                                  {currentItem.price.toLocaleString("en-IN")}
+                                </span>
+                              </div>
+                              <strong>
+                                ₹{subtotal.toLocaleString("en-IN")}
+                              </strong>
+                            </ListGroup.Item>
+                          ),
+                        )}
+                      </ListGroup>
+                      <div className="checkout-summary-line">
+                        <span>Items</span>
+                        <strong>{totalItems}</strong>
+                      </div>
+                      <div className="checkout-summary-line checkout-summary-total">
+                        <span>Total</span>
+                        <strong>₹{grandTotal.toLocaleString("en-IN")}</strong>
+                      </div>
+                      <Button type="submit" className="checkout-place-order">
+                        Place Order
+                      </Button>
+                    </Card.Body>
+                  </Card>
                 </Col>
               </Row>
             </Form>

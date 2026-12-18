@@ -1,11 +1,11 @@
-import { Card, Container, Table } from "react-bootstrap";
+import { Button, Card, Container, Table } from "react-bootstrap";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 function UserOrders() {
   const orders = useSelector((state) => state.orders);
   const user = useSelector((state) => state.user.currentUser);
   const userOrders = orders
-    .filter((order) => order.userEmail === user.email)
+    .filter((order) => order.userEmail === user?.email)
     .sort((a, b) => new Date(b.date) - new Date(a.date));
   return (
     <main className="account-page">
@@ -18,9 +18,9 @@ function UserOrders() {
           <div className="cart-panel cart-empty-state">
             <h2>You have no orders yet</h2>
             <p>Your placed orders will appear here.</p>
-            <Link to="/products" className="btn btn-primary">
+            <Button as={Link} to="/products" variant="primary">
               Continue Shopping
-            </Link>
+            </Button>
           </div>
         ) : (
           <div className="d-grid gap-4">

@@ -1,4 +1,4 @@
-import { Col, Container, Row } from "react-bootstrap";
+import { Button, Col, Container, Row } from "react-bootstrap";
 import { Link } from "react-router-dom";
 function About() {
   return (
@@ -55,9 +55,9 @@ function About() {
               <h2 id="about-cta-heading">Find your next pair.</h2>
             </Col>
             <Col lg={4} className="text-lg-end">
-              <Link className="btn btn-primary" to="/products">
+              <Button as={Link} variant="primary" to="/products">
                 Shop all products
-              </Link>
+              </Button>
             </Col>
           </Row>
         </section>

@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 export const USER_ROLES = ["admin", "seller", "user"];
-export function resolveUserRole(email, role) {
+export function resolveUserRole(role) {
   return USER_ROLES.includes(role) ? role : "user";
 }
 export function resolveUserStatus(status) {
@@ -18,7 +18,7 @@ const userSlice = createSlice({
       state.users.push({
         ...action.payload,
         email,
-        role: resolveUserRole(email, "user"),
+        role: resolveUserRole("user"),
         status: resolveUserStatus(action.payload.status),
       });
     },
@@ -27,7 +27,7 @@ const userSlice = createSlice({
       state.currentUser = {
         ...action.payload,
         email,
-        role: resolveUserRole(email, action.payload.role),
+        role: resolveUserRole(action.payload.role),
         status: resolveUserStatus(action.payload.status),
       };
     },

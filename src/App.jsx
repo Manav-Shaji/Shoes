@@ -47,8 +47,8 @@ function App() {
   return (
     <BrowserRouter>
       <ToastContainer
-        position="top-right"
-        autoClose={3500}
+        position="bottom-center"
+        autoClose={2000}
         limit={3}
         closeOnClick
         newestOnTop
@@ -107,7 +107,6 @@ function App() {
         <Route element={<Protect allowedRoles={["admin", "seller"]} />}>
           <Route element={<AdminLayout cartItems={cartCount} />}>
             <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/user/orders" element={<UserOrders />} />
             <Route
               path="/product"
               element={<Navigate to="/product/list" replace />}

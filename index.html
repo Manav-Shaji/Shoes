@@ -7,8 +7,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Urban Step | Step Into the City</title>
   <script>
-    document.documentElement.dataset.theme =
-      localStorage.getItem("theme") === "dark" ? "dark" : "light";
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("theme") === "dark" ? "dark" : "light";
+    } catch (error) {
+      console.error("Could not read saved theme.", error);
+      document.documentElement.dataset.theme = "light";
+    }
   </script>
 </head>
 

@@ -1,4 +1,4 @@
-import { Container } from "react-bootstrap";
+import { Button, Container } from "react-bootstrap";
 import { BsArrowUpRight } from "react-icons/bs";
 import { Link } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
@@ -20,9 +20,9 @@ function Home({ products, handleAddToCart }) {
                 move.
               </p>
             </div>
-            <Link className="btn btn-outline-dark" to="/products">
+            <Button as={Link} variant="outline-dark" to="/products">
               View all products
-            </Link>
+            </Button>
           </div>
           <ProductCard
             products={featuredProducts}

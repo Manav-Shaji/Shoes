@@ -31,9 +31,9 @@ function ListProducts({ products }) {
             <p className="section-eyebrow">Administration</p>
             <h1 className="mb-0">Product list</h1>
           </header>
-          <Link to="/product/add" className="btn btn-primary">
+          <Button as={Link} to="/product/add" variant="primary">
             Add Product
-          </Link>
+          </Button>
         </div>
         <Row>
           <Col xs={12}>
@@ -68,13 +68,15 @@ function ListProducts({ products }) {
                           <td>₹{product.price.toLocaleString("en-IN")}</td>
                           <td>{product.stock}</td>
                           <td>
-                            <Link
+                            <Button
+                              as={Link}
                               to={`/product/edit/${product.id}`}
-                              className="btn btn-sm btn-outline-primary"
+                              size="sm"
+                              variant="outline-primary"
                               aria-label={`Edit ${product.name}`}
                               title={`Edit ${product.name}`}>
                               <MdEdit aria-hidden="true" size={18} />
-                            </Link>
+                            </Button>
                             <Button
                               variant="outline-danger"
                               size="sm"

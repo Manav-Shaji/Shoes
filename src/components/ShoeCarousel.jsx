@@ -1,4 +1,4 @@
-import { Carousel } from "react-bootstrap";
+import { Button, Carousel } from "react-bootstrap";
 import { Link } from "react-router-dom";
 const heroSlides = [
   {
@@ -54,15 +54,16 @@ function ShoeCarousel() {
               <h1 className="home-hero-title">{slide.title}</h1>
               <p className="home-hero-description">{slide.description}</p>
               <div className="home-hero-actions">
-                <Link className="btn btn-light" to="/products">
+                <Button as={Link} variant="light" to="/products">
                   Shop all products
-                </Link>
-                <Link
-                  className="btn btn-outline-light"
+                </Button>
+                <Button
+                  as={Link}
+                  variant="outline-light"
                   to={`/categories/${encodeURIComponent(slide.category)}`}
                 >
                   Shop {slide.category.toLowerCase()}
-                </Link>
+                </Button>
               </div>
             </Carousel.Caption>
           </Carousel.Item>

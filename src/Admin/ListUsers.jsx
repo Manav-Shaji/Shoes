@@ -6,6 +6,11 @@ import {
   changeUserStatus,
   USER_ROLES,
 } from "../redux/userSlice.js";
+const STATUS_COLORS = {
+  Active: "success",
+  Inactive: "secondary",
+};
+
 function ListUsers({ users }) {
   const dispatch = useDispatch();
   const capitalizeFirstLetter = (value) =>
@@ -48,11 +53,7 @@ function ListUsers({ users }) {
                     ) : (
                       users.map((user) => {
                         const statusColor =
-                          user.status === "Active"
-                            ? "success"
-                            : user.status === "Inactive"
-                              ? "secondary"
-                              : "warning";
+                          STATUS_COLORS[user.status] || "warning";
                         return (
                           <tr key={user.email}>
                             <td>{user.fullName || "N/A"}</td>

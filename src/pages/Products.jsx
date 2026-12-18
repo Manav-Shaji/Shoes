@@ -12,6 +12,21 @@ import {
 import { RotateCcw, Search, X } from "lucide-react";
 import ProductCard from "../components/ProductCard";
 
+function sortProducts(items, sortBy) {
+  switch (sortBy) {
+    case "price-low":
+      return [...items].sort((a, b) => a.price - b.price);
+    case "price-high":
+      return [...items].sort((a, b) => b.price - a.price);
+    case "name":
+      return [...items].sort((a, b) => a.name.localeCompare(b.name));
+    case "rating":
+      return [...items].sort((a, b) => b.rating - a.rating);
+    default:
+      return items;
+  }
+}
+
 function Products({ products, handleAddToCart }) {
   const searchInputRef = useRef(null);
   const [search, setSearch] = useState("");
@@ -20,28 +35,26 @@ function Products({ products, handleAddToCart }) {
   const [sort, setSort] = useState("featured");
   const [currentPage, setCurrentPage] = useState(1);
   const productsPerPage = 8;
+
+  // Focus the search box when the products page opens.
   useEffect(() => {
     searchInputRef.current?.focus();
   }, []);
+
   const categories = ["All", ...new Set(products.map((item) => item.category))];
   const brands = ["All", ...new Set(products.map((item) => item.brand))];
-  let filteredProducts = products.filter((item) => {
+  const searchQuery = search.toLowerCase();
+
+  const matchingProducts = products.filter((item) => {
     const matchesSearch =
-      item.name.toLowerCase().includes(search.toLowerCase()) ||
-      item.brand.toLowerCase().includes(search.toLowerCase());
+      item.name.toLowerCase().includes(searchQuery) ||
+      item.brand.toLowerCase().includes(searchQuery);
     const matchesCategory = category === "All" || item.category === category;
     const matchesBrand = brand === "All" || item.brand === brand;
     return matchesSearch && matchesCategory && matchesBrand;
   });
-  if (sort === "price-low") {
-    filteredProducts.sort((a, b) => a.price - b.price);
-  } else if (sort === "price-high") {
-    filteredProducts.sort((a, b) => b.price - a.price);
-  } else if (sort === "name") {
-    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
-  } else if (sort === "rating") {
-    filteredProducts.sort((a, b) => b.rating - a.rating);
-  }
+
+  const filteredProducts = sortProducts(matchingProducts, sort);
   const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
   const startIndex = (currentPage - 1) * productsPerPage;
   const paginatedProducts = filteredProducts.slice(

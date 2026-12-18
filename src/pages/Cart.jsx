@@ -16,14 +16,24 @@ function Cart({ cartItems }) {
   const products = useSelector((state) => state.products);
   const user = useSelector((state) => state.user.currentUser);
   const [selectedItem, setSelectedItem] = useState(null);
-  const totalItems = cartItems.reduce(
+  const detailedCartItems = cartItems.map((item) => {
+    const product = products.find((product) => product.id === item.id);
+    const currentItem = product || item;
+    return {
+      ...item,
+      currentItem,
+      stock: product ? product.stock : 0,
+      subtotal: currentItem.price * item.quantity,
+    };
+  });
+  const totalItems = detailedCartItems.reduce(
     (total, item) => total + item.quantity,
     0,
   );
-  const grandTotal = cartItems.reduce((total, item) => {
-    const product = products.find((product) => product.id === item.id);
-    return total + (product ? product.price : item.price) * item.quantity;
-  }, 0);
+  const grandTotal = detailedCartItems.reduce(
+    (total, item) => total + item.subtotal,
+    0,
+  );
 
   const handleRemove = () => {
     if (!selectedItem) return;
@@ -53,9 +63,9 @@ function Cart({ cartItems }) {
           <div className="cart-panel cart-empty-state" role="status">
             <h2>Your cart is empty</h2>
             <p>Add a product to display here.</p>
-            <Link to="/products" className="btn btn-primary">
+            <Button as={Link} to="/products" variant="primary">
               Continue Shopping
-            </Link>
+            </Button>
           </div>
         ) : (
           <div className="cart-panel">
@@ -72,13 +82,8 @@ function Cart({ cartItems }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {cartItems.map((item, index) => {
-                    const product = products.find(
-                      (product) => product.id === item.id,
-                    );
-                    const currentItem = product || item;
-                    const stock = product ? product.stock : 0;
-                    const subtotal = currentItem.price * item.quantity;
+                  {detailedCartItems.map((item, index) => {
+                    const { currentItem, stock, subtotal } = item;
 
                     return (
                       <tr key={item.id}>
