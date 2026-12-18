@@ -1,13 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
-const loadOrders = () => {
-  const orders = localStorage.getItem("shoeStoreOrders");
-  return orders ? JSON.parse(orders) : [];
-};
+
+const savedOrders = localStorage.getItem("shoeStoreOrders");
+const initialState = savedOrders ? JSON.parse(savedOrders) : [];
 const ordersSlice = createSlice({
   name: "orders",
-  initialState: loadOrders(),
+  initialState,
   reducers: {
-    orderPlaced(state, action) {
+    orderPlaced: (state, action) => {
       state.push(action.payload);
     },
   },

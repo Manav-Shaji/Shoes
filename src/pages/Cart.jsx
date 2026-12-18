@@ -2,20 +2,17 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Button, Container, Modal, Table } from "react-bootstrap";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import {
-  clearCart,
   decreaseQuantity,
   increaseCartItemQuantity,
   removeCartItem,
 } from "../redux/cartSlice.js";
-import { orderPlaced } from "../redux/ordersSlice.js";
-import { stockPurchased } from "../redux/productsSlice.js";
+
 function Cart({ cartItems }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const location = useLocation();
   const products = useSelector((state) => state.products);
   const user = useSelector((state) => state.user.currentUser);
   const [selectedItem, setSelectedItem] = useState(null);
@@ -23,68 +20,28 @@ function Cart({ cartItems }) {
     (total, item) => total + item.quantity,
     0,
   );
-  const grandTotal = cartItems.reduce(
-    (total, item) => {
-      const product = products.find((product) => product.id === item.id);
-      return total + (product ? product.price : item.price) * item.quantity;
-    },
-    0,
-  );
-  const closeModal = () => {
-    setSelectedItem(null);
-  };
+  const grandTotal = cartItems.reduce((total, item) => {
+    const product = products.find((product) => product.id === item.id);
+    return total + (product ? product.price : item.price) * item.quantity;
+  }, 0);
+
   const handleRemove = () => {
     if (!selectedItem) return;
     dispatch(removeCartItem(selectedItem.id));
-    closeModal();
+    setSelectedItem(null);
   };
-  const handleIncrease = (id) => {
-    dispatch(increaseCartItemQuantity(id));
-  };
-  const handleDecrease = (id) => {
-    dispatch(decreaseQuantity(id));
-  };
+
   const handleCheckout = () => {
     if (!user) {
       toast.info("Please log in to checkout");
       navigate("/login", {
-        state: { from: location },
+        state: { from: { pathname: "/checkout" } },
       });
       return;
     }
-    const unavailableItem = cartItems.find((item) => {
-      const product = products.find((product) => product.id === item.id);
-      return !product || item.quantity > product.stock;
-    });
-    if (unavailableItem) {
-      toast.error("Not enough stock for " + unavailableItem.name);
-      return;
-    }
-    const items = cartItems.map((item) => {
-      const product = products.find((product) => product.id === item.id);
-      return {
-        id: item.id,
-        name: product.name,
-        brand: product.brand,
-        image: product.image,
-        price: product.price,
-        quantity: item.quantity,
-      };
-    });
-    const order = {
-      id: "ORD-" + new Date().getTime(),
-      userEmail: user.email,
-      date: new Date().toISOString(),
-      items: items,
-      totalItems: totalItems,
-      totalAmount: grandTotal,
-    };
-    dispatch(stockPurchased(items));
-    dispatch(orderPlaced(order));
-    dispatch(clearCart());
-    toast.success("Order placed successfully");
-    navigate("/user/orders");
+    navigate("/checkout");
   };
+
   return (
     <main className="account-page">
       <Container>
@@ -119,47 +76,52 @@ function Cart({ cartItems }) {
                     const product = products.find(
                       (product) => product.id === item.id,
                     );
+                    const currentItem = product || item;
                     const stock = product ? product.stock : 0;
-                    const liveItem = product || item;
-                    const subtotal = liveItem.price * item.quantity;
+                    const subtotal = currentItem.price * item.quantity;
+
                     return (
                       <tr key={item.id}>
                         <td>{index + 1}</td>
                         <td>
                           <div className="cart-product">
                             <img
-                              src={liveItem.image}
-                              alt={liveItem.name}
+                              src={currentItem.image}
+                              alt={currentItem.name}
                               className="cart-product-image"
                             />
                             <div>
-                              <strong>{liveItem.name}</strong>
-                              <div className="text-muted">{liveItem.brand}</div>
+                              <strong>{currentItem.name}</strong>
+                              <div className="text-muted">
+                                {currentItem.brand}
+                              </div>
                             </div>
                           </div>
                         </td>
-                        <td>₹{liveItem.price.toLocaleString("en-IN")}</td>
+                        <td>₹{currentItem.price.toLocaleString("en-IN")}</td>
                         <td>
                           <div className="cart-quantity-control">
                             <Button
-                              type="button"
                               variant="outline-secondary"
                               className="cart-quantity-button"
                               aria-label={`Decrease ${item.name} quantity`}
                               disabled={item.quantity <= 1}
-                              onClick={() => handleDecrease(item.id)}>
+                              onClick={() =>
+                                dispatch(decreaseQuantity(item.id))
+                              }>
                               <Minus size={16} />
                             </Button>
                             <span className="cart-quantity-value">
                               {item.quantity}
                             </span>
                             <Button
-                              type="button"
                               variant="outline-secondary"
                               className="cart-quantity-button"
                               aria-label={`Increase ${item.name} quantity`}
                               disabled={item.quantity >= stock}
-                              onClick={() => handleIncrease(item.id)}>
+                              onClick={() =>
+                                dispatch(increaseCartItemQuantity(item.id))
+                              }>
                               <Plus size={16} />
                             </Button>
                           </div>
@@ -167,7 +129,6 @@ function Cart({ cartItems }) {
                         <td>₹{subtotal.toLocaleString("en-IN")}</td>
                         <td>
                           <Button
-                            type="button"
                             variant="outline-danger"
                             className="cart-remove-button"
                             aria-label={`Remove ${item.name} from cart`}
@@ -190,10 +151,7 @@ function Cart({ cartItems }) {
                   <strong>₹{grandTotal.toLocaleString("en-IN")}</strong>
                 </div>
               </div>
-              <Button
-                type="button"
-                className="cart-checkout-button"
-                onClick={handleCheckout}>
+              <Button className="cart-checkout-button" onClick={handleCheckout}>
                 Checkout
               </Button>
             </div>
@@ -203,7 +161,7 @@ function Cart({ cartItems }) {
       <Modal
         className="store-confirm-modal"
         show={Boolean(selectedItem)}
-        onHide={closeModal}
+        onHide={() => setSelectedItem(null)}
         centered
         aria-labelledby="cart-remove-modal-title">
         <Modal.Header closeButton>
@@ -225,7 +183,7 @@ function Cart({ cartItems }) {
           </p>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="outline-dark" onClick={closeModal}>
+          <Button variant="outline-dark" onClick={() => setSelectedItem(null)}>
             Cancel
           </Button>
           <Button variant="danger" onClick={handleRemove}>
@@ -236,4 +194,5 @@ function Cart({ cartItems }) {
     </main>
   );
 }
+
 export default Cart;

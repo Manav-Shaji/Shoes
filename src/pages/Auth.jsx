@@ -65,7 +65,7 @@ function Auth() {
       toast.success("Registration successful!", {
         toastId: "registration-success",
       });
-      navigate("/login");
+      navigate("/login", { state: location.state });
       return;
     }
     const matchingUser = users.find(
@@ -97,7 +97,9 @@ function Auth() {
     navigate(location.state?.from || "/");
   };
   const switchPage = (page) => {
-    navigate(page === "register" ? "/register" : "/login");
+    navigate(page === "register" ? "/register" : "/login", {
+      state: location.state,
+    });
   };
   return (
     <main className="account-page auth-page">

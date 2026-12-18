@@ -5,6 +5,7 @@ import { addToCart } from "./redux/cartSlice.js";
 import PublicLayout from "./Layouts/PublicLayout.jsx";
 import AdminLayout from "./Layouts/AdminLayout.jsx";
 import UserLayout from "./Layouts/UserLayout.jsx";
+import Protect from "./utils/Protect.jsx";
 import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
@@ -13,6 +14,7 @@ import ProductDetails from "./pages/ProductDetails.jsx";
 import Products from "./pages/Products.jsx";
 import Auth from "./pages/Auth.jsx";
 import Cart from "./pages/Cart.jsx";
+import Checkout from "./pages/Checkout.jsx";
 import Profile from "./pages/Profile.jsx";
 import Unauthorized from "./pages/Unauthorized.jsx";
 import ListProducts from "./Admin/ListProducts.jsx";
@@ -22,7 +24,7 @@ import ListUsers from "./Admin/ListUsers.jsx";
 import Dashboard from "./Admin/components/Dashboard.jsx";
 import UserDashboard from "./User/UserDashboard.jsx";
 import UserOrders from "./User/UserOrders.jsx";
-import Protect from "./utils/Protect.jsx";
+
 function App() {
   const dispatch = useDispatch();
   const products = useSelector((state) => state.products);
@@ -88,10 +90,20 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/cart" element={<Cart cartItems={cartItems} />} />
+          <Route
+            element={
+              <Protect allowedRoles={["user", "seller", "admin"]} />
+            }>
+            <Route
+              path="/checkout"
+              element={<Checkout cartItems={cartItems} />}
+            />
+          </Route>
           <Route path="/login" element={<Auth />} />
           <Route path="/register" element={<Auth />} />
           <Route path="/unauthorized" element={<Unauthorized />} />
         </Route>
+
         <Route element={<Protect allowedRoles={["admin", "seller"]} />}>
           <Route element={<AdminLayout cartItems={cartCount} />}>
             <Route path="/dashboard" element={<Dashboard />} />
@@ -138,4 +150,5 @@ function App() {
     </BrowserRouter>
   );
 }
+
 export default App;

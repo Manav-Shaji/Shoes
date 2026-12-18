@@ -1,4 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { starterProducts } from "../data/products.js";
 const STORAGE_KEY = "shoeStoreProducts";
 function isValidProduct(product) {
   return (
@@ -43,11 +44,11 @@ function loadProducts() {
     }
   }
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(starterProducts));
   } catch (error) {
     console.error("Could not initialize the saved product list.", error);
   }
-  return [];
+  return starterProducts;
 }
 const productsSlice = createSlice({
   name: "products",

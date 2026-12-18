@@ -33,6 +33,7 @@ const cartSlice = createSlice({
     },
     removeCartItem: (state, action) => {
       return state.filter((item) => item.id !== action.payload);
+      loca
     },
     clearCart: () => {
       return [];
