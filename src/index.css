@@ -10,6 +10,9 @@
   --accent-rgb: 185, 79, 47;
   --button-hover: #343430;
   --status-positive: #43835d;
+  --status-positive-rgb: 67, 131, 93;
+  --status-negative: #a33f25;
+  --status-negative-rgb: 163, 63, 37;
   --bs-body-bg: var(--bg);
   --bs-body-color: var(--text);
   --bs-secondary-color: var(--text-muted);
@@ -29,6 +32,7 @@
   --bs-navbar-hover-color: var(--text);
   --bs-navbar-active-color: var(--text);
   --shadow-sm: 0 3px 12px rgb(23 23 21 / 8%);
+  --shadow-md: 0 8px 24px rgb(23 23 21 / 12%);
   --footer-bg: #171715;
   --footer-text: #f5f5f0;
   --footer-link: #d0d0c9;
@@ -69,8 +73,12 @@
   --accent-rgb: 240, 153, 120;
   --button-hover: #deded8;
   --status-positive: #78c793;
+  --status-positive-rgb: 120, 199, 147;
+  --status-negative: #ff9a80;
+  --status-negative-rgb: 255, 154, 128;
   --bs-emphasis-color-rgb: 246, 246, 243;
   --shadow-sm: 0 3px 12px rgb(0 0 0 / 28%);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 40%);
 }
 * {
   box-sizing: border-box;
@@ -78,6 +86,7 @@
 html {
   min-width: 0;
   scroll-behavior: smooth;
+  scroll-padding-top: 92px;
 }
 body {
   margin: 0;
@@ -93,6 +102,27 @@ body {
 #root {
   min-width: 0;
   overflow-x: clip;
+}
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1100;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--text);
+  color: var(--bg);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transform: translateY(-150%);
+  transition: transform 160ms ease;
+}
+.skip-link:focus {
+  color: var(--bg);
+  transform: translateY(0);
+}
+#main-content:focus {
+  outline: none;
 }
 .app-shell {
   display: flex;

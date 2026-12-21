@@ -5,7 +5,7 @@ function PublicLayout({ cartItems = 0 }) {
   return (
     <div className="app-shell">
       <Navbar cartItems={cartItems} />
-      <div className="app-content">
+      <div id="main-content" className="app-content" tabIndex={-1}>
         <Outlet />
       </div>
       <Footer />

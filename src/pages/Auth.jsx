@@ -84,6 +84,7 @@ function Auth() {
     }
     dispatch(
       userLogin({
+        id: matchingUser.id,
         fullName: matchingUser.fullName,
         phone: matchingUser.phone,
         address: matchingUser.address,

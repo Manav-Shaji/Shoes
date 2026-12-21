@@ -17,6 +17,7 @@ const userSlice = createSlice({
       const email = action.payload.email.trim().toLowerCase();
       state.users.push({
         ...action.payload,
+        id: `USR-${Date.now()}-${state.users.length + 1}`,
         email,
         role: resolveUserRole("user"),
         status: resolveUserStatus(action.payload.status),

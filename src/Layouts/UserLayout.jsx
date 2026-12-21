@@ -5,7 +5,11 @@ function UserLayout({ cartItems }) {
   return (
     <div className="d-flex">
       <UserSideNavbar />
-      <div className="flex-grow-1" style={{ minWidth: 0 }}>
+      <div
+        id="main-content"
+        className="flex-grow-1"
+        style={{ minWidth: 0 }}
+        tabIndex={-1}>
         <Navbar cartItems={cartItems} />
         <Outlet />
       </div>

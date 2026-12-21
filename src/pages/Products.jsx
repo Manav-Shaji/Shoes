@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   Button,
   Card,
@@ -35,11 +35,6 @@ function Products({ products, handleAddToCart }) {
   const [sort, setSort] = useState("featured");
   const [currentPage, setCurrentPage] = useState(1);
   const productsPerPage = 8;
-
-  // Focus the search box when the products page opens.
-  useEffect(() => {
-    searchInputRef.current?.focus();
-  }, []);
 
   const categories = ["All", ...new Set(products.map((item) => item.category))];
   const brands = ["All", ...new Set(products.map((item) => item.brand))];
@@ -87,7 +82,7 @@ function Products({ products, handleAddToCart }) {
               Find a pair for every pace, plan, and place.
             </p>
           </div>
-          <span className="product-listing-count">
+          <span className="product-listing-count" aria-live="polite">
             {filteredProducts.length} styles
           </span>
         </header>
@@ -198,7 +193,9 @@ function Products({ products, handleAddToCart }) {
               handleAddToCart={handleAddToCart}
             />
             {totalPages > 1 && (
-              <Pagination className="product-pagination">
+              <Pagination
+                className="product-pagination"
+                aria-label="Product pages">
                 <Pagination.Prev
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage(currentPage - 1)}

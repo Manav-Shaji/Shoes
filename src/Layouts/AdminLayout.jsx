@@ -5,7 +5,11 @@ function AdminLayout({ cartItems }) {
   return (
     <div className="d-flex">
       <AdminSideNavBar />
-      <div className="flex-grow-1" style={{ minWidth: 0 }}>
+      <div
+        id="main-content"
+        className="flex-grow-1"
+        style={{ minWidth: 0 }}
+        tabIndex={-1}>
         <AdminNavbar cartItems={cartItems} />
         <Outlet />
       </div>

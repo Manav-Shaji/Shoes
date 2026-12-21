@@ -1,4 +1,11 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
 import { addToCart } from "./redux/cartSlice.js";
@@ -15,6 +22,7 @@ import Products from "./pages/Products.jsx";
 import Auth from "./pages/Auth.jsx";
 import Cart from "./pages/Cart.jsx";
 import Checkout from "./pages/Checkout.jsx";
+import OrderSuccess from "./pages/OrderSuccess.jsx";
 import Profile from "./pages/Profile.jsx";
 import Unauthorized from "./pages/Unauthorized.jsx";
 import ListProducts from "./Admin/ListProducts.jsx";
@@ -24,6 +32,25 @@ import ListUsers from "./Admin/ListUsers.jsx";
 import Dashboard from "./Admin/components/Dashboard.jsx";
 import UserDashboard from "./User/UserDashboard.jsx";
 import UserOrders from "./User/UserOrders.jsx";
+
+function RouteEffects() {
+  const { pathname } = useLocation();
+  const previousPath = useRef(pathname);
+
+  useEffect(() => {
+    if (previousPath.current === pathname) {
+      return;
+    }
+    previousPath.current = pathname;
+    const frame = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      document.getElementById("main-content")?.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname]);
+
+  return null;
+}
 
 function App() {
   const dispatch = useDispatch();
@@ -46,6 +73,10 @@ function App() {
   };
   return (
     <BrowserRouter>
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
+      <RouteEffects />
       <ToastContainer
         position="bottom-center"
         autoClose={2000}
@@ -97,6 +128,10 @@ function App() {
             <Route
               path="/checkout"
               element={<Checkout cartItems={cartItems} />}
+            />
+            <Route
+              path="/order-success/:orderId"
+              element={<OrderSuccess />}
             />
           </Route>
           <Route path="/login" element={<Auth />} />

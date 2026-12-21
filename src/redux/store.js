@@ -39,6 +39,7 @@ function loadSavedUserState() {
         const email = user.email.trim().toLowerCase();
         return {
           ...user,
+          id: user.id || `USR-${encodeURIComponent(email)}`,
           email,
           role: resolveUserRole(user.role),
           status: resolveUserStatus(user.status),
@@ -68,6 +69,7 @@ function loadSavedUserState() {
         registeredCurrentUser && registeredCurrentUser.status !== "Inactive"
           ? {
               ...currentUser,
+              id: registeredCurrentUser.id,
               email: currentUser.email.trim().toLowerCase(),
               role: registeredCurrentUser.role,
               status: registeredCurrentUser.status,

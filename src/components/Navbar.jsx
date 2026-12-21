@@ -82,6 +82,7 @@ function Navbar({ cartItems }) {
                 as={Link}
                 to={link.to}
                 active={link.active}
+                aria-current={link.active ? "page" : undefined}
                 onClick={closeMenu}>
                 {link.label}
               </Nav.Link>
@@ -117,8 +118,12 @@ function Navbar({ cartItems }) {
               type="button"
               className="header-icon-link theme-toggle"
               onClick={handleTheme}
-              title="Toggle theme"
-              aria-label="Toggle theme">
+              title={
+                theme === "light" ? "Switch to dark mode" : "Switch to light mode"
+              }
+              aria-label={
+                theme === "light" ? "Switch to dark mode" : "Switch to light mode"
+              }>
               {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
             </Nav.Link>
 
