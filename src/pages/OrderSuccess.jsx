@@ -74,22 +74,22 @@ function OrderSuccess() {
                 <span>Placed on</span>
                 <strong>{orderDate}</strong>
               </div>
-              <Badge className="order-success-status">
+              <Badge bg={null} className="order-success-status">
                 {order.orderStatus || "PLACED"}
               </Badge>
             </div>
 
-            <Row className="g-3 order-success-details">
+            <Row className="g-2 order-success-details">
               <Col md={6}>
                 <section className="order-success-detail">
                   <div className="order-success-detail-heading">
                     <PackageCheck aria-hidden="true" size={20} />
                     <h2>Delivery details</h2>
                   </div>
-                  <p className="mb-1">
+                  <p className="mb-0">
                     <strong>{order.shippingDetails.fullName}</strong>
                   </p>
-                  <p className="mb-1">{deliveryAddress}</p>
+                  <p className="mb-0">{deliveryAddress}</p>
                   <p className="text-muted mb-0">
                     Phone: {order.shippingDetails.phone}
                   </p>

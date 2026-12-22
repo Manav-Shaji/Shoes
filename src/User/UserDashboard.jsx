@@ -138,6 +138,7 @@ function UserDashboard() {
                         <td>{order.totalItems}</td>
                         <td>
                           <Badge
+                            bg={null}
                             className={`user-order-status user-order-status-${(order.orderStatus || "PLACED").toLowerCase()}`}>
                             {order.orderStatus || "PLACED"}
                           </Badge>

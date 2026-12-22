@@ -707,13 +707,13 @@
 .user-order-status {
   padding: 0.45rem 0.65rem;
   border-radius: 999px;
-  background: rgb(var(--accent-rgb) / 12%);
+  background-color: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.02em;
 }
 .user-order-status-cancelled {
-  background: rgb(var(--status-negative-rgb) / 12%);
+  background-color: rgba(var(--status-negative-rgb), 0.12);
   color: var(--status-negative);
 }
 .user-dashboard-empty {
@@ -999,10 +999,10 @@
   font-weight: var(--font-weight-semibold);
 }
 .order-success-page {
-  padding-block: clamp(2.5rem, 6vw, 5rem);
+  padding-block: 1.25rem 2rem;
 }
 .order-success-card {
-  width: min(100%, 780px);
+  width: min(100%, 720px);
   margin-inline: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -1010,7 +1010,7 @@
   box-shadow: var(--shadow-md);
 }
 .order-success-card > .card-body {
-  padding: clamp(1.5rem, 5vw, 3rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
 }
 .order-success-heading {
   max-width: 36rem;
@@ -1019,10 +1019,10 @@
 }
 .order-success-icon {
   display: grid;
-  width: 72px;
-  height: 72px;
+  width: 56px;
+  height: 56px;
   place-items: center;
-  margin: 0 auto 1.25rem;
+  margin: 0 auto 0.75rem;
   border-radius: 50%;
   background: rgb(var(--status-positive-rgb) / 14%);
   color: var(--status-positive);
@@ -1031,8 +1031,8 @@
   margin-bottom: 0.5rem;
 }
 .order-success-heading h1 {
-  margin-bottom: 0.75rem;
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
   line-height: 1.05;
 }
 .order-success-heading > p:last-child {
@@ -1045,8 +1045,8 @@
   grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
   align-items: center;
   gap: 1rem;
-  margin: 2rem 0;
-  padding: 1rem;
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--bg);
@@ -1065,28 +1065,28 @@
 .order-success-reference strong {
   overflow-wrap: anywhere;
 }
-.order-success-status {
+.order-success-reference .order-success-status {
   padding: 0.45rem 0.65rem;
   border-radius: 999px;
-  background: rgb(var(--status-positive-rgb) / 14%);
+  background-color: rgba(var(--status-positive-rgb), 0.14);
   color: var(--status-positive);
   font-weight: var(--font-weight-semibold);
 }
 .order-success-detail {
   height: 100%;
-  padding: 1.25rem;
+  padding: 1rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }
 .order-success-detail h2 {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   font-size: var(--font-size-lg);
 }
 .order-success-detail-heading {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 .order-success-detail-heading h2 {
   margin: 0;
@@ -1101,7 +1101,7 @@
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.45rem 0;
+  padding: 0.3rem 0;
   border-bottom: 1px solid var(--border);
 }
 .order-success-summary dt,
@@ -1116,7 +1116,7 @@
   text-align: right;
 }
 .order-success-summary .order-success-total {
-  padding-top: 0.85rem;
+  padding-top: 0.55rem;
   border-bottom: 0;
   font-size: var(--font-size-lg);
 }
@@ -1125,10 +1125,10 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 2rem;
+  margin-top: 1.25rem;
 }
 .order-success-actions .btn {
-  min-height: 48px;
+  min-height: 44px;
 }
 .order-success-not-found {
   max-width: 560px;
