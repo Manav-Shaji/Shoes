@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { userLogin, userRegister } from "../redux/userSlice.js";
+import AuthField from "./AuthField.jsx";
 const loginSchema = Yup.object({
   email: Yup.string()
     .email("Enter a valid email address")
@@ -37,6 +38,18 @@ const registrationValues = {
   password: "",
   confirmPassword: "",
 };
+
+function getLoginDestination(role, from) {
+  const isStaff = role === "admin" || role === "seller";
+  const fromPath = typeof from === "string" ? from : from?.pathname;
+
+  if (isStaff && (!fromPath || fromPath === "/user/dashboard")) {
+    return "/dashboard";
+  }
+
+  return from || (isStaff ? "/dashboard" : "/user/dashboard");
+}
+
 function Auth() {
   const dispatch = useDispatch();
   const users = useSelector((state) => state.user.users);
@@ -94,7 +107,7 @@ function Auth() {
       }),
     );
     toast.success("Login successful!", { toastId: "login-success" });
-    navigate(location.state?.from || "/");
+    navigate(getLoginDestination(matchingUser.role, location.state?.from));
   };
 
   const handleSubmit = (values) => {
@@ -158,146 +171,87 @@ function Auth() {
                   <Form noValidate onSubmit={handleSubmit}>
                     {isRegisterPage && (
                       <>
-                        <Form.Group
-                          className="account-field"
-                          controlId="auth-full-name">
-                          <Form.Label>Full Name</Form.Label>
-                          <Form.Control
-                            name="fullName"
-                            autoComplete="name"
-                            required
-                            placeholder="Enter your full name"
-                            value={values.fullName}
-                            onChange={handleChange}
-                            onBlur={handleBlur}
-                            isInvalid={
-                              touched.fullName && !!errors.fullName
-                            }
-                            aria-describedby={
-                              touched.fullName && errors.fullName
-                                ? "auth-full-name-error"
-                                : undefined
-                            }
-                          />
-                          <Form.Control.Feedback
-                            id="auth-full-name-error"
-                            type="invalid">
-                            {errors.fullName}
-                          </Form.Control.Feedback>
-                        </Form.Group>
-                        <Form.Group
-                          className="account-field"
-                          controlId="auth-phone">
-                          <Form.Label>Phone Number</Form.Label>
-                          <Form.Control
-                            type="tel"
-                            name="phone"
-                            placeholder="Enter phone number"
-                            value={values.phone}
-                            onChange={handleChange}
-                            onBlur={handleBlur}
-                          />
-                        </Form.Group>
-                        <Form.Group
-                          className="account-field"
-                          controlId="auth-address">
-                          <Form.Label>Address</Form.Label>
-                          <Form.Control
-                            as="textarea"
-                            rows={2}
-                            name="address"
-                            placeholder="Enter your address"
-                            value={values.address}
-                            onChange={handleChange}
-                            onBlur={handleBlur}
-                          />
-                        </Form.Group>
-                      </>
-                    )}
-                    <Form.Group
-                      className="account-field"
-                      controlId="auth-email">
-                      <Form.Label>Email</Form.Label>
-                      <Form.Control
-                        type="email"
-                        name="email"
-                        autoComplete="email"
-                        required
-                        placeholder="Enter your email"
-                        value={values.email}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        isInvalid={touched.email && !!errors.email}
-                        aria-describedby={
-                          touched.email && errors.email
-                            ? "auth-email-error"
-                            : undefined
-                        }
-                      />
-                      <Form.Control.Feedback
-                        id="auth-email-error"
-                        type="invalid">
-                        {errors.email}
-                      </Form.Control.Feedback>
-                    </Form.Group>
-                    <Form.Group
-                      className="account-field"
-                      controlId="auth-password">
-                      <Form.Label>Password</Form.Label>
-                      <Form.Control
-                        type="password"
-                        name="password"
-                        autoComplete={
-                          isRegisterPage ? "new-password" : "current-password"
-                        }
-                        required
-                        placeholder="Enter your password"
-                        value={values.password}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        isInvalid={touched.password && !!errors.password}
-                        aria-describedby={
-                          touched.password && errors.password
-                            ? "auth-password-error"
-                            : undefined
-                        }
-                      />
-                      <Form.Control.Feedback
-                        id="auth-password-error"
-                        type="invalid">
-                        {errors.password}
-                      </Form.Control.Feedback>
-                    </Form.Group>
-                    {isRegisterPage && (
-                      <Form.Group
-                        className="account-field"
-                        controlId="auth-confirm-password">
-                        <Form.Label>Confirm Password</Form.Label>
-                        <Form.Control
-                          type="password"
-                          name="confirmPassword"
-                          autoComplete="new-password"
+                        <AuthField
+                          id="auth-full-name"
+                          label="Full Name"
+                          name="fullName"
+                          autoComplete="name"
                           required
-                          placeholder="Confirm your password"
-                          value={values.confirmPassword}
+                          placeholder="Enter your full name"
+                          value={values.fullName}
+                          error={errors.fullName}
+                          touched={touched.fullName}
                           onChange={handleChange}
                           onBlur={handleBlur}
-                          isInvalid={
-                            touched.confirmPassword &&
-                            !!errors.confirmPassword
-                          }
-                          aria-describedby={
-                            touched.confirmPassword && errors.confirmPassword
-                              ? "auth-confirm-password-error"
-                              : undefined
-                          }
                         />
-                        <Form.Control.Feedback
-                          id="auth-confirm-password-error"
-                          type="invalid">
-                          {errors.confirmPassword}
-                        </Form.Control.Feedback>
-                      </Form.Group>
+                        <AuthField
+                          id="auth-phone"
+                          label="Phone Number"
+                          name="phone"
+                          type="tel"
+                          placeholder="Enter phone number"
+                          value={values.phone}
+                          onChange={handleChange}
+                          onBlur={handleBlur}
+                        />
+                        <AuthField
+                          id="auth-address"
+                          label="Address"
+                          name="address"
+                          as="textarea"
+                          rows={2}
+                          placeholder="Enter your address"
+                          value={values.address}
+                          onChange={handleChange}
+                          onBlur={handleBlur}
+                        />
+                      </>
+                    )}
+                    <AuthField
+                      id="auth-email"
+                      label="Email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      placeholder="Enter your email"
+                      value={values.email}
+                      error={errors.email}
+                      touched={touched.email}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                    />
+                    <AuthField
+                      id="auth-password"
+                      label="Password"
+                      name="password"
+                      type="password"
+                      autoComplete={
+                        isRegisterPage ? "new-password" : "current-password"
+                      }
+                      required
+                      placeholder="Enter your password"
+                      value={values.password}
+                      error={errors.password}
+                      touched={touched.password}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                    />
+                    {isRegisterPage && (
+                      <AuthField
+                        id="auth-confirm-password"
+                        label="Confirm Password"
+                        name="confirmPassword"
+                        type="password"
+                        autoComplete="new-password"
+                        required
+                        placeholder="Confirm your password"
+                        value={values.confirmPassword}
+                        error={errors.confirmPassword}
+                        touched={touched.confirmPassword}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                      />
                     )}
                     <Button
                       type="submit"
