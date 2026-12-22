@@ -3,6 +3,7 @@ import {
   Card,
   Col,
   Container,
+  Form,
   Row,
   Table,
 } from "react-bootstrap";
@@ -14,7 +15,12 @@ import {
   PackageCheck,
   TriangleAlert,
 } from "lucide-react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { toast } from "react-toastify";
+import {
+  ORDER_STATUSES,
+  updateOrderStatus,
+} from "../../redux/ordersSlice.js";
 const LOW_STOCK_THRESHOLD = 5;
 const ROLE_CARDS = [
   {
@@ -37,8 +43,13 @@ const ROLE_CARDS = [
   },
 ];
 function Dashboard() {
+  const dispatch = useDispatch();
   const users = useSelector((state) => state.user.users);
   const products = useSelector((state) => state.products);
+  const orders = useSelector((state) => state.orders);
+  const sortedOrders = [...orders].sort(
+    (a, b) => new Date(b.date) - new Date(a.date),
+  );
   const roleCards = ROLE_CARDS.map((card) => ({
     ...card,
     count: users.filter((user) => user.role === card.role).length,
@@ -50,6 +61,11 @@ function Dashboard() {
   const lowStockProducts = products.filter(
     (product) => Number(product.stock || 0) <= LOW_STOCK_THRESHOLD,
   );
+  const handleStatusChange = (orderId, status) => {
+    dispatch(updateOrderStatus({ orderId, status }));
+    toast.success(`Order ${orderId} updated to ${status}.`);
+  };
+
   return (
     <main className="admin-page dashboard-page">
       <Container>
@@ -65,6 +81,91 @@ function Dashboard() {
             Current store data
           </Badge>
         </header>
+        <section aria-labelledby="orders-heading" className="mb-5">
+          <div className="mb-3">
+            <p className="section-eyebrow mb-1">Fulfilment</p>
+            <h2 id="orders-heading" className="h4 mb-0">
+              Received orders
+            </h2>
+          </div>
+          <Card className="dashboard-orders-panel">
+            <Card.Header className="d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div>
+                <h3 className="h5 mb-1">Order list</h3>
+                <p className="text-body-secondary mb-0">
+                  Update the fulfilment status for each received order.
+                </p>
+              </div>
+              <Badge bg={sortedOrders.length ? "primary" : "secondary"}>
+                {sortedOrders.length}{" "}
+                {sortedOrders.length === 1 ? "order" : "orders"}
+              </Badge>
+            </Card.Header>
+            <Card.Body className="p-0">
+              {sortedOrders.length === 0 ? (
+                <p className="dashboard-empty-state mb-0">
+                  No orders have been received yet.
+                </p>
+              ) : (
+                <div className="table-responsive">
+                  <Table
+                    hover
+                    className="admin-table dashboard-orders-table mb-0 align-middle">
+                    <thead>
+                      <tr>
+                        <th scope="col">Order</th>
+                        <th scope="col">Customer</th>
+                        <th scope="col">Placed</th>
+                        <th scope="col">Items</th>
+                        <th scope="col">Total</th>
+                        <th scope="col">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sortedOrders.map((order) => (
+                        <tr key={order.id}>
+                          <td className="fw-semibold">{order.id}</td>
+                          <td>
+                            <div>{order.shippingDetails?.fullName || "Customer"}</div>
+                            <small className="text-body-secondary">
+                              {order.userEmail}
+                            </small>
+                          </td>
+                          <td>
+                            {new Date(order.date).toLocaleString("en-IN", {
+                              dateStyle: "medium",
+                              timeStyle: "short",
+                            })}
+                          </td>
+                          <td>{order.totalItems}</td>
+                          <td>
+                            ₹{order.totalAmount.toLocaleString("en-IN")}
+                          </td>
+                          <td>
+                            <Form.Select
+                              size="sm"
+                              value={order.orderStatus || "PLACED"}
+                              onChange={(event) =>
+                                handleStatusChange(order.id, event.target.value)
+                              }
+                              aria-label={`Update status for order ${order.id}`}
+                              className="dashboard-order-status-select">
+                              {ORDER_STATUSES.map((status) => (
+                                <option key={status} value={status}>
+                                  {status}
+                                </option>
+                              ))}
+                            </Form.Select>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </Table>
+                </div>
+              )}
+            </Card.Body>
+          </Card>
+        </section>
         <section aria-labelledby="accounts-heading" className="mb-5">
           <div className="d-flex align-items-end justify-content-between mb-3">
             <div>

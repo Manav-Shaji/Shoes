@@ -1472,7 +1472,8 @@
 }
 .dashboard-role-card,
 .dashboard-inventory-card,
-.dashboard-stock-panel {
+.dashboard-stock-panel,
+.dashboard-orders-panel {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
@@ -1520,6 +1521,21 @@
   padding: 1rem 1.25rem;
   border-bottom-color: var(--border);
   background: transparent;
+}
+.dashboard-orders-panel .card-header {
+  padding: 1rem 1.25rem;
+  border-bottom-color: var(--border);
+  background: transparent;
+}
+.dashboard-orders-table {
+  min-width: 980px;
+}
+.dashboard-order-status-select {
+  min-width: 145px;
+  border-radius: 999px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.02em;
 }
 .dashboard-empty-state {
   padding: 1.5rem 1.25rem;

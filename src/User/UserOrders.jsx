@@ -1,4 +1,4 @@
-import { Button, Card, Container, Table } from "react-bootstrap";
+import { Badge, Button, Card, Container, Table } from "react-bootstrap";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 function UserOrders() {
@@ -33,6 +33,11 @@ function UserOrders() {
                       <div className="text-muted">
                         {new Date(order.date).toLocaleString("en-IN")}
                       </div>
+                      <Badge
+                        bg={null}
+                        className={`user-order-status user-order-status-${(order.orderStatus || "PLACED").toLowerCase()}`}>
+                        {order.orderStatus || "PLACED"}
+                      </Badge>
                     </div>
                     <div className="text-end">
                       <div>{order.totalItems} items</div>
