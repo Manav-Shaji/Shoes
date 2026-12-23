@@ -6,10 +6,14 @@ import {
   NavDropdown,
 } from "react-bootstrap";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { BsCart2 } from "react-icons/bs";
-import { SlLogin, SlLogout } from "react-icons/sl";
-import { CgProfile } from "react-icons/cg";
-import { Moon, Sun } from "lucide-react";
+import {
+  CircleUserRound,
+  LogIn,
+  LogOut,
+  Moon,
+  ShoppingCart,
+  Sun,
+} from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { toggleTheme } from "../redux/themeSlice.js";
@@ -99,7 +103,7 @@ function Navbar({ cartItems }) {
                 title="Logout"
                 aria-label="Logout"
                 onClick={handleLogout}>
-                <SlLogout size={22} />
+                <LogOut size={22} />
               </Nav.Link>
             ) : (
               <Nav.Link
@@ -108,7 +112,7 @@ function Navbar({ cartItems }) {
                 title="Login"
                 aria-label="Login"
                 onClick={closeMenu}>
-                <SlLogin size={22} />
+                <LogIn size={22} />
               </Nav.Link>
             )}
 
@@ -135,7 +139,7 @@ function Navbar({ cartItems }) {
               title="Shopping Cart"
               aria-label={`Shopping cart with ${cartItems} items`}
               onClick={closeMenu}>
-              <BsCart2 size={22} />
+              <ShoppingCart size={22} />
               {cartItems > 0 && <span className="cart-count">{cartItems}</span>}
             </Nav.Link>
 
@@ -151,7 +155,7 @@ function Navbar({ cartItems }) {
                       {user.fullName.trim().charAt(0).toUpperCase()}
                     </span>
                   ) : (
-                    <CgProfile size={22} />
+                    <CircleUserRound size={22} />
                   )
                 }>
                 <NavDropdown.Item as={Link} to="/profile" onClick={closeMenu}>

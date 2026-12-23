@@ -3,8 +3,7 @@ import { Button, Col, Container, Modal, Row, Table } from "react-bootstrap";
 import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
-import { MdDelete, MdEdit } from "react-icons/md";
-import { Trash2 } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 import { productDeleted } from "../redux/productsSlice.js";
 function ListProducts({ products }) {
   const dispatch = useDispatch();
@@ -75,7 +74,7 @@ function ListProducts({ products }) {
                               variant="outline-primary"
                               aria-label={`Edit ${product.name}`}
                               title={`Edit ${product.name}`}>
-                              <MdEdit aria-hidden="true" size={18} />
+                              <Pencil aria-hidden="true" size={18} />
                             </Button>
                             <Button
                               variant="outline-danger"
@@ -84,7 +83,7 @@ function ListProducts({ products }) {
                               onClick={() => handleDelete(product)}
                               aria-label={`Delete ${product.name}`}
                               title={`Delete ${product.name}`}>
-                              <MdDelete aria-hidden="true" size={18} />
+                              <Trash2 aria-hidden="true" size={18} />
                             </Button>
                           </td>
                         </tr>

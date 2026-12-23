@@ -1,5 +1,5 @@
 import { Button, Col, Container, Form, Row } from "react-bootstrap";
-import { BsEnvelope, BsGeoAlt, BsTelephone } from "react-icons/bs";
+import { Mail, MapPin, Phone } from "lucide-react";
 function Contact() {
   return (
     <main className="support-page">
@@ -21,21 +21,21 @@ function Contact() {
               <h2 id="contact-info-heading">Contact information</h2>
               <address className="contact-details">
                 <a href="mailto:hello@shoestore.com">
-                  <BsEnvelope aria-hidden="true" />
+                  <Mail aria-hidden="true" />
                   <span>
                     <small>Email</small>
                     hello@shoestore.com
                   </span>
                 </a>
                 <a href="tel:+919876543210">
-                  <BsTelephone aria-hidden="true" />
+                  <Phone aria-hidden="true" />
                   <span>
                     <small>Phone</small>
                     +91 98765 43210
                   </span>
                 </a>
                 <div>
-                  <BsGeoAlt aria-hidden="true" />
+                  <MapPin aria-hidden="true" />
                   <span>
                     <small>Location</small>
                     Kerala, India

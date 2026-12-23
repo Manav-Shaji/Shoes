@@ -1,6 +1,6 @@
 import { Badge, Button, Col, Container, Row } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
-import { BsStarFill } from "react-icons/bs";
+import { Star } from "lucide-react";
 import { useSelector } from "react-redux";
 function ProductDetails({ products, handleAddToCart }) {
   const { id } = useParams();
@@ -46,7 +46,7 @@ function ProductDetails({ products, handleAddToCart }) {
               ₹{product.price.toLocaleString("en-IN")}
             </p>
             <p className="product-detail-rating">
-              <BsStarFill aria-hidden="true" />
+              <Star fill="currentColor" aria-hidden="true" />
               <span>Rated {product.rating} out of 5</span>
             </p>
             <p className="product-detail-stock">

@@ -1,5 +1,5 @@
 import { Button, Container } from "react-bootstrap";
-import { BsArrowUpRight } from "react-icons/bs";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import ShoeCarousel from "../components/ShoeCarousel";
@@ -47,7 +47,7 @@ function Home({ products, handleAddToCart }) {
                 to={`/categories/${encodeURIComponent(category)}`}
               >
                 <span>{category}</span>
-                <BsArrowUpRight
+                <ArrowUpRight
                   className="home-category-arrow"
                   aria-hidden="true"
                 />
